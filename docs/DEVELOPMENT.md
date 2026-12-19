@@ -50,3 +50,23 @@ try {
 ```
 
 Use NEXUS_RAW only if the inputs are outside the candidate's adjacent raw directory. An independent checkout needs the local development branch, as GitHub main did not contain the work when audited. Install dependencies there and use --fetch first. Do not copy caches into a clean-checkout test. The workflow follows the same sequence and cannot automatically publish or preserve historical input archives.
+
+
+## Verify the explorer under the repository subpath
+
+The local route starts with /Supply-Chain-Nexus/. Use the URL printed by Vite. The committed annual data is sufficient for the browser. To run the Edge suite against the production output, open PowerShell inside frontend and run
+
+```powershell
+npm.cmd test
+npm.cmd run build
+$env:NEXUS_PREVIEW = '1'
+try {
+    npm.cmd run e2e
+} finally {
+    Remove-Item Env:NEXUS_PREVIEW
+}
+```
+
+The test server uses 127.0.0.1 port 5174. Leave that port free. The globe test needs WebGL in Edge. The app can fall back to the flat map on unsupported machines. Vite reports a size advisory for the optional MapLibre bundle, which is lazy-loaded. The accessibility checks exercise selected WCAG A/AA rules with axe at two widths. This is not a full conformance assessment.
+
+For a quick manual check, use the initial 2024 Germany profile. Trade openness is 79.05%. Under Trading partners select China. The Imports view shows 11.11% of German merchandise imports and Exports shows 5.81% of German merchandise exports. Switch to a World Bank metric for years outside 2022–2024. Select Geography only to hide the statistics.

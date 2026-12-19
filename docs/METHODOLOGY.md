@@ -34,3 +34,23 @@ All 9,029 complete goods-and-services triples reconcile within 0.0000001 percent
 ## Independent reconciliation
 
 The [source audit](../tests/source_audit.py) checks raw provider identifiers and all WDI cells. It sums BACI decimal thousands by ordered seller and buyer directly from the ZIP, then converts each sum to dollars and compares it with the shipped edges and the grouped Parquet rows. Snapshot tests recompute each merchandise direction directly from its inputs and check concentration using sums of squared dollar values divided by squared direction totals. See [the audit](AUDIT.md) for checks and limitations.
+
+
+## Phase 3 map
+
+The initial selection is Germany in 2024, the latest shared observation year. Every entry's colour describes that economy. In bilateral mode a separate reference selector fixes a supplier or destination. The panel's Imports and Exports controls choose the perspective of the selected economy. The 2024 China share of German imports is 149,480,011,357 / 1,345,366,379,845 × 100 = 11.11%. The share of German exports sold to China is 90,179,531,116 / 1,553,266,741,115 × 100 = 5.81%. Neither uses the WTO numerator or denominator. S19 remains in partner totals and is excluded from the reference selector. Self-shares are undefined.
+
+Colour thresholds are descriptive display choices. A value exactly on a threshold goes into the higher bin. Fixed ranges let readers compare the same indicator across years. These are not risk grades.
+
+| Metric | Bin boundaries |
+|---|---|
+| Exports or imports / GDP, % | 10, 20, 30, 50, 80 |
+| Openness, % | 25, 50, 75, 100, 150 |
+| Bilateral shares, % | 1, 5, 10, 20, 40 |
+| HHI | 0.05, 0.10, 0.15, 0.25, 0.50 |
+| Change in a percentage, percentage points | −10, −2, 2, 10 |
+| Change in HHI, index units | −0.05, −0.01, 0.01, 0.05 |
+
+Change equals the selected year's unrounded value minus the comparison year's value. Both inputs must be observed. For example, Germany's merchandise openness fell from 77.19% in 2022 to 65.09% in 2024, a change of −12.10 percentage points. Colour and hover show differences. The profile retains levels for both years. Partner ranks, total trade and links always refer to the selected year. A count in the map heading includes selectable areas without polygons. Totals may vary across years due to reporting.
+
+Trade links follow great-circle paths between approximate centres of the largest geographic parts, with a width of 1 + 0.65 × √(partner percentage) in display units. Their direction is seller to buyer. The lines are schematic economic relationships, not routes. The list can show every partner but the map caps the ranked overlay at 20, or one fixed reference in bilateral mode. Entries without two mapped endpoints remain in the table and denominator. A residual reporting area can have a bar but no line. Displayed dollars are current USD and may be abbreviated. The pair view gives the exact numerator and denominator.

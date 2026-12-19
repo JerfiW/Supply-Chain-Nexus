@@ -27,6 +27,15 @@ The 236-key union includes economies, territories and source-specific areas. Mem
 
 ## Client and scheduling
 
-frontend/src/geography.ts converts bundled topology into projected SVG paths. main.tsx manages the explorer and research view. style.css defines responsive colours and layout. The selector loads the local economy reference list, checks numeric IDs and keeps a reviewed Kosovo-to-XKX exception for world-atlas 2.0.2. Unmapped references stay selectable except S19. Missing reference files fall back to geography-only mode. Phase 3 will connect observations to the map.
+frontend/src/geography.ts converts bundled topology into projected SVG paths. main.tsx manages the explorer and research view. style.css defines responsive colours and layout. The selector loads the local economy reference list, checks numeric IDs and keeps a reviewed Kosovo-to-XKX exception for world-atlas 2.0.2. Unmapped references stay selectable except S19. Missing reference files fall back to geography-only mode. No map tile or statistics service is contacted at runtime.
+
+### Explorer
+
+- data.ts fetches the manifest relative to Vite's BASE_URL and reads only the required year partitions. It checks SHA-256 against the manifest where Web Crypto is available (including localhost and HTTPS). This detects a mixed or damaged snapshot, not deliberate replacement of the manifest. Failed requests are evicted for retry. A bounded 16-entry in-memory cache shares pending downloads. Result keys prevent a slow response for an earlier year from populating the current view.
+- economics.ts indexes columns by manifest field name. It builds incoming and outgoing books in one pass over each requested flow matrix. The map and panel share calculation, missingness and formatting functions. Comparison loads only the baseline layer required by the indicator. The selected profile can also request current-year WDI, HHI and flow files for context. No product-level records are sent to the client.
+- main.tsx stores analytical controls in the URL. Zoom, projection and panel scroll position are local display preferences. Search.tsx accepts names and codes, with a separate native selector. Panel.tsx exposes exact bilateral values and denominators, annual context and the full list of recorded partners.
+- World.tsx renders precomputed Equal Earth paths and graticules. Zoom and pan change the SVG viewport. Hover movement reuses the map component. Globe.tsx lazily loads MapLibre GL JS and its bundled worker with the same local geometry and colours. D3 splits non-polar date-line crossings for MapLibre. The flat map remains available if WebGL or the globe module fails. MapLibre's optional chunk exceeds Vite's 500 kB warning threshold. It stays out of the initial download.
+
+### Candidate collection
 
 .github/workflows/collect.yml defines manual and monthly candidate checks. It has read access only. It will run on a standard Linux runner for a public repository after an authorised push to the default branch and Actions enablement. [GitHub billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) covers this runner type. The job verifies the candidate against its input archives, logs differences and discards its workspace. There is no artifact storage, commit, deployment or paid fallback. Persistent automated release promotion belongs to Phase 7.

@@ -1,78 +1,476 @@
-﻿import {useEffect, useState} from 'react'
-import {createRoot} from 'react-dom/client'
-import {directory, regions, grid} from './geography'
+﻿import { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { usePeriod, useSnapshot } from './data'
+import { connection, directory, type Arc } from './geography'
+import {
+  baci,
+  bilateral,
+  change,
+  concentration,
+  format,
+  metrics,
+  missing,
+  scale,
+  scope,
+  value,
+  type Direction,
+  type Metric,
+} from './economics'
+import Panel, { rank } from './Panel'
+import { World } from './World'
+import { Search } from './Search'
 import './style.css'
 
-function App(){
-  const [methods, showMethods] = useState(false)
-  const [selected, select] = useState('')
-  const [hover, highlight] = useState('')
-  const [zoom, scale] = useState(1)
-  const [entries, setEntries] = useState(()=>directory({}))
-  const [status, setStatus] = useState<'loading'|'ready'|'error'>('loading')
-  useEffect(()=>{
-    fetch(import.meta.env.BASE_URL+'data/economies.json')
-      .then(response=>{
-        if (!response.ok) throw new Error('Missing economy reference')
-        return response.json()
-      })
-      .then(refs=>{setEntries(directory(refs)); setStatus('ready')})
-      .catch(()=>setStatus('error'))
-  },[])
-  const current = entries.find(item=>item.name===selected)
-  const [x,y] = current?.region?.center ?? [600,300]
-  const detail = current && !current.region ? 'No separate polygon at this scale'
-    : current && status==='ready' && !current.code ? 'No matching economy in this snapshot'
-    : current?.code
-  const width = 1200/zoom
-  const height = 600/zoom
-  function choose(name:string){
-    select(name)
-    highlight('')
-    scale(1)
-  }
-  return <>
-    <header>
-      <strong><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
-        <path fill="currentColor" d="M1 32V4h7l18 19V4h7v28h-7L8 13v19zM14 4h8v8zM12 24l8 8h-8z"/>
-      </svg>NEXUS</strong>
-      <nav>{['Global explorer','Methodology'].map((label,i)=>
-        <button key={label} aria-pressed={methods===!!i} onClick={()=>showMethods(!!i)}>{label}</button>)}</nav>
-      <small>GEOGRAPHIC PREVIEW</small>
-    </header>
-    {methods ? <article>
-      <small>RESEARCH NOTES / 01</small>
+const initial = new URLSearchParams(location.search)
+const get = (name: string) => initial.get(name) ?? ''
+const start: Metric = Object.hasOwn(metrics, get('metric')) ? (get('metric') as Metric) : 'tradePct'
+const initialYear = (year: number) =>
+  year >= (baci(start) ? 2022 : 1960) && year <= (baci(start) ? 2024 : 2025) && Number.isInteger(year)
+const fallback = directory({})
+const groups = [
+  ['Goods & services', ['tradePct', 'exportsPct', 'importsPct']],
+  ['Merchandise only', ['goodsTradePct', 'goodsExportsPct', 'goodsImportsPct']],
+  ['Concentration · BACI', ['supplierHhi', 'marketHhi']],
+  ['Bilateral dependency · BACI', ['from', 'to']],
+  ['Preview', ['geography']],
+] as const
+
+function Methods({ back }: { back: () => void }) {
+  return (
+    <article>
+      <button onClick={back}>← Back to explorer</button>
+      <p className="kicker">Supply Chain Nexus / Research notes</p>
       <h1>Reading the map</h1>
-      <p>Each shape represents a geographic area. Teal marks your selection. No trade observations are loaded. Unavailable values do not imply zero trade.</p>
-      <h2>Coverage and boundaries</h2>
-      <p>Natural Earth at 1:110 million, distributed by <a href="https://github.com/topojson/world-atlas">world-atlas</a> 2.0.2. The Equal Earth projection preserves relative area. Some territories appear only in the selector. Boundaries reflect the source and imply no position on disputed status.</p>
-      <p>The directory combines World Bank economy references and CEPII BACI HS22 V202601 (catalogue updated 30 January 2026). A code identifies a reference entry. Coverage varies by year and provider. The residual category Other Asia, nes has no assigned polygon.</p>
-      <p><a href="data/manifest.json">Sources, revisions and licences</a> · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">World Bank dataset terms</a></p>
-      <h2>Measuring concentration</h2>
-      <p>For one economy, year and trade direction, square each partner’s fractional share and add the results. This Herfindahl–Hirschman index reaches 1 for a single partner. Four equal partners give 0.25. A missing amount or zero total leaves the index undefined.</p>
-      <button onClick={()=>showMethods(false)}>← Back to explorer</button>
-    </article> : <main>
-      <section>
-        <div><small>SUPPLY CHAIN NEXUS</small><h1>{selected || 'Global explorer'}</h1></div>
-        <select aria-label="Find a country or territory" value={selected} onChange={e=>choose(e.target.value)}>
-          <option value="">Find a country or territory</option>
-          {entries.map(r=><option key={r.name}>{r.name}</option>)}
-        </select>
-      </section>
-      <svg className="map" aria-label="World map" viewBox={[Math.max(0,Math.min(1200-width,x-width/2)),Math.max(0,Math.min(600-height,y-height/2)),width,height].join(' ')}>
-        <path d={grid} fill="none" stroke="#234051" strokeWidth=".6"/>
-        {regions.map(r=><path key={r.name} className={selected===r.name?'active':'land'} d={r.shape}
-          onMouseEnter={()=>highlight(r.name)} onMouseLeave={()=>highlight('')} onClick={()=>choose(r.name)}/>)}
-      </svg>
-      <aside>
-        <output>{hover || (current ? [selected,detail].filter(Boolean).join(' · ') : 'Select an area to explore')}
-          {status==='error' && ' · Directory unavailable. Showing map areas only.'}</output>
-        <div><button aria-label="Zoom out" disabled={zoom===1} onClick={()=>scale(zoom/2)}>−</button>
-        <button aria-label="Zoom in" disabled={zoom===16} onClick={()=>scale(zoom*2)}>+</button>
-        <button onClick={()=>choose('')}>Reset view</button></div>
-      </aside>
-      <footer><span>Geography only · No trade values displayed</span><a href="atlas-license.txt">Natural Earth / world-atlas</a></footer>
-    </main>}
-  </>
+      <p>
+        Search by name or three-letter code. On the flat map, zoom in and drag to pan, or focus the
+        zoomed map and use arrow keys. Select an area for its figures. The address bar keeps the
+        indicator, years, selection and partner settings.
+      </p>
+      <p>
+        Colour shows the selected indicator for the observation year. In comparison mode, subtract the
+        comparison year from the displayed year. The change is in percentage points or HHI units.
+        Thresholds include their lower bound. A missing year leaves the change unavailable. The circle
+        and white outline identify the selected area.
+      </p>
+      <h2>Trade relative to GDP</h2>
+      <p>
+        World Bank World Development Indicators (WDI), 1960–2025, updated 16 December 2026. Goods and
+        services ratios use national accounts. Merchandise ratios divide WTO merchandise exports, imports
+        or their sum by current GDP and multiply by 100. Balance is exports minus imports. Gross flows
+        can exceed domestic value added because of re-exports and imported inputs. These ratios do not
+        predict GDP losses.
+      </p>
+      <h2>Suppliers and markets</h2>
+      <p>
+        CEPII BACI HS22 V202601 covers 2022–2024. Released 22 January 2026, catalogue updated 30 January
+        2026. Treat 2024 as provisional. Gaulier and Zignago (2010), CEPII Working Paper 2010-23. BACI
+        reconciles mirror reports on a free-on-board basis. Its totals may differ from WDI.
+      </p>
+      <p>
+        For each economy, divide the value imported from a supplier by all its recorded imports. For
+        exports, divide sales to a market by all its recorded exports. Use the same year and direction,
+        including unspecified products and residual areas. Select a partner to keep it fixed while
+        exploring other economies. The reference economy’s self-share is undefined.
+      </p>
+      <p>
+        The Herfindahl–Hirschman index (HHI) adds squared fractional partner shares. Higher values mean
+        greater concentration. One partner gives 1, four equal partners give 0.25. It cannot establish
+        political leverage. Partner lines connect approximate geographic centres. They represent trade
+        relationships, not shipping routes.
+      </p>
+      <h2>Coverage and attribution</h2>
+      <p>
+        Figures use current US dollars unless indicated. Reported zeros are retained. Missing inputs, a
+        zero denominator or absent BACI records never imply zero dependence. Data are not interpolated. A
+        region can be present in only one source. Other Asia, nes is a residual grouping and has no
+        assigned polygon.
+      </p>
+      <p>
+        Natural Earth 1:110m via <a href="atlas-license.txt">world-atlas</a>. The flat Equal Earth map
+        preserves relative area. The optional <a href="maplibre-license.txt">MapLibre globe</a> uses the
+        same simplified boundaries. Some economies are listed without shapes. Geographic matches may
+        differ from historical or customs areas. Boundaries imply no position on disputed status.
+      </p>
+      <p>
+        Local research build. Public redistribution review remains open. See{' '}
+        <a href="data/manifest.json">series credits, transformations and file provenance</a>,{' '}
+        <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">
+          World Bank dataset terms
+        </a>
+        , <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,{' '}
+        <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37">CEPII BACI</a> and{' '}
+        <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2-0">Etalab 2.0</a>. No affiliation
+        or endorsement.
+      </p>
+    </article>
+  )
 }
-createRoot(document.getElementById('root')!).render(<App/>)
+
+function App() {
+  const [methods, showMethods] = useState(false)
+  const [attempt, retry] = useState(0)
+  const [metric, setMetric] = useState<Metric>(start)
+  const [year, setYear] = useState(initialYear(+get('year')) ? +get('year') : 2024)
+  const [base, setBase] = useState(
+    initialYear(+get('base')) && get('base') !== get('year') ? +get('base') : 0,
+  )
+  const [name, select] = useState(initial.has('area') ? get('area') : 'Germany')
+  const [target, setTarget] = useState(get('partner') || 'CHN')
+  const [direction, setDirection] = useState<Direction>(
+    start === 'to' || start === 'marketHhi'
+      ? 'exports'
+      : start === 'from' || start === 'supplierHhi'
+        ? 'imports'
+        : get('direction') === 'exports'
+          ? 'exports'
+          : 'imports',
+  )
+  const [lines, setLines] = useState(get('lines') === '1')
+  const [count, setCount] = useState([5, 10, 20, 250].includes(+get('count')) ? +get('count') : 5)
+  const [resetId, reset] = useState(0)
+  const { manifest, refs } = useSnapshot(attempt)
+  const meta = manifest.data
+  const entries = refs.data ?? fallback
+  const entry = entries.find((e) => e.name === name)
+  const byCode = new Map(entries.filter((e) => e.code).map((e) => [e.code!, e]))
+  const names: Record<string, string> = { S19: 'Other Asia, nes' }
+  byCode.forEach((e, k) => {
+    names[k] = e.name
+  })
+  const partners = entries.filter((e) => e.ref?.baci && e.code !== 'MYT')
+  const partner = partners.some((e) => e.code === target) ? target : 'CHN'
+  const pair = bilateral(metric)
+  const geo = metric === 'geography'
+  const bac = baci(metric)
+  const years = meta
+    ? Object.keys(bac ? meta.baci.years : meta.wdi.coverage)
+        .map(Number)
+        .reverse()
+    : [year]
+  const compare = geo || base === year ? 0 : base
+  const details = !!entry && !geo
+  const now = usePeriod(
+    meta,
+    year,
+    attempt,
+    details || (!geo && !bac),
+    details || concentration(metric),
+    details || pair,
+  )
+  const previous = usePeriod(meta, compare, attempt, !bac, concentration(metric), pair)
+  const loading = manifest.loading || refs.loading || now.loading || previous.loading
+  const errors = [
+    ...(manifest.error ? ['Snapshot manifest'] : []),
+    ...(refs.error ? ['Directory unavailable'] : []),
+    ...now.errors,
+    ...previous.errors,
+  ]
+  const availability = !!meta?.baci.years[year]
+  const provisional = meta?.baci.provisionalYears.some((y) => y === year || y === compare)
+  const source = geo ? 'Natural Earth' : bac ? 'CEPII BACI' : 'World Bank WDI'
+  const period = geo ? '' : compare ? compare + ' → ' + year : String(year)
+  const title = pair
+    ? (metric === 'from' ? 'Imports from ' : 'Exports to ') + (names[partner] ?? partner)
+    : metrics[metric]
+  const caption = [title, scope(metric), period, source, bac && provisional ? '2024 provisional' : '']
+    .filter(Boolean)
+    .join(' · ')
+  const legend = scale(metric, !!compare)
+  const colors: Record<string, string> = {},
+    hints: Record<string, string> = {}
+  function read(code?: string) {
+    const current = value(now.data, code, metric, partner)
+    const prior = value(previous.data, code, metric, partner)
+    return { current, prior, result: compare ? change(current, prior) : current }
+  }
+  let covered = 0
+  for (const e of entries) {
+    const { current, prior, result } = read(e.code)
+    colors[e.name] = geo ? '#396179' : legend.fill(result)
+    if (result !== null) covered++
+    hints[e.name] = geo
+      ? (e.code ?? 'No matched economy')
+      : format(result, metric, !!compare) +
+        (compare ? ' (' + format(prior, metric) + ' → ' + format(current, metric) + ')' : '')
+  }
+  const book = now.data.graph?.[direction][entry?.code ?? '']
+  const arcs: Arc[] = []
+  const candidates = pair
+    ? rank(book).filter(([code]) => code === partner)
+    : rank(book).slice(0, Math.min(count, 20))
+  if (lines && entry?.region && book) {
+    for (const [code, amount] of candidates) {
+      const other = byCode.get(code)?.region
+      if (other)
+        arcs.push(
+          direction === 'imports'
+            ? connection(other, entry.region, (100 * amount) / book.total)
+            : connection(entry.region, other, (100 * amount) / book.total),
+        )
+    }
+  }
+
+  function switchMetric(m: Metric) {
+    setMetric(m)
+    if (m === 'from' || m === 'supplierHhi') setDirection('imports')
+    if (m === 'to' || m === 'marketHhi') setDirection('exports')
+    if (baci(m)) {
+      const y = meta?.baci.years[year] ? year : 2024
+      setYear(y)
+      if (!meta?.baci.years[base] || y === base) setBase(0)
+    }
+    if (m === 'geography') {
+      setBase(0)
+      setLines(false)
+    }
+  }
+  function changeDirection(d: Direction) {
+    setDirection(d)
+    if (pair) setMetric(d === 'imports' ? 'from' : 'to')
+    if (concentration(metric)) setMetric(d === 'imports' ? 'supplierHhi' : 'marketHhi')
+  }
+  function pick(code: string) {
+    setTarget(code)
+    switchMetric(direction === 'imports' ? 'from' : 'to')
+    setLines(true)
+  }
+  function choose(area: string) {
+    select(area)
+    showMethods(false)
+  }
+  function resetView() {
+    select('')
+    setLines(false)
+    reset((n) => n + 1)
+  }
+  useEffect(() => {
+    const params = new URLSearchParams({ metric, area: name, year: String(year), direction })
+    if (compare) params.set('base', String(compare))
+    if (pair) params.set('partner', target)
+    if (count !== 5) params.set('count', String(count))
+    if (lines) params.set('lines', '1')
+    history.replaceState(null, '', '?' + params)
+  }, [name, metric, year, direction, compare, pair, target, lines, count])
+
+  return (
+    <>
+      <header>
+        <strong className="brand">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M4 29V8L31 28V7M4 29L31 7" stroke="currentColor" strokeWidth="3.5" />
+            {[
+              [4, 29],
+              [31, 7],
+              [4, 8],
+              [31, 28],
+            ].map(([x, y]) => (
+              <circle key={x + y * 100} cx={x} cy={y} r="4" fill="currentColor" />
+            ))}
+          </svg>
+          NEXUS
+        </strong>
+        <nav>
+          <button aria-pressed={!methods} onClick={() => showMethods(false)}>
+            Global explorer
+          </button>
+          <button aria-pressed={methods} onClick={() => showMethods(true)}>
+            Methodology
+          </button>
+        </nav>
+        <Search
+          entries={entries}
+          choose={(area) => {
+            reset((n) => n + 1)
+            choose(area)
+          }}
+        />
+      </header>
+      {methods ? (
+        <Methods back={() => showMethods(false)} />
+      ) : (
+        <main>
+          <section className="toolbar" aria-label="Map controls">
+            <label>
+              Indicator
+              <select value={metric} onChange={(e) => switchMetric(e.target.value as Metric)}>
+                {groups.map(([label, keys]) => (
+                  <optgroup key={label} label={label}>
+                    {keys.map((k) => (
+                      <option key={k} value={k}>
+                        {metrics[k]}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+            {pair && (
+              <label>
+                {metric === 'from' ? 'Supplier' : 'Destination'}
+                <select value={partner} onChange={(e) => setTarget(e.target.value)}>
+                  {partners.map((e) => (
+                    <option key={e.code} value={e.code}>
+                      {e.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {!geo && (
+              <>
+                <label>
+                  Year
+                  <select
+                    value={year}
+                    onChange={(e) => {
+                      const y = +e.target.value
+                      setYear(y)
+                      if (y === base) setBase(0)
+                    }}
+                  >
+                    {years.map((y) => (
+                      <option key={y}>{y}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Compare with
+                  <select value={compare} onChange={(e) => setBase(+e.target.value)}>
+                    <option value="0">Off</option>
+                    {years
+                      .filter((y) => y !== year)
+                      .map((y) => (
+                        <option key={y}>{y}</option>
+                      ))}
+                  </select>
+                </label>
+                <button
+                  className="lineToggle"
+                  aria-pressed={lines && !!book}
+                  disabled={!book}
+                  title="Select an economy with BACI trade in 2022–2024"
+                  onClick={() => setLines(!lines)}
+                >
+                  <svg
+                    viewBox="0 0 24 18"
+                    width="22"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 14Q9 -5 21 8" />
+                    <circle cx="3" cy="15" r="2" />
+                    <circle cx="21" cy="8" r="2" />
+                  </svg>
+                  Trade links
+                </button>
+              </>
+            )}
+          </section>
+          {errors.length > 0 && (
+            <div role="alert">
+              Could not load · {errors.join(', ')}{' '}
+              <button onClick={() => retry(attempt + 1)}>Retry</button>
+            </div>
+          )}
+          <div className="workspace">
+            <section className="mapArea" aria-label="Global explorer">
+              <div className="mapHead">
+                <div className="kicker">
+                  {scope(metric)} {period && ' / ' + period}
+                </div>
+                <h2>{compare ? 'Change in ' + title[0].toLowerCase() + title.slice(1) : title}</h2>
+                <div className="byline" role="status">
+                  {loading
+                    ? 'Loading observations…'
+                    : geo
+                      ? 'Select an economy to explore'
+                      : covered + ' economies with data · ' + source}
+                  {bac && provisional && ' · 2024 provisional'}
+                </div>
+              </div>
+              <World
+                selected={entry}
+                colors={colors}
+                arcs={arcs}
+                hints={hints}
+                caption={caption}
+                choose={choose}
+                reset={resetView}
+                resetId={resetId}
+              />
+              <div className="mapFoot">
+                {lines && book && (
+                  <div className="linkNote">
+                    {year} BACI{year === 2024 ? ' provisional' : ''} ·{' '}
+                    {direction === 'imports' ? 'Suppliers → ' + entry?.name : entry?.name + ' → markets'}{' '}
+                    · {arcs.length}/{candidates.length} links drawn · Width by share · Trade
+                    relationships, not shipping routes.
+                    {arcs.length < candidates.length ? ' Some areas lack polygons.' : ''}
+                  </div>
+                )}
+                {!geo && (
+                  <div className="legend" aria-label="Colour legend">
+                    <div className="between">
+                      <b>{legend.unit}</b>
+                      <span>
+                        <i style={{ background: missing }} />
+                        Unavailable
+                      </span>
+                    </div>
+                    <div className="scale">
+                      {legend.colors.map((color, i) => (
+                        <div key={color} style={{ background: color }}>
+                          {i > 0 && <span>{legend.ticks[i - 1]}</span>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div className="credits">
+                  <span>
+                    {geo
+                      ? 'Geographic preview'
+                      : source +
+                        ' · ' +
+                        period +
+                        ' · Updated ' +
+                        ((bac ? meta?.baci.updated : meta?.wdi.updated) ?? '…')}
+                    {availability && !geo && entry && !bac
+                      ? ' · BACI updated ' + meta?.baci.updated
+                      : ''}
+                  </span>
+                  <a href="atlas-license.txt">Natural Earth</a>
+                </div>
+              </div>
+            </section>
+            {entry && (
+              <Panel
+                entry={entry}
+                metric={metric}
+                year={year}
+                base={compare}
+                {...read(entry.code)}
+                now={now.data}
+                partner={partner}
+                names={names}
+                direction={direction}
+                setDirection={changeDirection}
+                pick={pick}
+                close={() => select('')}
+                count={count}
+                setCount={setCount}
+                loading={loading}
+                failed={!!errors.length}
+                wdiUpdated={meta?.wdi.updated}
+              />
+            )}
+          </div>
+        </main>
+      )}
+    </>
+  )
+}
+createRoot(document.getElementById('root')!).render(<App />)

@@ -1,12 +1,19 @@
 ﻿# Handover · 19 December 2026
 
-Phase 1 verified. Phase 2 works locally with two open checks. Read the [audit](AUDIT.md), [coverage table](ECONOMY_COVERAGE.md) and [roadmap](ROADMAP.md). Phase 3 has not begun.
+Phase 3 is working locally on codex/phase-3, based on the audited Phase 2 commit 3283985. All 19 Phase 3 steps have a tested local implementation. No push, visibility change, hosted run or deployment. The earlier [audit](AUDIT.md) records the state before Phase 3. See the [roadmap](ROADMAP.md), [architecture](ARCHITECTURE.md), [methods](METHODOLOGY.md) and [coverage matrix](ECONOMY_COVERAGE.md).
 
-- Branch codex/phase-2 contains codex/phase-1. The remote only had main at the initial commit when checked. No publication or push. Keep development local.
-- Clean Windows clone at 22d44ee fetched all inputs without local caches or secrets and reproduced 75 browser files. Audit corrections changed only the data manifest within that release. The corrected snapshot is 4,488,880 bytes. WDI covers 1960–2025 with gaps. BACI HS22 covers 2022–2024 with provisional 2024 values. See [source details](DATA_SOURCES.md).
-- Tests passed locally with 32 ordinary Python checks, 9 candidate checks (including 3 shared snapshot tests), 2 Vitest tests, the production build and 3 Edge tests. The directory includes small areas without shapes. No trade values are displayed.
-- 2.2 remains open for the [World Bank downstream terms question](../DATA_LICENSES.md) before public distribution. 2.18 remains open until the read-only workflow is actually hosted and exercised. Neither blocks local work. No GitHub action is authorised.
-- Inputs in data/raw and research tables under data/processed/baseline are local conveniences. Follow [development instructions](DEVELOPMENT.md) for a clean build. Exact vintage replay depends on preserving original downloads.
-- When requested, begin 3.1 and keep residuals, partial coverage, unavailable observations and non-geographic selection distinct. No founder intervention required for local development.
+## Explorer
 
-Use the Python 3.13 environment explicitly because plain python selects 3.11. Earlier setup verified pip 26.2.2, Node 26.13.1, npm 11.20.0, Git 2.56.1, VS Code 1.148 and GitHub Desktop executable presence. Account sign-in remains unverified.
+- The default is Germany in 2024 on a flat Equal Earth map. The MapLibre globe is optional. Search by name or code, hover, select, zoom, pan, reset, close the panel or switch to a geography-only view. The directory covers 177 polygons plus 63 entries without separate geometry. Five polygons lack a matched economy. S19 stays in denominators without being assigned to Taiwan.
+- WDI 1960–2025 has six trade-to-GDP views plus annual profile details. CEPII BACI HS22 2022–2024 has two concentration and two bilateral share views. Both support two-year differences within their own periods. The partner table, totals and optional links refer to the selected year. BACI 2024 is provisional. No economic data files were changed.
+- The URL restores the economic view and selected partner. Unavailable years, economies, missing flows and unmatched areas are distinguished from observed zero. Trade lines are illustrative, capped at twenty, and omitted where either endpoint has no shape.
+
+## Evidence
+
+32 Python tests and 6 frontend unit tests passed. The TypeScript and Vite production build passed. All 14 Edge tests passed on a local production preview under /Supply-Chain-Nexus/, including 1440 and 375 px layouts, automated axe checks, real values and direction, true zero versus missing data, year changes, late responses, integrity failures, globe fallback and non-polygon search. All 74 data files matched the served manifest checksums. The optional globe bundle triggers a Vite size advisory. See [run instructions](DEVELOPMENT.md).
+
+## Remaining work
+
+Phase 2 items 2.2 (World Bank downstream terms) and 2.18 (hosted Actions execution) remain open. Keep all work local without authorisation. Testing does not establish full accessibility, physical-phone or cross-browser compatibility. Detailed borders and historical boundary changes are outside this snapshot. Product records remain in local Parquet. [Sizing notes](DECISIONS.md) support targeted product partitions in Phase 5.
+
+Next when requested, continue Phase 4 with the existing sidebar as a foundation for expanded profiles, trends and comparisons. No founder action is required for local work. Use the explicit Python 3.13 environment because plain python selects 3.11 on this computer.

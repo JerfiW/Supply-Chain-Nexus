@@ -65,26 +65,28 @@ Objective: Establish reproducible access to credible economic statistics.
 Expected result: Validated, reproducible economic data ready for application integration. See the [Phase 1 and 2 audit](AUDIT.md) for evidence and boundaries.
 ### Phase 3 — Interactive global map
 Objective: Build the central geographical visualisation.
-- [ ] 3.1 Finalise the initial visual identity.
-- [ ] 3.2 Create the primary navigation.
-- [ ] 3.3 Implement the full-screen map layout.
-- [ ] 3.4 Integrate MapLibre.
-- [ ] 3.5 Integrate appropriate geographical boundaries.
-- [ ] 3.6 Connect actual economic statistics.
-- [ ] 3.7 Implement selectable economic indicators.
-- [ ] 3.8 Implement choropleth colour scales.
-- [ ] 3.9 Implement legends.
-- [ ] 3.10 Implement country hover information.
-- [ ] 3.11 Implement country selection.
-- [ ] 3.12 Implement country search.
-- [ ] 3.13 Implement year selection.
-- [ ] 3.14 Implement historical comparison.
-- [ ] 3.15 Implement trade direction filters.
-- [ ] 3.16 Implement bilateral flow visualisation.
-- [ ] 3.17 Implement source and freshness information.
-- [ ] 3.18 Optimise geographical rendering.
-- [ ] 3.19 Test responsiveness and accessibility.
+- [x] 3.1 Finalise the initial visual identity.
+- [x] 3.2 Create the primary navigation.
+- [x] 3.3 Implement the full-screen map layout.
+- [x] 3.4 Integrate MapLibre.
+- [x] 3.5 Integrate appropriate geographical boundaries.
+- [x] 3.6 Connect actual economic statistics.
+- [x] 3.7 Implement selectable economic indicators.
+- [x] 3.8 Implement choropleth colour scales.
+- [x] 3.9 Implement legends.
+- [x] 3.10 Implement country hover information.
+- [x] 3.11 Implement country selection.
+- [x] 3.12 Implement country search.
+- [x] 3.13 Implement year selection.
+- [x] 3.14 Implement historical comparison.
+- [x] 3.15 Implement trade direction filters.
+- [x] 3.16 Implement bilateral flow visualisation.
+- [x] 3.17 Implement source and freshness information.
+- [x] 3.18 Optimise geographical rendering.
+- [x] 3.19 Test responsiveness and accessibility.
 Expected result: A functional interactive world map displaying real economic indicators.
+
+Verified locally on codex/phase-3 with an Equal Earth map and optional MapLibre globe. Tests cover the 2024 WDI and BACI examples, 1960 and 2025 coverage, changes, map interactions, a production subpath preview, and automated accessibility checks in desktop and mobile-width Edge. See [status](STATUS.md) for limitations. Physical-device and additional browser checks remain part of Phase 8. Product-specific layers remain in Phase 5.
 ### Phase 4 — Country intelligence
 Objective: Develop comprehensive country-level analytical profiles.
 - [ ] 4.1 Create the country information sidebar.
