@@ -1,0 +1,3 @@
+﻿# Source register
+- [world-atlas 2.0.2](https://github.com/topojson/world-atlas) supplies Natural Earth 1:110m country polygons in TopoJSON. Static snapshot, manual review on upgrade, no observation year. Generalisation omits small areas. Names are display labels only. See [terms](../DATA_LICENSES.md).
+- [World Bank](https://data.worldbank.org/) annual macro indicators and [CEPII BACI](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37) bilateral merchandise flows are candidates only. Before ingestion verify definitions, dates, revisions, update cadence, access and redistribution for each series. See specification section 16.
