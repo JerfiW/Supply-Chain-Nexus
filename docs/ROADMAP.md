@@ -43,25 +43,25 @@ Objective: Create the complete technical and organisational foundation for Nexus
 Expected result: A working, locally runnable application foundation with professional repository organisation, documentation and a complete development plan.
 ### Phase 2 — Economic data infrastructure
 Objective: Establish reproducible access to credible economic statistics.
-- [ ] 2.1 Research and evaluate primary data providers.
-- [ ] 2.2 Verify data licensing and redistribution permissions.
-- [ ] 2.3 Establish the common country reference table.
-- [ ] 2.4 Establish data schemas.
-- [ ] 2.5 Connect to the World Bank API.
-- [ ] 2.6 Retrieve macroeconomic indicators.
-- [ ] 2.7 Retrieve historical merchandise trade data.
-- [ ] 2.8 Evaluate and integrate BACI.
-- [ ] 2.9 Standardise country identifiers.
-- [ ] 2.10 Standardise product classifications.
-- [ ] 2.11 Implement cleaning and transformation.
-- [ ] 2.12 Implement missing data handling.
-- [ ] 2.13 Implement source metadata.
-- [ ] 2.14 Calculate initial dependence indicators.
-- [ ] 2.15 Generate optimised frontend datasets.
-- [ ] 2.16 Test statistical accuracy.
-- [ ] 2.17 Test pipeline reproducibility.
-- [ ] 2.18 Introduce basic scheduled data collection.
-- [ ] 2.19 Document source limitations.
+- [x] 2.1 Research and evaluate primary data providers.
+- [x] 2.2 Verify data licensing and redistribution permissions.
+- [x] 2.3 Establish the common country reference table.
+- [x] 2.4 Establish data schemas.
+- [x] 2.5 Connect to the World Bank API.
+- [x] 2.6 Retrieve macroeconomic indicators.
+- [x] 2.7 Retrieve historical merchandise trade data.
+- [x] 2.8 Evaluate and integrate BACI.
+- [x] 2.9 Standardise country identifiers.
+- [x] 2.10 Standardise product classifications.
+- [x] 2.11 Implement cleaning and transformation.
+- [x] 2.12 Implement missing data handling.
+- [x] 2.13 Implement source metadata.
+- [x] 2.14 Calculate initial dependence indicators.
+- [x] 2.15 Generate optimised frontend datasets.
+- [x] 2.16 Test statistical accuracy.
+- [x] 2.17 Test pipeline reproducibility.
+- [x] 2.18 Introduce basic scheduled data collection.
+- [x] 2.19 Document source limitations.
 Expected result: Validated, reproducible economic data ready for application integration.
 ### Phase 3 — Interactive global map
 Objective: Build the central geographical visualisation.

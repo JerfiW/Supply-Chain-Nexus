@@ -17,4 +17,20 @@ The tests check the Python model, map geometry and Edge interactions. Close any 
 
 Use Node 26 and installed Microsoft Edge. If commands disappear, reopen VS Code and run py -0p, node -v, npm.cmd -v and git --version. Plain python may select 3.11. Choose .venv/Scripts/python.exe in VS Code. npm.cmd avoids PowerShell script restrictions.
 
-See [architecture](ARCHITECTURE.md) for folder roles. Geography is pinned in package-lock.json. Review boundary changes, licence and coverage before upgrading world-atlas and rerun all tests. There is no economic refresh command yet.
+See [architecture](ARCHITECTURE.md) for folder roles. Geography is pinned in package-lock.json. Review boundary changes, licence and coverage before upgrading world-atlas and rerun all tests.
+
+## Refresh economic data
+
+The app builds with the checked-in release. Rebuilding economic files is optional. Run the following from the repository root after installing Python dependencies. Use a new run name each time. Reserve a few GB of free space for the 301 MB archive, temporary annual CSV, DuckDB processing and local Parquet output.
+
+```powershell
+.venv\Scripts\python -m pipeline --fetch --name review1
+.venv\Scripts\python -m pipeline --raw data/processed/review1/raw --name replay1
+.venv\Scripts\python -m pytest -q
+```
+
+The first command collects and validates a candidate. The second replays its inputs offline. With the founder's existing data/raw cache, run `.venv\Scripts\python -m pipeline --name replay2` to reproduce the initial release without the network. Compare the two manifest.json files in the respective data subdirectories with Get-FileHash. Identical digests verify matching source checksums, metadata and browser partitions. Parquet binary layout may vary. Exact historical replay requires the captured inputs because provider URLs can change.
+
+The pipeline prints changes against frontend/public/data. Inspect any revisions, licences, year coverage, unusual jumps and reference changes before promoting a candidate in a separate local Git change. Copy only the candidate's data subdirectory, never raw inputs or Parquet files. Review removed files and update source notes and validation fixtures. Re-run tests and the build before committing.
+
+A coverage loss over 5% relative to any previously populated field-year, older release, changed BACI archive, inconsistent World Bank dates or malformed rows stops processing. Check the provider release and retry under a new name after transient failures. Investigate definition changes before adjusting validation. Existing releases remain untouched. A future GitHub run collects and compares on the fifth of each month at 06:23 UTC or by manual dispatch. It cannot publish.
