@@ -30,3 +30,7 @@ Supplier HHI sums the squares of incoming partner shares expressed as fractions.
 ## Checks on the first snapshot
 
 All 9,029 complete goods-and-services triples reconcile within 0.0000001 percentage points. Separately queried World Bank JSON for Germany in 2024 confirmed GDP of USD 4,748,338,173,578.12 and merchandise imports of USD 1,414,153,000,000. With exports of USD 1,676,408,000,000 the merchandise openness ratio is 65.0872%, compared with 79.0493% including services. An independent sum of the 2024 BACI CSV for exporter 156 and importer 276 yielded USD 149,480,011,357. Tests recompute HHI from squared dollar totals and verify direction, crosswalks, coverage, duplicates, nulls and output checksums.
+
+## Independent reconciliation
+
+The [source audit](../tests/source_audit.py) checks raw provider identifiers and all WDI cells. It sums BACI decimal thousands by ordered seller and buyer directly from the ZIP, then converts each sum to dollars and compares it with the shipped edges and the grouped Parquet rows. Snapshot tests recompute each merchandise direction directly from its inputs and check concentration using sums of squared dollar values divided by squared direction totals. See [the audit](AUDIT.md) for checks and limitations.

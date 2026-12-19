@@ -14,6 +14,8 @@ nav button{background:none;border:0;border-radius:0;border-bottom:2px solid tran
 nav [aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
 main{display:flex;flex-direction:column;min-height:calc(100svh - 70px);background:radial-gradient(ellipse,#113147,transparent 70%)}
 section{padding-top:26px}
+section div,output{min-width:0;overflow-wrap:anywhere}
+select{max-width:100%}
 h1{font-size:clamp(26px,3vw,44px);letter-spacing:-.04em;margin:5px 0}
 .map{width:100%;height:54vh;flex-grow:1}
 .land,.active{fill:#396179;stroke:#0c2535;stroke-width:.8;cursor:pointer;vector-effect:non-scaling-stroke}

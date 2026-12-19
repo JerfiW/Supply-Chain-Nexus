@@ -1,5 +1,7 @@
 """Synthetic fixtures for validation and failure paths."""
 import json
+from urllib.error import HTTPError
+from unittest.mock import patch
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -8,7 +10,7 @@ import pytest
 import yaml
 
 from pipeline import baci, wdi
-from pipeline.__main__ import guard
+from pipeline.__main__ import download, guard
 from pipeline.common import write
 
 
@@ -45,6 +47,15 @@ def test_coverage_guard():
                    dict(columns=["gdpUsd"]), dict(updated="2025-12-31")]:
         with pytest.raises(ValueError):
             guard(before | change, before)
+
+
+@pytest.mark.parametrize("status,headers", [(403, {}), (429, {}), (503, {"Retry-After": "600"})])
+def test_provider_backoff(tmp_path, status, headers):
+    url = "https://example.org/data"
+    with patch("pipeline.__main__.urlopen", side_effect=HTTPError(url, status, "", headers, None)) as get:
+        with pytest.raises(HTTPError):
+            download(url, tmp_path / "data")
+    get.assert_called_once()
 
 
 def test_baci_references(tmp_path):
@@ -108,7 +119,9 @@ def test_monthly_collection_is_read_only():
     job = workflow["jobs"]["collect"]
     assert job["if"] == "github.event.repository.visibility == 'public'"
     assert job["runs-on"] == "ubuntu-latest"
-    assert job["steps"][-1]["run"] == "python -m pipeline --fetch"
+    assert job["steps"][-2]["run"] == "python -m pipeline --fetch"
+    assert job["steps"][-1]["env"]["NEXUS_DATA"] == "data/processed/candidate/data"
+    assert "tests/source_audit.py" in job["steps"][-1]["run"]
 
 
 def test_changed_wdi_unit_rejected(tmp_path):

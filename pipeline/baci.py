@@ -113,6 +113,8 @@ def build(raw, out, refs):
             write(out / f"hhi-{year}.json", summaries)
     return {"years": stats, "classification": "HS22", "products": len(products),
             "economies": len(mapping), "updated": "2026-01-30", "url": PAGE,
+            "released": "2026-01-22", "provisionalYears": [2024],
+            "residualAreas": ["S19"],
             "attribution": "CEPII BACI V202601, Gaulier and Zignago (2010), CEPII WP 2010-23. "
                            "Nexus aggregated product flows in current USD and calculated partner HHI.",
             "license": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"}

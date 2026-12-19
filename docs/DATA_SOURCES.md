@@ -32,7 +32,7 @@ Latest version listed at retrieval was V202601. The archive readme dates the rel
 | 2023 | 11,641,922 | 30,121 | 22,954,965,564,348 |
 | 2024 | 11,250,411 | 28,909 | 22,944,492,970,774 |
 
-BACI reconciles mirror reports from UN Comtrade. Reporter coverage and revisions can affect recent results. The panels describe recorded trade, including residual categories. They cannot independently establish physical transport routes, value added or substitutability.
+BACI reconciles mirror reports from UN Comtrade. Reporter coverage and revisions can affect recent results. The [BACI FAQ](https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html) cautions that 2024 is provisional and documents that the archive records positive flows only. It describes 490 as a possible proxy for Taiwan. Nexus keeps that area as S19 without assigning it to Taiwan, because its scope can include other trade. The panels describe recorded trade, including residual categories. See [all 236 keys](ECONOMY_COVERAGE.md). They cannot independently establish physical transport routes, value added or substitutability.
 
 ## Geography and later sources
 

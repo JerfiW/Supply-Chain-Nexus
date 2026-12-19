@@ -34,3 +34,19 @@ The first command collects and validates a candidate. The second replays its inp
 The pipeline prints changes against frontend/public/data. Inspect any revisions, licences, year coverage, unusual jumps and reference changes before promoting a candidate in a separate local Git change. Copy only the candidate's data subdirectory, never raw inputs or Parquet files. Review removed files and update source notes and validation fixtures. Re-run tests and the build before committing.
 
 A coverage loss over 5% relative to any previously populated field-year, older release, changed BACI archive, inconsistent World Bank dates or malformed rows stops processing. Check the provider release and retry under a new name after transient failures. Investigate definition changes before adjusting validation. Existing releases remain untouched. A future GitHub run collects and compares on the fifth of each month at 06:23 UTC or by manual dispatch. It cannot publish.
+
+
+## Check the downloaded candidate against its sources
+
+From the root after the review1 fetch, run the following in PowerShell. The explicit audit scans all BACI product rows and compares provider data to the new candidate. Normal pytest discovery checks the Git snapshot without a download.
+
+```powershell
+$env:NEXUS_DATA = 'data/processed/review1/data'
+try {
+    .venv\Scripts\python -m pytest -q tests/test_snapshot.py tests/source_audit.py
+} finally {
+    Remove-Item Env:NEXUS_DATA
+}
+```
+
+Use NEXUS_RAW only if the inputs are outside the candidate's adjacent raw directory. An independent checkout needs the local development branch, as GitHub main did not contain the work when audited. Install dependencies there and use --fetch first. Do not copy caches into a clean-checkout test. The workflow follows the same sequence and cannot automatically publish or preserve historical input archives.

@@ -44,25 +44,25 @@ Expected result: A working, locally runnable application foundation with profess
 ### Phase 2 — Economic data infrastructure
 Objective: Establish reproducible access to credible economic statistics.
 - [x] 2.1 Research and evaluate primary data providers.
-- [x] 2.2 Verify data licensing and redistribution permissions.
+- [ ] 2.2 Verify data licensing and redistribution permissions. Indicator and BACI licences checked. Resolve the [downstream API terms question](../DATA_LICENSES.md) before publication.
 - [x] 2.3 Establish the common country reference table.
 - [x] 2.4 Establish data schemas.
 - [x] 2.5 Connect to the World Bank API.
 - [x] 2.6 Retrieve macroeconomic indicators.
 - [x] 2.7 Retrieve historical merchandise trade data.
-- [x] 2.8 Evaluate and integrate BACI.
+- [x] 2.8 Evaluate and integrate BACI. Verified for HS22 V202601, 2022–2024.
 - [x] 2.9 Standardise country identifiers.
-- [x] 2.10 Standardise product classifications.
+- [x] 2.10 Standardise product classifications. Six-digit HS22 only. No cross-revision harmonisation.
 - [x] 2.11 Implement cleaning and transformation.
 - [x] 2.12 Implement missing data handling.
 - [x] 2.13 Implement source metadata.
 - [x] 2.14 Calculate initial dependence indicators.
 - [x] 2.15 Generate optimised frontend datasets.
 - [x] 2.16 Test statistical accuracy.
-- [x] 2.17 Test pipeline reproducibility.
-- [x] 2.18 Introduce basic scheduled data collection.
+- [x] 2.17 Test pipeline reproducibility. Clean checkout passed with current sources. Archived inputs required if providers revise the vintage.
+- [ ] 2.18 Introduce basic scheduled data collection. Configured and checked locally. Hosted dispatch and monthly run unverified.
 - [x] 2.19 Document source limitations.
-Expected result: Validated, reproducible economic data ready for application integration.
+Expected result: Validated, reproducible economic data ready for application integration. See the [Phase 1 and 2 audit](AUDIT.md) for evidence and boundaries.
 ### Phase 3 — Interactive global map
 Objective: Build the central geographical visualisation.
 - [ ] 3.1 Finalise the initial visual identity.

@@ -122,6 +122,7 @@ def build(raw, out):
     require(all(max(col) >= 150 for col in zip(*counts.values())), "Insufficient WDI coverage")
     return refs, {"updated": updated, "columns": COLUMNS, "series": metadata,
                   "coverage": counts, "economies": len(refs),
-                  "attribution": "World Bank, World Development Indicators and listed providers. "
+                  "attribution": "The World Bank: World Development Indicators: see series.source for each provider. "
                                  "Nexus filtered and reshaped observations and calculated merchandise ratios and balances.",
+                  "terms": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
                   "license": "https://creativecommons.org/licenses/by/4.0/"}

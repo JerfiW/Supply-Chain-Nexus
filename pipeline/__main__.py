@@ -7,6 +7,7 @@ import time
 from http.client import HTTPException
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 from . import baci, wdi
@@ -28,6 +29,10 @@ def download(url, destination):
                     raise OSError("Incomplete download")
             return
         except (OSError, HTTPException) as error:
+            if isinstance(error, HTTPError):
+                # Defer to a later run on rate limits and explicit provider backoff.
+                if error.code < 500 or error.headers.get("Retry-After"):
+                    raise
             if attempt == 2:
                 raise RuntimeError(f"Could not retrieve {url}") from error
             time.sleep(2 ** attempt)
