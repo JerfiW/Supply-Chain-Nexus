@@ -60,7 +60,7 @@ Objective: Establish reproducible access to credible economic statistics.
 - [x] 2.15 Generate optimised frontend datasets.
 - [x] 2.16 Test statistical accuracy.
 - [x] 2.17 Test pipeline reproducibility. Clean checkout passed with current sources. Archived inputs required if providers revise the vintage.
-- [ ] 2.18 Introduce basic scheduled data collection. Configured and checked locally. Hosted dispatch and monthly run unverified.
+- [x] 2.18 Introduce basic scheduled data collection. [Hosted manual run passed](STATUS.md). First cron execution still pending.
 - [x] 2.19 Document source limitations.
 Expected result: Validated, reproducible economic data ready for application integration. See the [Phase 1 and 2 audit](AUDIT.md) for evidence and boundaries.
 ### Phase 3 — Interactive global map
@@ -158,7 +158,9 @@ Verified locally on codex/phase-6. [Model and evidence](METHODOLOGY.md#scenario-
 
 ### Phase 7 — Automated economic intelligence
 Objective: Allow routine updates without manual intervention.
-- [ ] 7.1 Configure scheduled GitHub Actions.
+
+Current scope covers hosted WDI API and BACI candidate validation only. Public bulk WDI and TiVA refresh, review and website publication remain manual. [Workflow and recovery steps](DEPLOYMENT.md).
+- [x] 7.1 Configure scheduled GitHub Actions.
 - [ ] 7.2 Establish automated release detection.
 - [ ] 7.3 Integrate recent monthly aggregate trade data.
 - [ ] 7.4 Integrate recent commodity-level statistics where possible.
@@ -176,14 +178,14 @@ Objective: Allow routine updates without manual intervention.
 Expected result: An application capable of automatically incorporating new economic data while retaining verified historical releases.
 ### Phase 8 — Testing and public launch
 
-See [release checks](STATUS.md) and [deployment](DEPLOYMENT.md). Layout checks use desktop Edge with emulated widths. The licence review covers the selected extracts only.
+See [release checks](STATUS.md) and [deployment](DEPLOYMENT.md). Layout checks use desktop Edge and Chrome with emulated widths. The licence review covers the selected extracts only.
 Objective: Make Nexus professionally presentable and publicly accessible.
 - [x] 8.1 Conduct comprehensive functional testing.
 - [x] 8.2 Conduct statistical accuracy testing.
 - [x] 8.3 Verify source attribution.
 - [x] 8.4 Verify licensing compliance.
 - [x] 8.5 Test data integrity.
-- [ ] 8.6 Test multiple browsers where available.
+- [x] 8.6 Test multiple browsers where available.
 - [x] 8.7 Test desktop layouts.
 - [x] 8.8 Test mobile layouts.
 - [ ] 8.9 Improve accessibility.
@@ -194,9 +196,9 @@ Objective: Make Nexus professionally presentable and publicly accessible.
 - [x] 8.14 Prepare professional screenshots.
 - [x] 8.15 Prepare GitHub Pages deployment.
 - [x] 8.16 Obtain publication authorization.
-- [ ] 8.17 Publish the website.
-- [ ] 8.18 Verify the live application.
-- [ ] 8.19 Prepare the first official release.
+- [x] 8.17 Publish the website.
+- [x] 8.18 Verify the live application.
+- [x] 8.19 Prepare the first official release.
 - [ ] 8.20 Prepare portfolio and professional materials.
 Expected result: A public, functional and professionally documented open-source geopolitical intelligence website.
 ### Phase 9 — Advanced geopolitical intelligence

@@ -45,3 +45,7 @@ Keep OECD TiVA independent from BACI, with manual candidate review, ten activity
 Use direct accounting on one historical BACI product selection at a time. Scale both annual amounts for the same duration. Make recovery an editable percentage of the gross disruption. Treat bilateral directions as separate import exposures to avoid counting sales and purchases of the same flow twice. Show case-specific totals and a clearly labelled worldwide comparison. Give missing links, unavailable denominators and simulated zeroes different states.
 
 Keep assumptions in the URL. Compute both cases locally and present them side by side without calculating a causal difference across incomparable periods. Preserve the supplier explorer for separate research. Defer monthly dynamics, automatic diversion, price and inventory models, elasticities, input-output propagation and macroeconomic forecasts. The next step is a separate founder review. No GitHub write or deployment was authorised.
+
+## Publication · 20 December 2026
+
+The founder subsequently authorised publication. Keep the original phase branches offline. Preserve milestone history on public main through reviewed copies using DataBank bulk WDI and GitHub no-reply attribution. All three economic sources are included under [their respective conditions](../DATA_LICENSES.md). Use manual deployment and separate read-only candidate checks. See [verified results](STATUS.md) and [operations](DEPLOYMENT.md).
