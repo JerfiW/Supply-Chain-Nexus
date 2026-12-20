@@ -23,6 +23,10 @@ import { World } from './World'
 import { Search } from './Search'
 import './style.css'
 import './profile.css'
+import './strategy.css'
+import Strategy, { type Filters } from './Strategy'
+import ValueAdded from './ValueAdded'
+import { baskets } from './commodities'
 
 const initial = new URLSearchParams(location.search)
 const get = (name: string) => initial.get(name) ?? ''
@@ -89,6 +93,19 @@ function Methods({ back }: { back: () => void }) {
         unspecified goods. Chapter names are shortened. A gap means no observation. Downloads keep
         missing numbers blank.
       </p>
+      <h2>Strategic supply chains and value added</h2>
+      <p>
+        Supply chains uses recorded HS22 trade in 2022–2024. Search by code or product name, or choose a
+        research group. Combined groups count each code once. The dependency map shows concentration or a
+        partner’s share. The bilateral view compares the same flow with the buyer’s imports and seller’s
+        exports. Supplier lists describe recorded trade without estimating replacement capacity.
+      </p>
+      <p>
+        Value added uses{' '}
+        <a href="https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html">OECD TiVA 2026</a>{' '}
+        input-output estimates for 1995–2024. Its industries cover goods and services. They do not
+        identify HS products. Neither view predicts GDP or welfare losses.
+      </p>
       <h2>Coverage and attribution</h2>
       <p>
         Figures use current US dollars unless indicated. Reported zeros are retained. Missing inputs, a
@@ -118,6 +135,15 @@ function Methods({ back }: { back: () => void }) {
 }
 
 function App() {
+  const [section, setSection] = useState(['supply', 'tiva'].includes(get('view')) ? get('view') : '')
+  const [filters, setFilters] = useState<Filters>({
+    year: [2022, 2023, 2024].includes(+get('sy')) ? +get('sy') : 2024,
+    product: /^\d{6}$/.test(get('hs')) || Object.hasOwn(baskets, get('hs')) ? get('hs') : '850760',
+    extra: Object.hasOwn(baskets, get('union')) ? get('union') : '',
+    partner: /^[A-Z0-9]{3}$/.test(get('peer')) ? get('peer') : 'CHN',
+    tab: [1, 2, 3].includes(+get('tab')) ? +get('tab') : 0,
+    side: get('side') === 'exports' && get('tab') !== '2' ? 'exports' : 'imports',
+  })
   const [methods, showMethods] = useState(false)
   const [attempt, retry] = useState(0)
   const [metric, setMetric] = useState<Metric>(start)
@@ -251,7 +277,21 @@ function App() {
     switchMetric(direction === 'imports' ? 'from' : 'to')
     setLines(true)
   }
+  function openSection(view: string) {
+    setSection(view)
+    showMethods(false)
+    showProfile(false)
+    window.scrollTo(0, 0)
+  }
+  function openProfile(area: string) {
+    if (section === 'supply') setObservation(filters.year)
+    select(area)
+    setSection('')
+    showProfile(true)
+    setBenchmark('')
+  }
   function backToMap() {
+    setSection('')
     showMethods(false)
     showProfile(false)
     window.scrollTo(0, 0)
@@ -280,6 +320,16 @@ function App() {
       params.set('observation', String(observation))
       if (benchmark) params.set('vs', benchmark)
     }
+    if (section) params.set('view', section)
+    if (section === 'supply') {
+      const { year, product, side, partner, extra, tab } = filters
+      params.set('sy', String(year))
+      params.set('hs', product)
+      params.set('side', side)
+      params.set('peer', partner)
+      params.set('tab', String(tab))
+      if (extra) params.set('union', extra)
+    }
     history.replaceState(null, '', '?' + params)
   }, [
     name,
@@ -294,6 +344,8 @@ function App() {
     profile,
     observation,
     benchmark,
+    section,
+    filters,
   ])
 
   return (
@@ -314,8 +366,14 @@ function App() {
           NEXUS
         </strong>
         <nav>
-          <button aria-pressed={!methods && !profile} onClick={backToMap}>
+          <button aria-pressed={!methods && !profile && !section} onClick={backToMap}>
             Global explorer
+          </button>
+          <button aria-pressed={!methods && section === 'supply'} onClick={() => openSection('supply')}>
+            Supply chains
+          </button>
+          <button aria-pressed={!methods && section === 'tiva'} onClick={() => openSection('tiva')}>
+            Value added
           </button>
           <button aria-pressed={methods} onClick={() => showMethods(true)}>
             Methodology
@@ -329,8 +387,37 @@ function App() {
           }}
         />
       </header>
-      {methods && <Methods back={profile ? () => showMethods(false) : backToMap} />}
-      {profile &&
+      {methods && <Methods back={profile || section ? () => showMethods(false) : backToMap} />}
+      {!methods &&
+        section &&
+        (refs.error || manifest.error ? (
+          <main>
+            <div role="alert">
+              Directory unavailable. <button onClick={() => retry(attempt + 1)}>Retry</button>
+            </div>
+          </main>
+        ) : meta && refs.data ? (
+          section === 'supply' ? (
+            <Strategy
+              entry={entry}
+              entries={entries}
+              meta={meta}
+              choose={choose}
+              names={names}
+              filter={filters}
+              update={setFilters}
+              profile={openProfile}
+            />
+          ) : (
+            <ValueAdded entry={entry} entries={entries} choose={choose} />
+          )
+        ) : (
+          <main>
+            <p role="status">Loading directory…</p>
+          </main>
+        ))}
+      {!section &&
+        profile &&
         !methods &&
         (meta && entry && refs.data ? (
           <Profile
@@ -343,6 +430,15 @@ function App() {
             benchmark={benchmark}
             setBenchmark={setBenchmark}
             initialDirection={direction}
+            research={(key) => {
+              if (key === 'supply')
+                setFilters({
+                  ...filters,
+                  year: meta.baci.years[observation] ? observation : 2024,
+                  tab: 0,
+                })
+              openSection(key)
+            }}
             back={backToMap}
             mapPair={(side, code) => {
               setYear(observation)
@@ -366,7 +462,7 @@ function App() {
             )}
           </main>
         ))}
-      <main hidden={methods || profile}>
+      <main hidden={!!section || methods || profile}>
         <section className="toolbar" aria-label="Map controls">
           <label>
             Indicator

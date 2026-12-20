@@ -33,3 +33,9 @@ Use annual two-digit country aggregates for the first product charts. They add a
 The profile compares two economies at a common year. It reuses the map directory, including non-polygon territories. Display names and source keys identify the selected area. No flag set has been added for territories, grouped or disputed areas. Keep the profile year independent so historical research does not change an existing map comparison. A user can explicitly map a profiled partner.
 
 Measure national exposure within WDI and bilateral exposure within BACI. Avoid a cross-source bilateral export-to-GDP calculation until the respective reporting units have been reconciled. CSV files are created on the user’s machine for local research. The World Bank downstream review and hosted workflow verification remain open.
+
+## Phase 5 decisions
+
+Retain the Phase 4 chapter view. A separate compressed layer fits all recorded six-digit USD observations within the static budget. Partition by heading to share both directions and all three years in one request. Keep raw quantities offline. Use explicit, versioned code lists and a set union to avoid double-counting. Report concentration by one measure at a time. Order possible suppliers by global recorded exports without speculative weights.
+
+Keep OECD TiVA independent from BACI, with manual candidate review, ten activity selections and named origins for 2024 only. Retain published levels even when components differ. Hide a share with a zero published denominator. Do not infer shock propagation, substitution capacity or political leverage. Release review includes OECD metadata status, World Bank downstream terms and a hosted test of the read-only workflow.

@@ -5,12 +5,16 @@ import { directory, type References } from './geography'
 
 // Share pending downloads and keep a bounded set of recent, validated files.
 const cache = new Map<string, Promise<unknown>>()
-function read<T>(file: string, hash: string | undefined, parse: (input: unknown) => T) {
-  const key = file + hash
-  const previous = cache.get(key)
-  if (previous) return previous as Promise<T>
-  const request = fetch(import.meta.env.BASE_URL + 'data/' + file, { cache: 'no-cache' })
-    .then(async (response) => {
+// Promote these independent releases only after their candidate audits.
+export const release = {
+  files: {
+    'products/index.json': '5a6e2fc054bbc79dbe912081005f6304cfdce484a6e91032bf8051de42ef212d',
+    'tiva/index.json': 'e0b3ad3948559a54ac67d8df894c79b1b604b36a57cfc79ec217330fe54cf7bd',
+  },
+}
+export function checkedBytes(file: string, hash?: string) {
+  return fetch(import.meta.env.BASE_URL + 'data/' + file, { cache: 'no-cache' }).then(
+    async (response) => {
       if (!response.ok) throw Error(file)
       const bytes = await response.arrayBuffer()
       if (hash && globalThis.crypto?.subtle) {
@@ -18,8 +22,16 @@ function read<T>(file: string, hash: string | undefined, parse: (input: unknown)
         const hex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
         if (hex !== hash) throw Error('Snapshot mismatch')
       }
-      return parse(JSON.parse(new TextDecoder().decode(bytes)))
-    })
+      return bytes
+    },
+  )
+}
+function read<T>(file: string, hash: string | undefined, parse: (input: unknown) => T) {
+  const key = file + hash
+  const previous = cache.get(key)
+  if (previous) return previous as Promise<T>
+  const request = checkedBytes(file, hash)
+    .then((bytes) => parse(JSON.parse(new TextDecoder().decode(bytes))))
     .catch((error) => {
       cache.delete(key)
       throw error
@@ -29,7 +41,12 @@ function read<T>(file: string, hash: string | undefined, parse: (input: unknown)
   return request
 }
 
-function useFile<T>(file: string, parse: (v: unknown) => T, attempt: number, manifest?: Manifest) {
+export function useFile<T>(
+  file: string,
+  parse: (v: unknown) => T,
+  attempt: number,
+  manifest?: Pick<Manifest, 'files'>,
+) {
   const hash = manifest?.files[file]
   const key = file + hash + attempt
   const [result, set] = useState<{ key: string; data?: T; error?: boolean }>({ key: '' })

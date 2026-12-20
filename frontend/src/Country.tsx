@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { usePeriod } from './data'
 import { compact, exact, format, type Direction, type Manifest, type Period } from './economics'
 import type { Entry } from './geography'
@@ -28,6 +28,7 @@ type Props = {
   initialDirection: Direction
   benchmark: string
   setBenchmark: (c: string) => void
+  research: (key: string) => void
   back: () => void
   mapPair: (side: Direction, partner: string) => void
 }
@@ -98,6 +99,7 @@ export default function Profile({
   initialDirection,
   benchmark,
   setBenchmark,
+  research,
   back,
   mapPair,
 }: Props) {
@@ -135,9 +137,17 @@ export default function Profile({
   return (
     <main className="profile">
       <div className="profileTop">
-        <button className="back" onClick={back}>
-          ← Back to map
-        </button>
+        <div className="researchLinks">
+          <button className="back" onClick={back}>
+            ← Back to map
+          </button>
+          {entry.ref?.baci && code !== 'MYT' && (
+            <button onClick={() => research('supply')}>
+              Product dependencies {available ? year : 2024} ↗
+            </button>
+          )}
+          <button onClick={() => research('tiva')}>OECD value added ↗</button>
+        </div>
         <div className="identity">
           <div className="kicker">Country intelligence{code ? ' / ' + code : ''}</div>
           <h1 tabIndex={-1} ref={ref}>

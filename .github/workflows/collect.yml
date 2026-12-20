@@ -26,3 +26,9 @@ jobs:
         env:
           NEXUS_DATA: data/processed/candidate/data
         run: python -m pytest -q tests/test_snapshot.py tests/source_audit.py
+      - name: Package and verify detailed BACI records
+        env:
+          NEXUS_DATA: data/processed/candidate/data
+        run: |
+          python -m pipeline.products data/processed/candidate
+          python -m pytest -q tests/product_audit.py

@@ -86,7 +86,7 @@ Objective: Build the central geographical visualisation.
 - [x] 3.19 Test responsiveness and accessibility.
 Expected result: A functional interactive world map displaying real economic indicators.
 
-Verified locally on codex/phase-3 with an Equal Earth map and optional MapLibre globe. Tests cover the 2024 WDI and BACI examples, 1960 and 2025 coverage, changes, map interactions, a production subpath preview, and automated accessibility checks in desktop and mobile-width Edge. See [status](STATUS.md) for limitations. Physical-device and additional browser checks remain part of Phase 8. Product-specific layers remain in Phase 5.
+Verified locally on codex/phase-3 with an Equal Earth map and optional MapLibre globe. Tests cover the 2024 WDI and BACI examples, 1960 and 2025 coverage, changes, map interactions, a production subpath preview, and automated accessibility checks in desktop and mobile-width Edge. See [status](STATUS.md) for limitations. Physical-device and additional browser checks remain part of Phase 8. See Phase 5 for product-specific layers.
 ### Phase 4 — Country intelligence
 Objective: Develop comprehensive country-level analytical profiles.
 - [x] 4.1 Create the country information sidebar.
@@ -106,27 +106,32 @@ Objective: Develop comprehensive country-level analytical profiles.
 - [x] 4.15 Document limitations.
 Expected result: Detailed economic intelligence profiles for countries with sufficient data coverage.
 
-Local verification on codex/phase-4 covers two economies at a time and the available annual series. Step 4.6 covers all recorded imports and exports grouped by two-digit HS22 prefix, across partners, for 2022–2024. Step 4.11 covers national gross trade relative to GDP within WDI and reciprocal partner exposure within BACI. The additional bilateral export-to-GDP measure in specification §14.11 remains deferred pending reconciliation of customs and national accounting areas. No strategic classification, bloc analysis, six-digit trade browser or product-specific bilateral exposure is claimed here. See [methods](METHODOLOGY.md) and [evidence](STATUS.md). All Phase 5 items remain open.
+Local verification on codex/phase-4 covers two economies at a time and the available annual series. Step 4.6 covers all recorded imports and exports grouped by two-digit HS22 prefix, across partners, for 2022–2024. Step 4.11 covers national gross trade relative to GDP within WDI and reciprocal partner exposure within BACI. The additional bilateral export-to-GDP measure in specification §14.11 remains deferred pending reconciliation of customs and national accounting areas. No strategic classification, bloc analysis, six-digit trade browser or product-specific bilateral exposure is claimed here. See [methods](METHODOLOGY.md) and [evidence](STATUS.md).
 
 ### Phase 5 — Strategic supply chain intelligence
 Objective: Investigate product-specific international economic vulnerabilities.
-- [ ] 5.1 Define strategic commodity categories.
-- [ ] 5.2 Document relevant HS product codes.
-- [ ] 5.3 Integrate product-level bilateral trade.
-- [ ] 5.4 Create commodity selection controls.
-- [ ] 5.5 Implement commodity-specific maps.
-- [ ] 5.6 Implement commodity-specific country profiles.
-- [ ] 5.7 Calculate bilateral dependency.
-- [ ] 5.8 Calculate global export concentration.
-- [ ] 5.9 Calculate bilateral asymmetry.
-- [ ] 5.10 Calculate revealed comparative advantage.
-- [ ] 5.11 Implement vulnerability rankings.
-- [ ] 5.12 Implement the bilateral relationship explorer.
-- [ ] 5.13 Develop alternative supplier identification.
-- [ ] 5.14 Implement trade network visualisations.
-- [ ] 5.15 Validate commodity classifications and calculations.
-- [ ] 5.16 Document all methods.
+- [x] 5.1 Define strategic commodity categories.
+- [x] 5.2 Document relevant HS product codes.
+- [x] 5.3 Integrate product-level bilateral trade.
+- [x] 5.4 Create commodity selection controls.
+- [x] 5.5 Implement commodity-specific maps.
+- [x] 5.6 Implement commodity-specific country profiles.
+- [x] 5.7 Calculate bilateral dependency.
+- [x] 5.8 Calculate global export concentration.
+- [x] 5.9 Calculate bilateral asymmetry.
+- [x] 5.10 Calculate revealed comparative advantage.
+- [x] 5.11 Implement vulnerability rankings.
+- [x] 5.12 Implement the bilateral relationship explorer.
+- [x] 5.13 Develop alternative supplier identification.
+- [x] 5.14 Implement trade network visualisations.
+- [x] 5.15 Validate commodity classifications and calculations.
+- [x] 5.16 Document all methods.
 Expected result: A substantive economic security application capable of examining strategic commodity dependencies.
+
+Verified locally on codex/phase-5. See the [classification](STRATEGIC_PRODUCTS.md), [calculations](METHODOLOGY.md), [source coverage](DATA_SOURCES.md) and [test record](STATUS.md). The supply-chain view includes all observed HS22 product values for 2022–2024, 12 versioned selections and links to the country profiles. A separate OECD TiVA 2026 view adds annual estimates for 1995–2024 and named origins for 2024.
+
+Step 5.11 ranks economies by supplier or destination concentration as a single exposure indicator. Step 5.13 screens recorded exporters without assuming replacement capacity. Step 5.14 shows the selected economy’s network of leading trade relationships with mapped endpoints. No composite risk model, physical routing or scenario estimates are claimed. Public reuse review and hosted execution remain open.
+
 ### Phase 6 — Geopolitical scenario laboratory
 Objective: Build the interactive economic disruption simulator.
 - [ ] 6.1 Establish model assumptions and formulas.

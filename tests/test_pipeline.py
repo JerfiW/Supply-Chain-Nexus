@@ -119,9 +119,13 @@ def test_monthly_collection_is_read_only():
     job = workflow["jobs"]["collect"]
     assert job["if"] == "github.event.repository.visibility == 'public'"
     assert job["runs-on"] == "ubuntu-latest"
-    assert job["steps"][-2]["run"] == "python -m pipeline --fetch"
-    assert job["steps"][-1]["env"]["NEXUS_DATA"] == "data/processed/candidate/data"
-    assert "tests/source_audit.py" in job["steps"][-1]["run"]
+    fetch, audit, products = job["steps"][-3:]
+    assert fetch["run"] == "python -m pipeline --fetch"
+    assert audit["env"]["NEXUS_DATA"] == products["env"]["NEXUS_DATA"] == "data/processed/candidate/data"
+    assert "tests/source_audit.py" in audit["run"]
+    assert products["run"].splitlines() == [
+        "python -m pipeline.products data/processed/candidate",
+        "python -m pytest -q tests/product_audit.py"]
 
 
 def test_changed_wdi_unit_rejected(tmp_path):

@@ -1,0 +1,301 @@
+header {
+  gap: 2.7vw;
+}
+nav {
+  gap: 1.6vw;
+}
+nav button {
+  white-space: nowrap;
+}
+.researchLinks {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--accent);
+  gap: 8px;
+}
+.researchLinks .back {
+  margin-right: auto;
+}
+.strategy h1 {
+  margin: 8px 0 12px;
+}
+.strategy > h2 {
+  max-width: 95%;
+  font-size: 18px;
+}
+.strategy .picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr 1fr;
+  gap: 12px;
+  padding: 14px 18px;
+  margin: 10px 0 18px;
+}
+.strategy .picker input {
+  width: 100%;
+  padding: 8px 12px;
+  background: #0b1725;
+  border: 1px solid #385064;
+  border-radius: 7px;
+  color: #fff;
+  font-size: 14px;
+}
+.strategy .picker input::placeholder {
+  color: var(--mute);
+}
+.strategy .picker p {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.strategy .definition {
+  margin-top: 8px;
+}
+.strategy .tradeTitle {
+  margin-top: 16px;
+  align-items: flex-end;
+}
+.strategy .tradeTitle label {
+  max-width: 24%;
+}
+.strategy .tradeTitle .switch {
+  margin-block: 0;
+}
+.strategy .profileTabs {
+  margin-top: 14px;
+}
+.strategy .large {
+  color: var(--accent);
+  font-size: 24px;
+}
+.strategy .mini {
+  margin-top: 12px;
+  color: var(--mute);
+}
+.strategy b {
+  color: var(--text);
+}
+.strategy .barRow b,
+.strategy .caution {
+  color: var(--accent);
+}
+.strategy .caution {
+  color: #ffd18a;
+}
+.strategy .marketSplit {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.strategy .productMap {
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+.productMap .controlRow {
+  margin: 0 0 12px;
+}
+.productMap .controlRow select:first-child {
+  flex: 0 1 auto;
+  max-width: 50%;
+}
+.productMap .world {
+  min-height: 310px;
+  margin: 0;
+}
+.productMap .projection {
+  top: -49px;
+  right: 0;
+}
+.productMap .legend {
+  margin: 0 auto 8px;
+}
+.productMap p {
+  text-align: center;
+}
+.strategy .ranked {
+  max-height: 385px;
+}
+.strategy .tableScroll {
+  overflow: auto;
+  max-height: 510px;
+  scrollbar-color: #34536a transparent;
+}
+.strategy .tableScroll table {
+  table-layout: auto;
+  white-space: nowrap;
+  min-width: 530px;
+}
+.strategy .tableScroll th:first-child {
+  width: auto;
+}
+.strategy .tableScroll th,
+.strategy .tableScroll td {
+  padding: 8px;
+}
+.strategy .tableScroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  color: var(--mute);
+}
+.strategy .tableScroll th button {
+  padding: 4px;
+  color: var(--accent);
+}
+.strategy .tableScroll th button:disabled {
+  color: var(--mute);
+}
+.strategy .columns table th:first-child {
+  width: 15%;
+}
+.strategy .columns table th:nth-child(2) {
+  width: 35%;
+}
+.strategy.tiva .columns .card:first-child th {
+  width: 60%;
+}
+.strategy.tiva .tradeTitle label:nth-child(2) {
+  max-width: min(580px, 50%);
+}
+.strategy .between {
+  flex-wrap: wrap;
+}
+.strategy .card .between select {
+  max-width: 100%;
+}
+.strategy.tiva .tableScroll table {
+  min-width: 0;
+  white-space: normal;
+}
+.strategy.tiva .tableScroll td {
+  white-space: nowrap;
+}
+.strategy .card p + .action {
+  margin-top: 10px;
+}
+.strategy .columns .card > table th:last-child {
+  color: var(--mute);
+}
+.strategy .tradeTitle label select {
+  min-width: 0;
+}
+.strategy .tableScroll:focus-visible {
+  outline: 2px solid #ffcf84;
+}
+@media (max-width: 720px) {
+  .strategy:not(.tiva) .tableScroll:before {
+    content: 'Scroll horizontally for more columns →';
+    color: var(--mute);
+    font-size: 12px;
+  }
+}
+.strategy .productMap .controlRow button[aria-pressed='false'] {
+  background: transparent;
+}
+.strategy .profileTabs .action:disabled {
+  color: var(--mute);
+}
+@media (max-width: 1080px) {
+  header {
+    gap: 14px;
+  }
+  nav {
+    gap: 12px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  .strategy .picker {
+    grid-template-columns: 1fr 1fr;
+  }
+  .strategy .marketSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .strategy .tradeTitle label {
+    max-width: 45%;
+  }
+}
+@media (max-width: 900px) {
+  header {
+    padding: 10px 4vw;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  nav button {
+    padding: 6px 0;
+  }
+  .search {
+    width: 55%;
+  }
+}
+@media (max-width: 720px) {
+  nav button {
+    font-size: clamp(10px, 2.95vw, 13px);
+  }
+  .search {
+    width: 56%;
+    padding-left: 5px;
+  }
+  .search input {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+  .strategy .picker {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .strategy .tradeTitle,
+  .strategy .tradeTitle label,
+  .strategy.tiva .tradeTitle label:nth-child(2) {
+    max-width: 100%;
+  }
+  .strategy .tradeTitle label {
+    flex: 1 1 40%;
+  }
+  .strategy .tradeTitle .switch {
+    width: 100%;
+  }
+  .strategy .profileTabs {
+    column-gap: 10px;
+  }
+  .strategy .productMap {
+    padding: 11px;
+  }
+  .productMap .projection {
+    top: auto;
+    bottom: 3px;
+    left: 0;
+    right: auto;
+  }
+  .productMap .world {
+    min-height: 65vw;
+  }
+  .productMap .controlRow select:first-child {
+    flex: 1;
+    max-width: 100%;
+  }
+  .strategy .tableScroll table {
+    font-size: 13px;
+  }
+  .researchLinks {
+    gap: 0;
+    font-size: 12px;
+  }
+  .researchLinks button {
+    padding: 6px;
+  }
+  .strategy.tiva .tradeTitle label:nth-child(2) {
+    flex-basis: 100%;
+  }
+  .strategy.tiva .columns .card:first-child th {
+    width: 55%;
+  }
+}

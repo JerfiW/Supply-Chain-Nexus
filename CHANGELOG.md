@@ -5,3 +5,6 @@
 - Audited the first two phases, rebuilt without caches, corrected geographic coverage and source notices, and added source-to-candidate reconciliation. See [the audit](docs/AUDIT.md).
 - Added an interactive flat map and optional globe, ten economic map views, year comparisons, search, country indicators, directed partner tables and lines, shareable query parameters, source notes and subpath browser tests.
 - Added expanded country profiles with matched-year comparisons, historical charts, partner and chapter rankings, bilateral balances, reciprocal exposure, concentration ratios and local CSV exports. Reconciled the new 2022–2024 HS22 chapter partitions against original BACI records.
+
+- Added searchable six-digit BACI dependencies, twelve versioned research groups, mapped trade links, bilateral comparisons, supplier discovery, concentration rankings, export specialisation and CSV exports. Added compressed static delivery and source reconciliation.
+- Added a separate OECD TiVA 2026 view with five annual measures, 2024 value-added origins, activity filters, charts and downloads. Added candidate replay, independent audits, accessibility checks and [Phase 5 handover](docs/STATUS.md).

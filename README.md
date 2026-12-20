@@ -12,6 +12,10 @@ Choose **Full country profile** in the sidebar. Compare two economies, inspect h
 
 Sources include The World Bank, World Development Indicators and its [listed providers](frontend/public/data/manifest.json), CEPII BACI HS22 V202601 (catalogue updated 30 January 2026) and Natural Earth. Nexus calculates ratios, aggregates trade and draws relationships. [World Bank dataset terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets) and [data rights](DATA_LICENSES.md) apply. Public distribution review is still open.
 
+Choose **Supply chains** to investigate a product such as 850760 (lithium-ion accumulators), combine [strategic groups](docs/STRATEGIC_PRODUCTS.md), map partner shares, compare bilateral flows, screen potential suppliers and download tables. All 5,606 observed HS22 products are searchable. Only the required headings load.
+
+Choose **Value added** for [OECD TiVA 2026](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html) estimates across 83 economies and ten activity selections, 1995–2024, with origins for 2024. OECD Data Explorer, accessed 20 December 2026. Keep OECD acknowledgement downstream. These industry estimates are separate from direct merchandise flows. See [coverage](docs/DATA_SOURCES.md) and the [local verification report](docs/STATUS.md).
+
 ## Run on Windows
 With Node 26 and npm installed, open PowerShell in the repository and run
 

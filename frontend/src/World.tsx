@@ -1,4 +1,4 @@
-﻿import { lazy, memo, Suspense, useEffect, useRef, useState } from 'react'
+﻿import { lazy, memo, useId, Suspense, useEffect, useRef, useState } from 'react'
 import { grid, regions, type Arc, type Entry } from './geography'
 
 function UnavailableGlobe({ fail }: { fail: () => void }) {
@@ -32,6 +32,7 @@ const Flat = memo(function Flat({
   hover,
   reset,
 }: Layer & { reset: () => void }) {
+  const arrow = useId()
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState<number[] | null>(null)
   const drag = useRef<{ x: number; y: number; active: boolean }>({ x: 0, y: 0, active: false })
@@ -80,7 +81,7 @@ const Flat = memo(function Flat({
       >
         <defs>
           <marker
-            id="arrow"
+            id={arrow}
             viewBox="0 0 10 10"
             refX="8"
             refY="5"
@@ -127,7 +128,7 @@ const Flat = memo(function Flat({
                 d={arc.shape}
                 stroke="#ffd283"
                 strokeWidth={arc.width}
-                markerEnd="url(#arrow)"
+                markerEnd={'url(#' + arrow + ')'}
                 fill="none"
                 vectorEffect="non-scaling-stroke"
               />

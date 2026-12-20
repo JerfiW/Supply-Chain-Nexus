@@ -33,7 +33,7 @@ frontend/src/geography.ts converts bundled topology into projected SVG paths. ma
 ### Explorer
 
 - data.ts fetches the manifest relative to Vite's BASE_URL and reads only the required year partitions. It checks SHA-256 against the manifest where Web Crypto is available (including localhost and HTTPS). This detects a mixed or damaged snapshot, not deliberate replacement of the manifest. Failed requests are evicted for retry. A bounded 16-entry in-memory cache shares pending downloads. Result keys prevent a slow response for an earlier year from populating the current view.
-- economics.ts indexes columns by manifest field name. It builds incoming and outgoing books in one pass over each requested flow matrix. The map and panel share calculation, missingness and formatting functions. Comparison loads only the baseline layer required by the indicator. The selected profile can also request current-year WDI, HHI and flow files for context. No product-level records are sent to the client.
+- economics.ts indexes columns by manifest field name. It builds incoming and outgoing books in one pass over each requested flow matrix. The map and panel share calculation, missingness and formatting functions. Comparison loads only the baseline layer required by the indicator. The selected profile can also request current-year WDI, HHI and flow files for context. The global explorer alone requests no six-digit records.
 - main.tsx stores analytical controls in the URL. Zoom, projection and panel scroll position are local display preferences. Search.tsx accepts names and codes, with a separate native selector. Panel.tsx exposes exact bilateral values and denominators, annual context and the full list of recorded partners.
 - World.tsx renders precomputed Equal Earth paths and graticules. Zoom and pan change the SVG viewport. Hover movement reuses the map component. Globe.tsx lazily loads MapLibre GL JS and its bundled worker with the same local geometry and colours. D3 splits non-polar date-line crossings for MapLibre. The flat map remains available if WebGL or the globe module fails. MapLibre's optional chunk exceeds Vite's 500 kB warning threshold. It stays out of the initial download.
 
@@ -45,8 +45,40 @@ History.tsx loads the selected annual WDI window or the three HHI years. Trade.t
 
 profile.ts computes concentration ratios, effective counts, reciprocal exposures and chapter shares. CSV creation runs locally. Overview and history exports keep blank numeric cells for missing observations. Partner and product exports list all recorded rows in the chosen direction across all three years, independent of the display limit. A missing row carries no zero claim.
 
-The additional chapter files occupy 1,069,967 bytes before compression. The complete data directory is 5,559,129 bytes including the manifest. The sidebar alone requests no chapter files. The raw ZIP and six-digit flow Parquet stay out of Git and the production build.
+The additional chapter files occupy 1,069,967 bytes before compression. The original Phase 4 data layer is 5,559,129 bytes including the manifest. The sidebar alone requests no chapter files. The raw ZIP and six-digit flow Parquet stay out of Git and the production build.
 
 ### Candidate collection
 
 .github/workflows/collect.yml defines manual and monthly candidate checks. It has read access only. It will run on a standard Linux runner for a public repository after an authorised push to the default branch and Actions enablement. [GitHub billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) covers this runner type. The job verifies the candidate against its input archives, logs differences and discards its workspace. There is no artifact storage, commit, deployment or paid fallback. Persistent automated release promotion belongs to Phase 7.
+
+## Phase 5 data delivery
+
+The original 78 files and manifest remain unchanged. Two independently checked subdirectories extend the release. The application pins both index SHA-256 digests in [data.ts](../frontend/src/data.ts). Each index identifies its files by digest. Verification uses Web Crypto where available, including HTTPS and localhost. Use the repository base path for every request. Damaged responses are retried only on request. No provider API, new runtime dependency or paid service is required.
+
+### Products
+
+[pipeline.products](../pipeline/products.py) sorts the three annual Parquet partitions by HS22 code, year, exporter and importer, using DuckDB with three threads and a 2 GB memory setting. Packing took 56.1 seconds locally after the original pipeline. It checks counts and dollars against each annual total and writes a new candidate directory. The read-only collection job now packs and independently reconciles these files after checking the original inputs. No hosted run has been verified.
+
+- products/index.json holds schema 1, the archive and dictionary digests, years, area keys, row counts by code and year, and file digests. The area byte is the zero-based position in this index, never an ISO code.
+- Each four-digit heading has one binary file containing **all three years**. For each record store an exporter byte, an importer byte and six little-endian bytes of whole current USD. Store the first byte of every row together, then the second and so on across eight blocks. Compress once with gzip level 5 and mtime 0. Serve as ordinary .bin bytes without declaring the inner gzip as HTTP content encoding.
+- [Strategy](../frontend/src/Strategy.tsx) loads the dictionary and index on entry. [products.ts](../frontend/src/products.ts) requests up to four distinct headings concurrently, decompresses with the browser’s DecompressionStream and locates selected rows by lexicographically sorted six-character code and chronological count offsets. It accumulates each unique code once per seller and buyer. Market totals, ranks, ratios and maps are computed locally. The world ranking additionally uses the selected year’s all-merchandise matrix for RCA.
+- The current selection’s decoded markets serve changes of year, reporter, direction and partner. Changing products can fetch fresh headings. Group selections may require several downloads. A modern browser with gzip stream support is required for product analysis. Neither physical quantities nor raw CSV and Parquet are included.
+- Supply-chain URLs store view=supply, hs, optional union, sy, side, peer and tab alongside the explorer state. Map shading, link limits and supplier filters are local display settings. The flat map and globe reuse World.tsx. Distinct SVG identifiers keep the original map and the product overlay independent.
+
+### Value added
+
+[pipeline.tiva](../pipeline/tiva.py) collects or replays six OECD resources into a fresh candidate, validating identity, dimensions, units, grid completeness, components and domestic origins before promotion. It is a separate manual refresh. No TiVA request runs in the monthly job. tiva/index.json holds source URLs and hashes, edition, retrieval date, the area and industry dictionaries, year span, measure order and per-economy hashes. Each economy file has annual rows by activity ordered from 1995, and a separate 2024 origin dictionary per activity. [ValueAdded](../frontend/src/ValueAdded.tsx) loads the index and one economy. Industry and year switches are local. A link with view=tiva restores the economy, with total activity and 2024 as defaults.
+
+### Local size and latency
+
+| Layer | Files | Bytes on disk |
+|---|---:|---:|
+| Existing explorer and profile data | 78 | 5,559,129 |
+| Product index and 1,228 headings | 1,229 | 99,793,804 |
+| TiVA index and 83 economies | 84 | 1,916,335 |
+| All data | 1,391 | 107,269,268 |
+| Entire production build | 1,399 | 109,315,018 |
+
+The new data adds 101,710,139 bytes. The product index is 231,717 bytes. The largest heading is 6204 at 879,703 bytes. TiVA country files are at most 25,681 bytes. In one local Edge production preview after opening the explorer, the first battery map appeared in 561 ms. Encoded bodies were 111,892 bytes for the dictionary, 102,870 for the product index and 262,795 for 8507.bin. The subsequent German TiVA request used 5,474 bytes for its index and 11,878 for DEU. Browser tests verify a single heading download across year and direction changes. These figures are local observations. Remote latency, caching, concurrency and slower devices can differ.
+
+This build fits the current [GitHub Pages site-size limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Monitor repository history as compressed releases change, as well as bandwidth and build duration. Hosting, billing eligibility and deployment have not been tested.

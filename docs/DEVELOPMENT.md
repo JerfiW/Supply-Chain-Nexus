@@ -31,7 +31,7 @@ The app builds with the checked-in release. Rebuilding economic files is optiona
 
 The first command collects and validates a candidate. The second replays its inputs offline. With the founder's existing data/raw cache, run `.venv\Scripts\python -m pipeline --name replay2` to reproduce the initial release without the network. Compare the two manifest.json files in the respective data subdirectories with Get-FileHash. Identical digests verify matching source checksums, metadata and browser partitions. Parquet binary layout may vary. Exact historical replay requires the captured inputs because provider URLs can change.
 
-The pipeline prints changes against frontend/public/data. Inspect any revisions, licences, year coverage, unusual jumps and reference changes before promoting a candidate in a separate local Git change. Copy only the candidate's data subdirectory, never raw inputs or Parquet files. Review removed files and update source notes and validation fixtures. Re-run tests and the build before committing.
+The pipeline prints changes against frontend/public/data. Inspect any revisions, licences, year coverage, unusual jumps and reference changes before promoting a candidate in a separate local Git change. Promote only reviewed browser files, preserving independent layers. Never copy raw inputs or Parquet into the site. Review removed files and update source notes and validation fixtures. Re-run tests and the build before committing.
 
 A coverage loss over 5% relative to any previously populated field-year, older release, changed BACI archive, inconsistent World Bank dates or malformed rows stops processing. Check the provider release and retry under a new name after transient failures. Investigate definition changes before adjusting validation. Existing releases remain untouched. A future GitHub run collects and compares on the fifth of each month at 06:23 UTC or by manual dispatch. It cannot publish.
 
@@ -74,3 +74,38 @@ For a quick manual check, use the initial 2024 Germany profile. Trade openness i
 Open **Full country profile**. Compare Germany with France in 2024 and check 79.05% versus 68.30% openness. Switch to Product mix and check German imports under HS 85 (14.89%). Select the Channel Islands by code CHI. The 2024 CSV reports 168,126 people, with GDP blank. The profile tests include these cases, downloads, gap handling, map return and axe checks. The test preview can serve the same built files alongside a separate local preview on port 5173. Port 5174 remains exclusive to the tests.
 
 The candidate audit also reconciles both directions of all chapter totals with the ZIP. For an offline replay named phase4, set NEXUS_DATA to data/processed/phase4/data and NEXUS_RAW to data/raw for that invocation. Clear both variables before testing the checked-in snapshot. The source audit takes several minutes.
+
+## Verify Phase 5 candidates
+
+Use the repository root. The browser build requires only the Git snapshot. To rebuild detailed trade after the review1 source audit above, run the following once per candidate. The packer refuses to overwrite an existing products directory.
+
+```powershell
+.venv\Scripts\python -m pipeline.products data/processed/review1
+$env:NEXUS_DATA = 'data/processed/review1/data'
+try {
+    .venv\Scripts\python -m pytest -q tests/product_audit.py
+} finally {
+    Remove-Item Env:NEXUS_DATA
+}
+```
+
+The audit compares every decoded product row with Parquet and independently reads the original 2024 ZIP for HS 850760 in both directions. Use NEXUS_RAW as above for non-adjacent inputs. The scheduled workflow includes this step and has no TiVA step.
+
+Collect TiVA separately after reviewing [OECD access and coverage](DATA_SOURCES.md#oecd-tiva-2026). Use an existing parent directory and an unused candidate name. The six requests are sequential. Stop on refusal or a changed dataset and inspect the response before further requests.
+
+```powershell
+.venv\Scripts\python -m pipeline.tiva data/processed/tiva1 --fetch
+$env:TIVA_RAW = 'data/processed/tiva1/raw'
+$env:TIVA_DATA = 'data/processed/tiva1/tiva'
+try {
+    .venv\Scripts\python -m pytest -q tests/tiva_audit.py
+} finally {
+    Remove-Item Env:TIVA_RAW, Env:TIVA_DATA
+}
+```
+
+For offline replay supply the original retrieval date and the folder containing MAINLV, MAINSH and EXGRVA, each in .xml and .csv. For this local capture run `.venv\Scripts\python -m pipeline.tiva data/processed/replay5 --raw data/raw/phase5 --retrieved 2026-12-20`. To audit the installed release against those inputs, set TIVA_RAW to data/raw/phase5 and leave TIVA_DATA unset. Raw captures are ignored. A future fetch may differ. Failed validation leaves the installed release untouched.
+
+After successful audits, compare candidate and installed files. For a reviewed replacement copy only data/products or tiva into the corresponding frontend/public/data subdirectory and update the SHA-256 index pins in frontend/src/data.ts. Keep the product archive, dictionary and economy keys consistent with the main manifest. Use Get-FileHash on each index and preserve LF endings. Rerun the regular suites and the production preview. Check the build against the intended candidates before a local checkpoint.
+
+In the preview open **Supply chains** for Germany, HS 850760, 2024. Verify the China share (54.70%), change the year and direction, and check both bilateral flows. Switch to **Value added** and check 19.674% foreign content in 2024 across all activities. Browser tests also cover 375 px keyboard table scrolling, industry selection, CSV missing values, non-polygon search and damaged responses.
