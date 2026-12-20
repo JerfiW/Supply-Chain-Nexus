@@ -1,3 +1,4 @@
+import snapshot from './snapshot.json'
 import {
   compact,
   exact,
@@ -107,7 +108,7 @@ export const bacYears = [2022, 2023, 2024]
 export function source(field: Field, year: number) {
   return isHhi(field)
     ? baciCredit(year)
-    : 'The World Bank: World Development Indicators: national statistical offices, central banks, OECD, World Bank staff, WTO, UN and Eurostat. Updated 2026-12-16 · Nexus aligned annual observations and derived merchandise ratios and balance. Retain credits, terms and this acknowledgement requirement downstream. https://www.worldbank.org/ext/en/legal/terms-conditions/datasets · https://creativecommons.org/licenses/by/4.0/'
+    : `The World Bank: World Development Indicators: national statistical offices, central banks, OECD, World Bank staff, WTO, UN and Eurostat. Updated ${snapshot.wdi.updated} · Nexus aligned annual observations and derived merchandise ratios and balance. Retain credits, terms and this acknowledgement requirement downstream. https://www.worldbank.org/ext/en/legal/terms-conditions/datasets · https://creativecommons.org/licenses/by/4.0/`
 }
 export const baciCredit = (year: number) =>
   'CEPII BACI HS22 V202601, updated 2026-01-30 · Gaulier and Zignago (2010) · Nexus calculations' +

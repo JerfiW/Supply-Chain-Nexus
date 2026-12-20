@@ -2,3 +2,5 @@ frontend/public/data/*.json text eol=lf
 frontend/public/data/products/*.bin binary
 frontend/public/data/products/*.json text eol=lf
 frontend/public/data/tiva/*.json text eol=lf
+frontend/src/snapshot.json text eol=lf
+releases/approved/*.json text eol=lf

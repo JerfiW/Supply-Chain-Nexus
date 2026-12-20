@@ -1,4 +1,5 @@
-﻿import type { Annual, Chapters } from './profile'
+﻿import snapshot from './snapshot.json'
+import type { Annual, Chapters } from './profile'
 import { useEffect, useMemo, useState } from 'react'
 import { graph, type Hhi, type Manifest, type Matrix, type Wdi } from './economics'
 import { directory, type References } from './geography'
@@ -6,12 +7,7 @@ import { directory, type References } from './geography'
 // Share pending downloads and keep a bounded set of recent, validated files.
 const cache = new Map<string, Promise<unknown>>()
 // Promote these independent releases only after their candidate audits.
-export const release = {
-  files: {
-    'products/index.json': '5a6e2fc054bbc79dbe912081005f6304cfdce484a6e91032bf8051de42ef212d',
-    'tiva/index.json': 'e0b3ad3948559a54ac67d8df894c79b1b604b36a57cfc79ec217330fe54cf7bd',
-  },
-}
+export const release = snapshot
 export function checkedBytes(file: string, hash?: string) {
   return fetch(import.meta.env.BASE_URL + 'data/' + file, { cache: 'no-cache' }).then(
     async (response) => {
@@ -93,7 +89,7 @@ const annual = (v: unknown) => v as Wdi
 const scores = (v: unknown) => v as Hhi
 const flows = (v: unknown) => graph(v as Matrix)
 export function useSnapshot(attempt: number) {
-  const manifest = useFile('manifest.json', metadata, attempt)
+  const manifest = useFile('manifest.json', metadata, attempt, release)
   const refs = useFile(manifest.data ? 'economies.json' : '', entries, attempt, manifest.data)
   return { manifest, refs }
 }

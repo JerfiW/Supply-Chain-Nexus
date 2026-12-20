@@ -18,13 +18,15 @@ RAW = Path("data/raw")
 SOURCES = {**wdi.URLS, baci.ARCHIVE: baci.URL}
 
 
-def download(url, destination):
-    for attempt in range(3):
+def download(url, destination, *, attempts=3):
+    for attempt in range(attempts):
         try:
             with urlopen(url, timeout=90) as response, destination.open("wb") as f:
                 require(response.url.startswith("https://"), "Insecure redirect")
                 expected = response.headers.get("Content-Length")
-                shutil.copyfileobj(response, f)
+                while chunk := response.read(1024 * 1024):
+                    require(f.tell() + len(chunk) <= 700_000_000, "Review download size")
+                    f.write(chunk)
                 if not f.tell() or (expected and f.tell() != int(expected)):
                     raise OSError("Incomplete download")
             return
@@ -33,8 +35,8 @@ def download(url, destination):
                 # Defer to a later run on rate limits and explicit provider backoff.
                 if error.code < 500 or error.headers.get("Retry-After"):
                     raise
-            if attempt == 2:
-                raise RuntimeError(f"Could not retrieve {url}") from error
+            if attempt + 1 == attempts:
+                raise RuntimeError(f"Incomplete download or timeout for {destination.name}") from error
             time.sleep(2 ** attempt)
 
 
@@ -103,8 +105,10 @@ def main():
         if (LIVE / "manifest.json").exists():
             previous = json.loads((LIVE / "manifest.json").read_bytes())
             changed = sorted(k for k, v in manifest["files"].items() if previous["files"].get(k) != v)
-            print("Changed partitions:", changed)
-            print("Identical manifest:", previous == manifest)
+            # The public WDI source has different precision and metadata.
+            print("Changed BACI browser partitions:",
+                  [k for k in changed if not k.startswith("wdi-") and k != "economies.json"])
+            print("For WDI revisions compare bulk to bulk with python -m pipeline.refresh wdi.")
         staging.rename(target)
     print("Validated candidate:", target)
 

@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import snapshot from './snapshot.json'
 import { usePeriod, useSnapshot } from './data'
 import { connection, directory, type Arc } from './geography'
 import {
@@ -64,9 +65,39 @@ function Methods({ back }: { back: () => void }) {
         units. Thresholds include their lower bound. A missing year leaves the change unavailable.
         The circle and white outline identify the selected area.
       </p>
+      <section aria-label="Data freshness">
+        <h2>Data freshness</h2>
+        <p>
+          Chart years refer to economic activity. Retrieval dates show when Nexus collected
+          the files in this reviewed snapshot.
+        </p>
+        <ul>
+          <li>
+            <strong>World Bank WDI</strong> · 1960–2025 · updated {snapshot.wdi.updated} ·
+            retrieved {snapshot.wdi.retrieved}. Some indicators have gaps or shorter histories.
+          </li>
+          <li>
+            <strong>CEPII BACI HS22 V202601</strong> · 2022–2024 · released 2026-01-22 ·
+            updated {snapshot.baci.updated} · retrieved {snapshot.baci.retrieved}.
+            The 2024 merchandise figures are provisional.
+          </li>
+          <li>
+            <strong>OECD TiVA 2026</strong> · 1995–2024 · retrieved {snapshot.tiva.retrieved}.
+            Modelled industry estimates. Named origins cover 2024 only.
+          </li>
+        </ul>
+        <p>
+          New releases can be under review. This snapshot cannot tell whether a later check
+          failed. See the{' '}
+          <a href="https://github.com/JerfiW/Supply-Chain-Nexus/actions">
+            source check history
+          </a>{' '}
+          for results. A successful check alone does not update the charts.
+        </p>
+      </section>
       <h2>Trade relative to GDP</h2>
       <p>
-        World Bank World Development Indicators (WDI), 1960–2025, updated 16 December 2026. Goods
+        World Bank World Development Indicators (WDI), 1960–2025, updated {snapshot.wdi.updated}. Goods
         and services ratios use national accounts. Merchandise ratios divide WTO merchandise
         exports, imports or their sum by current GDP and multiply by 100. Balance is exports minus
         imports. Gross flows can exceed domestic value added because of re-exports and imported

@@ -21,6 +21,8 @@ See [architecture](ARCHITECTURE.md) for folder roles. Geography is pinned in pac
 
 ## Refresh economic data
 
+Start with [Phase 7 checks and approvals](UPDATES.md) for public WDI and TiVA. The API candidate below is for comparison and BACI research. Never deploy its World Bank files.
+
 The app builds with the checked-in release. Rebuilding economic files is optional. Run the following from the repository root after installing Python dependencies. Use a new run name each time. Reserve a few GB of free space for the 301 MB archive, temporary annual CSV, DuckDB processing and local Parquet output.
 
 ```powershell
@@ -106,7 +108,7 @@ try {
 
 For offline replay supply the original retrieval date and the folder containing MAINLV, MAINSH and EXGRVA, each in .xml and .csv. For this local capture run `.venv\Scripts\python -m pipeline.tiva data/processed/replay5 --raw data/raw/phase5 --retrieved 2026-12-20`. To audit the installed release against those inputs, set TIVA_RAW to data/raw/phase5 and leave TIVA_DATA unset. Raw captures are ignored. A future fetch may differ. Failed validation leaves the installed release untouched.
 
-After successful audits, compare candidate and installed files. For a reviewed replacement copy only data/products or tiva into the corresponding frontend/public/data subdirectory and update the SHA-256 index pins in frontend/src/data.ts. Keep the product archive, dictionary and economy keys consistent with the main manifest. Use Get-FileHash on each index and preserve LF endings. Rerun the regular suites and the production preview. Check the build against the intended candidates before a local checkpoint.
+After successful audits, compare candidate and installed files. For a reviewed replacement copy only data/products or tiva into the corresponding frontend/public/data subdirectory and update the SHA-256 index pins in frontend/src/snapshot.json. Keep the product archive, dictionary and economy keys consistent with the main manifest. Use Get-FileHash on each index and preserve LF endings. Rerun the regular suites and the production preview. Check the build against the intended candidates before a local checkpoint.
 
 In the preview open **Supply chains** for Germany, HS 850760, 2024. Verify the China share (54.70%), change the year and direction, and check both bilateral flows. Switch to **Value added** and check 19.674% foreign content in 2024 across all activities. Browser tests also cover 375 px keyboard table scrolling, industry selection, CSV missing values, non-polygon search and damaged responses.
 

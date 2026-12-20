@@ -2,6 +2,12 @@
 
 Use [annual observations and credits](DATA_SOURCES.md) for the same reporting economy and calendar year. Null means unavailable. A reported zero remains zero. No interpolation, backfilling, mirroring or adjustment for inflation is applied.
 
+## Comparing releases
+
+Compare the same source, identifiers, units and observation periods. A null becoming zero is an addition. A zero becoming null is a withdrawal. A changed number is a revision, including revisions to earlier years. The review log records source cells once. Derived WDI ratios and balances are recalculated from the new inputs. WDI coverage losses exceeding 5% relative to a previously populated field-year halt preparation, including derived fields. TiVA requires the complete selected grid. Changes to the selected crosswalk or observation span require a separate review.
+
+Flag a revised percentage at an absolute change of 10 percentage points or more. For levels flag an absolute change of at least half the old absolute value, including a move away from zero. This intentionally catches small-base jumps. These thresholds prioritise review and do not establish errors or economic shocks. All revisions require review. Real reference observations used by tests may legitimately change. Reconcile them against provider records before updating any fixture separately. See [operating details](UPDATES.md).
+
 ## National indicators
 
 The World Bank's exportsPct, importsPct and tradePct cover goods **and services**. Each measures gross flows relative to GDP in percentage points of GDP. Trade is the sum of both directions. Validate that identity wherever all three are available. Preserve reported growth and GDP per capita, even where historical source definitions or population denominators differ.

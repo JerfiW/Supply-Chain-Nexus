@@ -23,14 +23,15 @@ def test_public_source_boundary():
     assert all(f.endswith((".json", ".bin")) for f in files)
 
 
-def test_manual_pages_deployment():
+def test_reviewed_pages_deployment():
     wf = yaml.load(Path(".github/workflows/pages.yml").read_text(), Loader=yaml.BaseLoader)
-    assert list(wf["on"]) == ["workflow_dispatch"]
+    assert set(wf["on"]) == {"workflow_dispatch", "push"}
+    assert wf["on"]["push"] == {"branches": ["main"], "paths": ["releases/approved/*.json"]}
     assert wf["permissions"] == {"contents": "read"}
     build, deploy = wf["jobs"]["build"], wf["jobs"]["deploy"]
     assert "refs/heads/main" in build["if"] and "public" in build["if"]
     assert deploy["needs"] == "build"
-    assert deploy["permissions"] == {"pages": "write", "id-token": "write"}
+    assert deploy["permissions"] == {"contents": "read", "pages": "write", "id-token": "write"}
     assert build["steps"][-1]["with"]["path"] == "frontend/dist"
     for job in [build, deploy]:
         for step in job["steps"]:

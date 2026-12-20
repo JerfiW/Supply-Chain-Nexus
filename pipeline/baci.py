@@ -18,8 +18,8 @@ SHA256 = "376f9b4cda53710a580f347b9bae69c5fb16911d0ae19b50896c109bd5dfb1f7"
 YEARS = (2022, 2023, 2024)
 
 
-def codebooks(archive, refs):
-    header, *countries = rows(archive, "country_codes_V202601")
+def codebooks(archive, refs, version="V202601"):
+    header, *countries = rows(archive, "country_codes_"+version)
     require(header == ["country_code", "country_name", "country_iso2", "country_iso3"],
             "Unexpected BACI country table")
     mapping = {}
@@ -32,7 +32,7 @@ def codebooks(archive, refs):
         require(int(number) not in mapping and "baci" not in entry, f"Duplicate {key}")
         entry.update(baci=int(number), baciName=name)
         mapping[int(number)] = key
-    header, *products = rows(archive, "product_codes_HS22_V202601")
+    header, *products = rows(archive, "product_codes_HS22_"+version)
     require(header == ["code", "description"], "Unexpected HS22 schema")
     lookup = {}
     for code, name in products:
@@ -110,11 +110,23 @@ def concentration(edges):
             for key in incoming.keys() | edges.keys()}
 
 
+def validate_edition(archive):
+    """Only one reviewed HS edition and one file per observed year."""
+    names = archive.namelist()
+    flows = [n for n in names if n.startswith("BACI_")]
+    expected = [f"BACI_HS22_Y{y}_V202601.csv" for y in YEARS]
+    require(len(set(names)) == len(names) and sorted(flows) == expected, "Review BACI years or edition")
+    note = archive.read("Readme.txt").decode("utf8")
+    for text in ("Version: 202601", "Release Date: 2026 01 22", "Values in thousand USD"):
+        require(text in note, "Review BACI release or units")
+
+
 def build(raw, out, refs):
     path = raw / ARCHIVE
     require(digest(path) == SHA256, "Unexpected BACI archive. Check the release before updating.")
     stats = {}
     with ZipFile(path) as archive, duckdb.connect(config={"threads": 3, "memory_limit": "2GB"}) as db:
+        validate_edition(archive)
         mapping, products = codebooks(archive, refs)
         write(out / "hs22.json", products)
         for year in YEARS:

@@ -33,6 +33,6 @@ npm.cmd run dev
 
 Open the local URL Vite prints. See [development](docs/DEVELOPMENT.md) for Python setup and tests.
 
-[Deployment](docs/DEPLOYMENT.md) · [Audit and coverage](docs/AUDIT.md) · [Roadmap](docs/ROADMAP.md) · [Sources and coverage](docs/DATA_SOURCES.md) · [Methods](docs/METHODOLOGY.md) · [Contributing](CONTRIBUTING.md)
+[Data update process](docs/UPDATES.md) · [Deployment](docs/DEPLOYMENT.md) · [Audit and coverage](docs/AUDIT.md) · [Roadmap](docs/ROADMAP.md) · [Sources and coverage](docs/DATA_SOURCES.md) · [Methods](docs/METHODOLOGY.md) · [Contributing](CONTRIBUTING.md)
 
 Code is [MIT licensed](LICENSE). See [data terms](DATA_LICENSES.md).

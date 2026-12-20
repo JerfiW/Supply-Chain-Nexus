@@ -49,3 +49,7 @@ Keep assumptions in the URL. Compute both cases locally and present them side by
 ## Publication · 20 December 2026
 
 The founder subsequently authorised publication. Keep the original phase branches offline. Preserve milestone history on public main through reviewed copies using DataBank bulk WDI and GitHub no-reply attribution. All three economic sources are included under [their respective conditions](../DATA_LICENSES.md). Use manual deployment and separate read-only candidate checks. See [verified results](STATUS.md) and [operations](DEPLOYMENT.md).
+
+## Phase 7 local decisions
+
+Keep the scheduled checker read-only. Separate bulk WDI from API research, query OECD sequentially and quarantine new HS22 editions. Prefer narrowly scoped, reviewed patches over granting a collector write access. A reviewed data commit carries a receipt to trigger Pages. No approvals or hosted execution are implied by the local implementation. See [operating guide](UPDATES.md).

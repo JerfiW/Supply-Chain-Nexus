@@ -1,4 +1,8 @@
-﻿# Initial public release · Phases 1–6 · 20 December 2026
+# Unreleased · Phase 7 local proposal
+
+- Added public-source schedules, revision reports, independent bulk checks, BACI release inventory and a reviewed patch and deployment path. Added snapshot integrity and freshness information. No published data changed. See [review process](docs/UPDATES.md).
+
+# Initial public release · Phases 1–6 · 20 December 2026
 - Published the [live application](https://jerfiw.github.io/Supply-Chain-Nexus/) through GitHub Actions. Verified the main branch deployment, separate read-only data workflow and live browser journeys.
 - Added a manually dispatched Pages build, inventory checks, explicit provider credits and a reviewed WDI bulk release with matching observation coverage. See [deployment](docs/DEPLOYMENT.md) and [verification](docs/STATUS.md).
 - Added a local geographic explorer, methods view, Python concentration calculation, automated tests and development handover.

@@ -1,0 +1,85 @@
+name: Check public economic sources
+run-name: Check ${{ inputs.source || (github.event.schedule == '17 7 6 * *' && 'wdi') || (github.event.schedule == '31 7 7 1,4,7,10 *' && 'tiva') || 'baci' }}
+on:
+  schedule:
+    - cron: '17 7 6 * *'        # WDI bulk monthly
+    - cron: '31 7 7 1,4,7,10 *' # TiVA quarterly
+    - cron: '43 7 * * 2'       # BACI catalogue weekly
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Source to check
+        type: choice
+        required: true
+        options: [wdi, tiva, baci]
+      approval:
+        description: Optional reviewed fingerprint for a WDI or TiVA patch
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ inputs.source || (github.event.schedule == '17 7 6 * *' && 'wdi') || (github.event.schedule == '31 7 7 1,4,7,10 *' && 'tiva') || 'baci' }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'JerfiW/Supply-Chain-Nexus' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE: ${{ inputs.source || (github.event.schedule == '17 7 6 * *' && 'wdi') || (github.event.schedule == '31 7 7 1,4,7,10 *' && 'tiva') || 'baci' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: "python -m pip install --only-binary=:all: -r requirements-dev.txt"
+      - run: python -m pytest -q
+      - name: Check for revisions and stage isolated files
+        env:
+          APPROVAL: ${{ inputs.approval }}
+        run: |
+          args=()
+          if [[ -n "$APPROVAL" ]]; then
+            [[ "$APPROVAL" =~ ^[0-9a-f]{64}$ ]]
+            args+=(--approve "$APPROVAL")
+          fi
+          python -m pipeline.refresh "$SOURCE" "${args[@]}"
+      - name: Compare every estimate against the OECD CSVs
+        if: env.SOURCE == 'tiva'
+        env:
+          TIVA_DATA: data/processed/refresh/data/tiva
+          TIVA_RAW: data/processed/refresh/raw
+        run: python -m pytest -q tests/tiva_audit.py
+      - name: Compare public WDI cells to the bulk download
+        if: env.SOURCE == 'wdi'
+        run: python -m pytest -q tests/bulk_audit.py
+      - if: inputs.approval != ''
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Check the approved patch in this disposable checkout
+        if: inputs.approval != ''
+        run: |
+          git apply --check data/processed/refresh/review.patch
+          git apply data/processed/refresh/review.patch
+          python -m pytest -q
+          cd frontend
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+          diff -qr public/data dist/data
+      - name: Return only the reviewed patch
+        if: success() && inputs.approval != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reviewed-${{ env.SOURCE }}
+          path: data/processed/refresh/review.patch
+          if-no-files-found: error
+          retention-days: 1

@@ -57,13 +57,18 @@ def build(raw, out, date):
     for key in ("MAINLV", "MAINSH", "EXGRVA"):
         structure = ET.parse(raw / (key+".xml"))
         flow = f"DSD_TIVA_{key}@DF_{key}"
-        ref = structure.find(".//{*}Dataflow")
+        matches = [e for e in structure.findall(".//{*}Dataflow") if e.get("id") == flow]
+        require(len(matches) == 1 and matches[0].get("agencyID") == "OECD.STI.PIE"
+                and matches[0].get("isFinal") == "true", "Review TiVA agency or status")
+        ref = matches[0]
         require(ref.get("version") == "1.2" and ref.get("id") == flow and
                 "2026 edition" in ref.findtext("{*}Name"), "TiVA edition changed")
         dims = [e.get("id") for e in structure.findall(".//{*}Dimension")]
         require(dims == (ORIGIN if key == "EXGRVA" else BASE), "TiVA dimensions changed")
         with (raw / (key+".csv")).open(encoding="utf-8-sig", newline="") as f:
-            for r in csv.DictReader(f):
+            for r in csv.DictReader(f, strict=True):
+                require(None not in r and None not in r.values() and r["ACTION"] == "I"
+                        and r["STRUCTURE"] == "DATAFLOW", "Incomplete or changed TiVA export")
                 require(r["STRUCTURE_ID"] == f"OECD.STI.PIE:{flow}(1.2)" and
                         "2026 edition" in r["STRUCTURE_NAME"] and r["FREQ"] == "A", "Wrong flow")
                 unit = ("PT_EXGR", "0") if key == "MAINSH" else ("USD", "6")
@@ -80,6 +85,10 @@ def build(raw, out, date):
                     dest[origin] = value
                 else:
                     code, act = r["REF_AREA"], r["ACTIVITY"]
+                    require(code in AREAS and act in ACT and
+                            names.get(code, r["Reference area"]) == r["Reference area"] and
+                            labels.get(act, r["Economic activity"]) == r["Economic activity"],
+                            "Review TiVA crosswalk")
                     names[code] = r["Reference area"]
                     labels[act] = r["Economic activity"]
                     row = records[code][act][year - 1995]

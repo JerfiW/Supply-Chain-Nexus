@@ -2,7 +2,7 @@
 
 ## Release boundary
 
-Pages builds only the reviewed Git snapshot. The scheduled job validates isolated API and BACI candidates. Public WDI observations, economy names and credits come from DataBank bulk CSV via pipeline/public_wdi.py. It validates against the existing grid and stages a separate replacement. The browser uses static relative URLs, with no provider credentials or runtime data calls to providers. See [deployment and refresh](DEPLOYMENT.md).
+Pages builds only the reviewed Git snapshot. The scheduled job validates isolated API and BACI candidates. Public WDI observations, economy names and credits come from DataBank bulk CSV via pipeline/public_wdi.py. Exact replay checks equality. The Phase 7 local draft also accepts revised observations against the same reviewed schema and stages an isolated replacement. A bundled frontend/src/snapshot.json pins the manifest and both secondary indexes. The client verifies SHA-256 with Web Crypto when available. The three dates in the freshness panel describe collection of the included release. No live requests to GitHub or data providers are required. The browser uses static relative URLs, with no provider credentials or runtime data calls to providers. See [deployment and refresh](DEPLOYMENT.md).
 
 ## Offline pipeline
 
@@ -53,11 +53,11 @@ The additional chapter files occupy 1,069,967 bytes before compression. The orig
 
 ### Candidate collection
 
-.github/workflows/collect.yml defines manual and monthly candidate checks. It has read access only. It will run on a standard Linux runner for a public repository after an authorised push to the default branch and Actions enablement. [GitHub billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) covers this runner type. The job verifies the candidate against its input archives, logs differences and discards its workspace. There is no artifact storage, commit, deployment or paid fallback. Persistent automated release promotion belongs to Phase 7.
+The read-only collect.yml checks WDI API and BACI candidates. The separate refresh.yml draft checks the public bulk source, BACI catalogue and OECD independently. Python builds in a temporary directory then renames it only after validation. The workflow separately reconciles the staged files against provider inputs. Changes to WDI and TiVA use source-specific fingerprints and a one-day reviewed patch. Only changed files, the release stamp and a receipt travel in that patch. Full source processing remains necessary to identify historical revisions. The browser keeps its existing partitions and lazy loading. See [review and deployment flow](UPDATES.md).
 
 ## Phase 5 data delivery
 
-The original 78 files and manifest remain unchanged. Two independently checked subdirectories extend the release. The application pins both index SHA-256 digests in [data.ts](../frontend/src/data.ts). Each index identifies its files by digest. Verification uses Web Crypto where available, including HTTPS and localhost. Use the repository base path for every request. Damaged responses are retried only on request. No provider API, new runtime dependency or paid service is required.
+Two independently checked subdirectories extend the 78-file base release. The application pins the manifest and both index SHA-256 digests in [snapshot.json](../frontend/src/snapshot.json). Each index identifies its files by digest. Verification uses Web Crypto where available, including HTTPS and localhost. Use the repository base path for every request. Damaged responses are retried only on request. No provider API, new runtime dependency or paid service is required.
 
 ### Products
 
@@ -71,7 +71,7 @@ The original 78 files and manifest remain unchanged. Two independently checked s
 
 ### Value added
 
-[pipeline.tiva](../pipeline/tiva.py) collects or replays six OECD resources into a fresh candidate, validating identity, dimensions, units, grid completeness, components and domestic origins before promotion. It is a separate manual refresh. No TiVA request runs in the monthly job. tiva/index.json holds source URLs and hashes, edition, retrieval date, the area and industry dictionaries, year span, measure order and per-economy hashes. Each economy file has annual rows by activity ordered from 1995, and a separate 2024 origin dictionary per activity. [ValueAdded](../frontend/src/ValueAdded.tsx) loads the index and one economy. Industry and year switches are local. A link with view=tiva restores the economy, with total activity and 2024 as defaults.
+[pipeline.tiva](../pipeline/tiva.py) collects or replays six OECD resources into a fresh candidate, validating identity, dimensions, units, grid completeness, components and domestic origins before promotion. The proposed quarterly workflow first checks the latest principal dataflow and then calls this builder. TiVA stays independent of monthly BACI validation. tiva/index.json holds source URLs and hashes, edition, retrieval date, the area and industry dictionaries, year span, measure order and per-economy hashes. Each economy file has annual rows by activity ordered from 1995, and a separate 2024 origin dictionary per activity. [ValueAdded](../frontend/src/ValueAdded.tsx) loads the index and one economy. Industry and year switches are local. A link with view=tiva restores the economy, with total activity and 2024 as defaults.
 
 ### Local size and latency
 

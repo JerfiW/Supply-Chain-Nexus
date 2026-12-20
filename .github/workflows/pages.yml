@@ -1,6 +1,9 @@
 name: Publish reviewed Nexus snapshot
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['releases/approved/*.json']
 
 permissions:
   contents: read
@@ -23,6 +26,13 @@ jobs:
           python-version: '3.13'
       - run: "python -m pip install --only-binary=:all: -r requirements-dev.txt"
       - run: python -m pytest -q
+      - name: Require the current reviewed receipt on data pushes
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BEFORE"
+          python -m pipeline.receipt "$BEFORE"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
@@ -45,11 +55,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Reject a superseded release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

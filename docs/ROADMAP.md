@@ -159,20 +159,20 @@ Verified locally on codex/phase-6. [Model and evidence](METHODOLOGY.md#scenario-
 ### Phase 7 — Automated economic intelligence
 Objective: Allow routine updates without manual intervention.
 
-Current scope covers hosted WDI API and BACI candidate validation only. Public bulk WDI and TiVA refresh, review and website publication remain manual. [Workflow and recovery steps](DEPLOYMENT.md).
+See [local operating guide](UPDATES.md) and [verified state](STATUS.md). Checks below cover tested local functionality. Only the original monthly API and BACI workflow has a hosted manual result. The new workflow, receipt deployment, unattended runs and long-term free capacity remain unverified. Provider changes require human review. Incremental delivery uses changed files, with full source scans. New BACI editions require review and a coordinated rebuild.
 - [x] 7.1 Configure scheduled GitHub Actions.
-- [ ] 7.2 Establish automated release detection.
+- [x] 7.2 Establish automated release detection for the current WDI, HS22 and TiVA source identifiers.
 - [ ] 7.3 Integrate recent monthly aggregate trade data.
 - [ ] 7.4 Integrate recent commodity-level statistics where possible.
-- [ ] 7.5 Implement incremental updates.
-- [ ] 7.6 Detect revised observations.
-- [ ] 7.7 Automate data transformation.
-- [ ] 7.8 Automate statistical recalculation.
-- [ ] 7.9 Implement automated data validation.
-- [ ] 7.10 Implement protection against incomplete releases.
-- [ ] 7.11 Display data freshness.
-- [ ] 7.12 Implement workflow failure diagnostics.
-- [ ] 7.13 Implement manual recovery procedures.
+- [ ] 7.5 Implement incremental updates. Reviewed patches are incremental. Source processing still scans the full selection.
+- [x] 7.6 Detect revised observations.
+- [x] 7.7 Automate data transformation.
+- [x] 7.8 Automate statistical recalculation.
+- [x] 7.9 Implement automated data validation.
+- [x] 7.10 Implement protection against incomplete releases.
+- [x] 7.11 Display data freshness.
+- [x] 7.12 Implement workflow failure diagnostics.
+- [x] 7.13 Implement manual recovery procedures. Local replay and patch checks tested. Hosted rollback pending.
 - [ ] 7.14 Verify unattended execution.
 - [ ] 7.15 Validate free infrastructure usage.
 Expected result: An application capable of automatically incorporating new economic data while retaining verified historical releases.
