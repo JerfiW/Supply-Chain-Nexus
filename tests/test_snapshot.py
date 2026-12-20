@@ -60,7 +60,9 @@ def test_wdi_snapshot():
                 assert balance is None
     if metadata["updated"] == "2026-12-16":
         germany = load("wdi-2024.json")["DEU"]
-        assert germany[0] == (4748338173578.124 if "WDI_CSV.zip" in load("manifest.json")["inputs"] else 4748338173578.12)
+        # The bulk download carries more precision than the API candidate.
+        bulk = "WDI_CSV.zip" in load("manifest.json")["inputs"]
+        assert germany[0] == (4748338173578.124 if bulk else 4748338173578.12)
         assert germany[8] == 1414153000000
         assert germany[11] == pytest.approx(65.0872134002)
 

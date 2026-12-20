@@ -1,4 +1,5 @@
-﻿# Unreleased
+﻿# Initial public release · Phases 1–6
+- Added a manually dispatched Pages build, inventory checks, explicit provider credits and a reviewed WDI bulk release with matching observation coverage. See [deployment](docs/DEPLOYMENT.md) and [verification](docs/STATUS.md).
 - Added a local geographic explorer, methods view, Python concentration calculation, automated tests and development handover.
 - Added the Phase 2 economic pipeline, verified WDI and BACI annual browser datasets, product Parquet generation, release checksums, monthly candidate checks and methodology notes.
 

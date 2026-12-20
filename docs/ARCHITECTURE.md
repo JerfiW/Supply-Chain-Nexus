@@ -1,5 +1,9 @@
 ﻿# Architecture
 
+## Release boundary
+
+Pages builds only the reviewed Git snapshot. The scheduled job validates isolated API and BACI candidates. Public WDI observations, economy names and credits come from DataBank bulk CSV via pipeline/public_wdi.py. It validates against the existing grid and stages a separate replacement. The browser uses static relative URLs, with no provider credentials or runtime data calls to providers. See [deployment and refresh](DEPLOYMENT.md).
+
 ## Offline pipeline
 
 From the repository root, Python 3.13 runs pipeline/__main__.py. The downloader uses HTTPS, timeouts, retries, content length checks and an isolated staging directory. A verified local copy of the pinned BACI archive can be reused. A change in the catalogue's HS22 version requires review. A failed run never replaces an existing snapshot.

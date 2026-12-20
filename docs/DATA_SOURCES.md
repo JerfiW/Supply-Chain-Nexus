@@ -1,10 +1,10 @@
 ﻿# Economic source register
 
-Nexus retrieved these snapshots on 19 December 2026. Observation years, release dates and retrieval dates have different meanings. [The manifest](../frontend/public/data/manifest.json) records URLs, input and output SHA-256 digests, upstream credits, units in labels and coverage by year. See [data rights](../DATA_LICENSES.md) and [methods](METHODOLOGY.md).
+Nexus retrieved BACI on 19 December 2026 and the public WDI bulk and TiVA inputs on 20 December 2026. Observation years, release dates and retrieval dates have different meanings. [The manifest](../frontend/public/data/manifest.json) records URLs, input and output SHA-256 digests, upstream credits, units in labels and coverage by year. See [data rights](../DATA_LICENSES.md) and [methods](METHODOLOGY.md).
 
 ## World Development Indicators
 
-The [economy API](https://api.worldbank.org/v2/country?format=json&per_page=400) supplies names and region membership. Each annual series comes from the English World Bank v2 indicator CSV download, with metadata. These public requests worked without credentials. Source update 16 December 2026. The annual grid spans 1960–2025 with 100,120 nonmissing source observations across 217 economies and territories. Individual series and countries have gaps. Recheck monthly because earlier observations can change.
+For the public release use [WDI](https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators) via the [bulk ZIP](https://databank.worldbank.org/data/download/WDI_CSV.zip). WDICountry supplies codes and table names for entries with a region. WDISeries supplies provider and licence fields. WDICSV supplies annual observations. The separate candidate checker uses the country and indicator APIs. Across 128,898 source cells the missing positions matched exactly and all numbers agreed within 1e-10 relative or 1e-8 absolute tolerance. The bulk release retains extra precision. Source update 16 December 2026. The annual grid spans 1960–2025 with 100,120 nonmissing source observations across 217 economies and territories. Individual series and countries have gaps. Recheck monthly because earlier observations can change.
 
 | Nexus field | Series and definition | Unit |
 |---|---|---|
@@ -52,7 +52,7 @@ Rechecked the [CEPII catalogue](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_mod
 
 ## OECD TiVA 2026
 
-OECD (2026), Trade in Value Added (TiVA) 2026 edition, Principal Indicators (levels and shares) and Origin of value added in gross exports, OECD Data Explorer, [edition page](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html), accessed 20 December 2026. See the [official indicators guide](https://webfs-sti.oecd.org/files/STI-PIE/TIVA/2026/TiVA_2026_Indicators_Guide.pdf), [exact query URLs, hashes, economies and labels](../frontend/public/data/tiva/index.json) and [rights and metadata caveat](../DATA_LICENSES.md#oecd).
+OECD (2026), Trade in Value Added (TiVA) 2026 edition, Principal Indicators (levels and shares) and Origin of value added in gross exports, OECD Data Explorer, [edition page](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html), accessed 20 December 2026. See the [official indicators guide](https://webfs-sti.oecd.org/files/STI-PIE/TIVA/2026/TiVA_2026_Indicators_Guide.pdf), [exact query URLs, hashes, economies and labels](../frontend/public/data/tiva/index.json) and [rights and dataflow review](../DATA_LICENSES.md#oecd).
 
 The edition covers 1995–2024 and 83 individual economies, with 50 activities plus aggregates and 13 residual regions. The local selection keeps all 83 individual economies and ten overlapping ISIC Rev. 4 selections. These are all activities (`_T`), agriculture, forestry and fishing (A), mining and quarrying (B), manufacturing (C), chemicals (C20), pharmaceuticals (C21), basic metals (C24), computers, electronics and optics (C26), electrical equipment (C27) and motor vehicles, trailers and semi-trailers (C29). Chinese Taipei (TWN) uses numeric geography 158 in this layer only. It is independent of BACI S19. Economies outside the OECD selection have no estimate here.
 

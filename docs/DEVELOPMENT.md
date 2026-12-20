@@ -29,11 +29,11 @@ The app builds with the checked-in release. Rebuilding economic files is optiona
 .venv\Scripts\python -m pytest -q
 ```
 
-The first command collects and validates a candidate. The second replays its inputs offline. With the founder's existing data/raw cache, run `.venv\Scripts\python -m pipeline --name replay2` to reproduce the initial release without the network. Compare the two manifest.json files in the respective data subdirectories with Get-FileHash. Identical digests verify matching source checksums, metadata and browser partitions. Parquet binary layout may vary. Exact historical replay requires the captured inputs because provider URLs can change.
+The first command collects and validates a candidate. The second replays its inputs offline. With the founder's existing data/raw cache, run `.venv\Scripts\python -m pipeline --name replay2` to reproduce the initial API candidate without the network. Compare the two manifest.json files in the respective data subdirectories with Get-FileHash. Identical digests verify matching source checksums, metadata and browser partitions. Parquet binary layout may vary. Exact historical replay requires the captured inputs because provider URLs can change.
 
-The pipeline prints changes against frontend/public/data. Inspect any revisions, licences, year coverage, unusual jumps and reference changes before promoting a candidate in a separate local Git change. Promote only reviewed browser files, preserving independent layers. Never copy raw inputs or Parquet into the site. Review removed files and update source notes and validation fixtures. Re-run tests and the build before committing.
+The pipeline prints changes against frontend/public/data. Inspect any revisions, licences, year coverage, unusual jumps and reference changes before promoting a candidate in a separate local Git change. Never promote the API candidate as a whole. Use the [public release procedure](DEPLOYMENT.md) for WDI, including the economy table. Preserve independent layers. Never copy raw inputs or Parquet into the site. Review removed files and update source notes and validation fixtures. Re-run tests and the build before committing.
 
-A coverage loss over 5% relative to any previously populated field-year, older release, changed BACI archive, inconsistent World Bank dates or malformed rows stops processing. Check the provider release and retry under a new name after transient failures. Investigate definition changes before adjusting validation. Existing releases remain untouched. A future GitHub run collects and compares on the fifth of each month at 06:23 UTC or by manual dispatch. It cannot publish.
+A coverage loss over 5% relative to any previously populated field-year, older release, changed BACI archive, inconsistent World Bank dates or malformed rows stops processing. Check the provider release and retry under a new name after transient failures. Investigate definition changes before adjusting validation. Existing releases remain untouched. The GitHub workflow collects and compares on the fifth of each month at 06:23 UTC or by manual dispatch. It cannot publish.
 
 
 ## Check the downloaded candidate against its sources
@@ -49,7 +49,7 @@ try {
 }
 ```
 
-Use NEXUS_RAW only if the inputs are outside the candidate's adjacent raw directory. An independent checkout needs the local development branch, as GitHub main did not contain the work when audited. Install dependencies there and use --fetch first. Do not copy caches into a clean-checkout test. The workflow follows the same sequence and cannot automatically publish or preserve historical input archives.
+Use NEXUS_RAW only if the inputs are outside the candidate's adjacent raw directory. Use a clean checkout of the reviewed release. Install dependencies there and use --fetch first. Do not copy caches into a clean-checkout test. The workflow follows the same sequence and cannot automatically publish or preserve historical input archives.
 
 
 ## Verify the explorer under the repository subpath

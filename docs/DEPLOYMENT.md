@@ -1,0 +1,20 @@
+# Publishing the reviewed snapshot
+
+See [status](STATUS.md) for actual runs. The site is static. The repository contains the app, tests, documentation, workflows and reviewed browser files. Local source archives, API responses, CSV, Parquet, tools, credentials and build outputs stay outside Git. Keep the original development branches local because their history contains superseded API extracts. Public milestone copies use bulk WDI data, corresponding manifests, snapshot precision checks and GitHub no-reply metadata. Earlier audit reports describe tests on the original development versions. Use the final release for reproduction.
+
+## Release steps
+
+1. Work from current public main. Review [data terms](../DATA_LICENSES.md), input changes, tests and [production preview](DEVELOPMENT.md). Preserve LF bytes and content digests. Check the staged diff, ignored files and outgoing history for sensitive information. Require release approval.
+2. Use a regular fast-forward push or reviewed pull request. Use the public repository, standard GitHub-hosted Linux runners and GitHub Pages. Under Settings → Pages select GitHub Actions. Keep deployment restricted to main.
+3. Under Actions → Publish reviewed Nexus snapshot → Run workflow select main. [The workflow](../.github/workflows/pages.yml) verifies Python tests, installs locked npm dependencies, tests and builds with Node 26, checks the output inventory and compares data bytes before uploading only frontend/dist. Only the deployment job can write Pages and request an OIDC token. No custom secret is needed. Check both jobs and the deployment URL against the reviewed SHA.
+4. Open [the site](https://jerfiw.github.io/Supply-Chain-Nexus/) and reload [a direct link](https://jerfiw.github.io/Supply-Chain-Nexus/?view=lab). Verify assets, attributions, profile, product, TiVA and simulation figures against [known examples](DEVELOPMENT.md). Test mobile widths and inspect browser errors. If a deployment is faulty, restore the last reviewed files through a new commit, rerun validation and dispatch again. Never reset remote history.
+
+## Updating data
+
+[Candidate collection](../.github/workflows/collect.yml) is read-only, manual or scheduled on the fifth at 06:23 UTC. It compares WDI API and BACI candidates and tests detailed trade data. It cannot write to the repository or deploy. The runner discards raw inputs. A failed retrieval leaves the published data intact. Inspect the failed step and provider notices, respect backoff and reproduce locally before retrying. No economic source updates the site automatically.
+
+- **WDI**. Download the [DataBank archive](https://databank.worldbank.org/data/download/WDI_CSV.zip) into ignored storage. For this release, with the source saved in data/raw, run `.venv\Scripts\python -m pipeline.public_wdi data/raw/WDI_CSV.zip data/interim/wdi-reviewed` from the repository root with an existing parent and unused target. Compare the input checksum to the release manifest and compare staged files byte for byte. The public builder is pinned to the reviewed grid. For revisions review the new release date, licence and credits for each series, change detection, coverage and crosswalks before updating pins and fixtures. Never publish the country API result or copy the API candidate over the public layer.
+- **BACI**. Use the [candidate and product audits](DEVELOPMENT.md). For a new archive review the dictionary, area mapping, years and provisional status. Reconcile annual files, product partitions, BACI fields in economies and manifest, file hashes and index pins together.
+- **TiVA**. Refresh separately using the documented six OECD requests and source audit. Review the edition, licences, industry labels, units, countries and observation flags before replacing the layer and its pin.
+
+Use fresh staging directories. Exact replay of historical inputs requires the corresponding archives, since sources can revise the content at the same URL. A clean checkout can build the complete site without fetching them.

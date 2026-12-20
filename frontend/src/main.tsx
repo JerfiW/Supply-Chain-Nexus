@@ -137,7 +137,10 @@ function Methods({ back }: { back: () => void }) {
         disputed status.
       </p>
       <p>
-        Local research build. Public redistribution review remains open. See{' '}
+        The World Bank: World Development Indicators: national statistical offices, central banks,
+        OECD, World Bank staff, WTO, UN and Eurostat. Nexus filters and aligns the bulk data,
+        derives merchandise ratios and calculates balances. Retain source acknowledgements and
+        pass this requirement on to further recipients. See{' '}
         <a href="data/manifest.json">series credits, transformations and file provenance</a>,{' '}
         <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">
           World Bank dataset terms

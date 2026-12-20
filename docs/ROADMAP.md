@@ -3,8 +3,8 @@ The following is the agreed development roadmap. Preserve every phase in the rep
 
 Work incrementally and ensure each meaningful milestone produces a functional, tested improvement.
 ### Phase 0 — Development environment
-Status — Remote read verified. Account authentication remains unverified.
-- [ ] 0.1 Verify GitHub account and repository access.
+Status — JerfiW access and administrator permissions verified.
+- [x] 0.1 Verify GitHub account and repository access.
 - [x] 0.2 Verify GitHub Desktop setup where accessible.
 - [x] 0.3 Verify Visual Studio Code setup where accessible.
 - [x] 0.4 Verify Python 3.13 and pip.
@@ -44,7 +44,7 @@ Expected result: A working, locally runnable application foundation with profess
 ### Phase 2 — Economic data infrastructure
 Objective: Establish reproducible access to credible economic statistics.
 - [x] 2.1 Research and evaluate primary data providers.
-- [ ] 2.2 Verify data licensing and redistribution permissions. Indicator and BACI licences checked. Resolve the [downstream API terms question](../DATA_LICENSES.md) before publication.
+- [x] 2.2 Review redistribution of the selected bulk WDI, BACI and TiVA files. See [terms and scope](../DATA_LICENSES.md).
 - [x] 2.3 Establish the common country reference table.
 - [x] 2.4 Establish data schemas.
 - [x] 2.5 Connect to the World Bank API.
@@ -130,7 +130,7 @@ Expected result: A substantive economic security application capable of examinin
 
 Verified locally on codex/phase-5. See the [classification](STRATEGIC_PRODUCTS.md), [calculations](METHODOLOGY.md), [source coverage](DATA_SOURCES.md) and [test record](STATUS.md). The supply-chain view includes all observed HS22 product values for 2022–2024, 12 versioned selections and links to the country profiles. A separate OECD TiVA 2026 view adds annual estimates for 1995–2024 and named origins for 2024.
 
-Step 5.11 ranks economies by supplier or destination concentration as a single exposure indicator. Step 5.13 screens recorded exporters without assuming replacement capacity. Step 5.14 shows the selected economy’s network of leading trade relationships with mapped endpoints. No composite risk model, physical routing or scenario estimates are claimed. Public reuse review and hosted execution remain open.
+Step 5.11 ranks economies by supplier or destination concentration as a single exposure indicator. Step 5.13 screens recorded exporters without assuming replacement capacity. Step 5.14 shows the selected economy’s network of leading trade relationships with mapped endpoints. No composite risk model, physical routing or scenario estimates are claimed. See [release evidence](STATUS.md).
 
 ### Phase 6 — Geopolitical scenario laboratory
 Objective: Build the interactive economic disruption simulator.
@@ -154,7 +154,7 @@ Objective: Build the interactive economic disruption simulator.
 - [x] 6.18 Document interpretation and limitations.
 Expected result: An interactive simulator grounded in real trade data and transparent calculations.
 
-Verified locally on codex/phase-6. [Model and evidence](METHODOLOGY.md#scenario-laboratory--direct-accounting-model-1) · [Test and release status](STATUS.md). Steps 6.2–6.5 cover product-specific restrictions, reduced demand and one-way or two-way bilateral shocks, with custom lists or all reporters. Duration is limited to 1–12 months at a uniform rate. Recovery is hypothetical. Maps, rankings, product and partner tables, two-case comparisons, reproducible links and CSV operate on the existing BACI snapshot. Neither supplier capacity nor indirect losses are inferred. The next decision is the founder’s separate review before any GitHub backup or public release.
+Verified locally on codex/phase-6. [Model and evidence](METHODOLOGY.md#scenario-laboratory--direct-accounting-model-1) · [Test and release status](STATUS.md). Steps 6.2–6.5 cover product-specific restrictions, reduced demand and one-way or two-way bilateral shocks, with custom lists or all reporters. Duration is limited to 1–12 months at a uniform rate. Recovery is hypothetical. Maps, rankings, product and partner tables, two-case comparisons, reproducible links and CSV operate on the existing BACI snapshot. Neither supplier capacity nor indirect losses are inferred. Publication authorised after founder review.
 
 ### Phase 7 — Automated economic intelligence
 Objective: Allow routine updates without manual intervention.
@@ -175,23 +175,25 @@ Objective: Allow routine updates without manual intervention.
 - [ ] 7.15 Validate free infrastructure usage.
 Expected result: An application capable of automatically incorporating new economic data while retaining verified historical releases.
 ### Phase 8 — Testing and public launch
+
+See [release checks](STATUS.md) and [deployment](DEPLOYMENT.md). Layout checks use desktop Edge with emulated widths. The licence review covers the selected extracts only.
 Objective: Make Nexus professionally presentable and publicly accessible.
-- [ ] 8.1 Conduct comprehensive functional testing.
-- [ ] 8.2 Conduct statistical accuracy testing.
-- [ ] 8.3 Verify source attribution.
-- [ ] 8.4 Verify licensing compliance.
-- [ ] 8.5 Test data integrity.
+- [x] 8.1 Conduct comprehensive functional testing.
+- [x] 8.2 Conduct statistical accuracy testing.
+- [x] 8.3 Verify source attribution.
+- [x] 8.4 Verify licensing compliance.
+- [x] 8.5 Test data integrity.
 - [ ] 8.6 Test multiple browsers where available.
-- [ ] 8.7 Test desktop layouts.
-- [ ] 8.8 Test mobile layouts.
+- [x] 8.7 Test desktop layouts.
+- [x] 8.8 Test mobile layouts.
 - [ ] 8.9 Improve accessibility.
 - [ ] 8.10 Improve loading performance.
 - [ ] 8.11 Review application design.
-- [ ] 8.12 Finalise methodological documentation.
-- [ ] 8.13 Finalise installation documentation.
-- [ ] 8.14 Prepare professional screenshots.
-- [ ] 8.15 Prepare GitHub Pages deployment.
-- [ ] 8.16 Obtain publication authorization.
+- [x] 8.12 Finalise methodological documentation.
+- [x] 8.13 Finalise installation documentation.
+- [x] 8.14 Prepare professional screenshots.
+- [x] 8.15 Prepare GitHub Pages deployment.
+- [x] 8.16 Obtain publication authorization.
 - [ ] 8.17 Publish the website.
 - [ ] 8.18 Verify the live application.
 - [ ] 8.19 Prepare the first official release.
