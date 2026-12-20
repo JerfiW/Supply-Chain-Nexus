@@ -255,7 +255,7 @@ function Explorer({
         )}
       </div>
       {!entry?.ref?.baci || code === 'MYT' ? (
-        <p>{title} has no separate BACI records. Choose a reporting economy.</p>
+        <p>{entry && title + ' has no separate BACI records. '}Choose a reporting economy.</p>
       ) : !codes.every((k) => index.counts[k]?.some(Boolean)) ? (
         <p>No recorded trade for this product. Select a product from the directory.</p>
       ) : fail ? (

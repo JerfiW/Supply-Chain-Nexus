@@ -146,7 +146,7 @@ export default function Profile({
               Product dependencies {available ? year : 2024} ↗
             </button>
           )}
-          <button onClick={() => research('tiva')}>OECD value added ↗</button>
+          <button onClick={() => research('tiva')}>Trade in Value Added ↗</button>
         </div>
         <div className="identity">
           <div className="kicker">Country intelligence{code ? ' / ' + code : ''}</div>

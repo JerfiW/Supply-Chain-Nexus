@@ -6,7 +6,7 @@ const click = (page: Page, name: string) => page.getByRole('button', { name, exa
 const set = (page: Page, name: string, value: string) =>
   page.getByRole('combobox', { name, exact: true }).selectOption(value)
 const open = async (page: Page) => {
-  await page.goto(root)
+  await page.goto(root + '?area=Germany')
   await expect(page.getByTestId('primary')).toHaveText('79.05%')
   await click(page, 'Supply chains')
   await expect(page.locator('.marketSplit')).toContainText('22,894,031,789')
@@ -54,9 +54,9 @@ for (const width of [1440, 375]) {
   })
   test('OECD activity, origin, time and missing coverage ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 820 })
-    await page.goto(root)
+    await page.goto(root + '?area=Germany')
     await click(page, 'Full country profile')
-    await click(page, 'OECD value added ↗')
+    await click(page, 'Trade in Value Added ↗')
     const t = page.locator('.tiva')
     await expect(t).toContainText('313,251.655')
     await expect(t).toContainText('19.674%')
@@ -133,7 +133,7 @@ test('mobile supplier and destination rankings, including keyboard table access'
   await expect(rankings).toContainText('Destination HHI')
   await expect(rankings.locator('tbody tr').first()).toContainText('1.0000')
   await layout(page, 375)
-  await click(page, 'Value added')
+  await click(page, 'Trade in Value Added')
   await expect(page.locator('[aria-label="TiVA economy"] option:enabled')).toHaveCount(83)
   await expect(page.locator('[aria-label="TiVA industry"] option')).toHaveCount(10)
 })

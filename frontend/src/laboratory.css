@@ -5,7 +5,7 @@ nav {
   gap: clamp(10px, 1.2vw, 22px);
   white-space: nowrap;
 }
-@media (max-width: 1090px) {
+@media (max-width: 1190px) {
   header {
     flex-wrap: wrap;
     padding: 10px 4vw;
@@ -21,18 +21,34 @@ nav {
     padding: 6px 0;
   }
 }
-@media (max-width: 465px) {
+@media (max-width: 630px) {
   nav {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 2px 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 4px;
   }
   nav button {
-    grid-column: span 2;
+    height: auto;
+    flex: 1 0 26%;
     font-size: 12px;
+    white-space: normal;
+    min-height: 34px;
+  }
+  nav button:nth-child(3) {
+    flex-basis: 39%;
   }
   nav button:nth-child(n + 4) {
-    grid-column: span 3;
+    flex-basis: 44%;
+  }
+}
+@media (max-width: 365px) {
+  .search {
+    width: 61%;
+    padding-left: 7px;
+  }
+  .search input {
+    font-size: 12px;
+    padding-inline: 6px;
   }
 }
 .lab .labTitle {

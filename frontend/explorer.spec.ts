@@ -47,7 +47,7 @@ const root = 'http://127.0.0.1:5174/Supply-Chain-Nexus/'
 const select = (p: Page, label: string, value: string) =>
   p.getByRole('combobox', { name: label, exact: true }).selectOption(value)
 async function open(page: Page) {
-  await page.goto(root)
+  await page.goto(root + '?area=Germany')
   await expect(page.getByTestId('primary')).toHaveText('79.05%')
 }
 
@@ -126,7 +126,7 @@ test('select directly, hover and search an economy outside the geometry', async 
 
 test('reject damaged data and recover on retry', async ({ page }) => {
   await page.route('**/wdi-2024.json', (r) => r.fulfill({ json: { DEU: [0] } }), { times: 1 })
-  await page.goto(root)
+  await page.goto(root + '?area=Germany')
   await expect(page.getByRole('alert')).toContainText('World Bank 2024')
   await page.getByText('Retry').click()
   await expect(page.getByTestId('primary')).toHaveText('79.05%')

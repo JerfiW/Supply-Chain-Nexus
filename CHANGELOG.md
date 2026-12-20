@@ -1,4 +1,7 @@
-# Unreleased · Phase 7 local proposal
+# Phases 7 and 8 · 20 December 2026
+
+- Open the unselected global map at the project root. Use the Nexus home link from any section. Added the creator credit, full navigation labels, responsive header and public release tests.
+- Added a read-only workflow rehearsal with a disposable repository and a test-report artifact.
 
 - Added public-source schedules, revision reports, independent bulk checks, BACI release inventory and a reviewed patch and deployment path. Added snapshot integrity and freshness information. No published data changed. See [review process](docs/UPDATES.md).
 

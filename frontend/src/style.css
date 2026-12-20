@@ -109,10 +109,23 @@ header {
   z-index: 5;
 }
 .brand {
+  color: var(--text);
+  text-decoration: none;
   gap: 12px;
   font-size: 21px;
   letter-spacing: 0.16em;
   font-weight: 750;
+}
+.brand:hover {
+  color: var(--accent);
+}
+.founder {
+  flex: none;
+  border-top: 1px solid var(--edge);
+  padding: 6px max(2.25vw, 16px);
+  color: var(--mute);
+  font-size: 12px;
+  text-align: right;
 }
 .brand svg {
   color: var(--accent);

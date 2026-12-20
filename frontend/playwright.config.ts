@@ -1,8 +1,9 @@
 ﻿import { defineConfig } from '@playwright/test'
+const live = process.env.NEXUS_LIVE === '1'
 export default defineConfig({
-  testMatch: ['explorer.spec.ts', 'profile.spec.ts', 'strategic.spec.ts', 'scenario.spec.ts'],
-  use: { channel: 'msedge' },
-  webServer: {
+  testMatch: live ? ['release.spec.ts'] : ['release.spec.ts', 'explorer.spec.ts', 'profile.spec.ts', 'strategic.spec.ts', 'scenario.spec.ts'],
+  use: { channel: process.env.NEXUS_CHROME === '1' ? 'chrome' : 'msedge' },
+  webServer: live ? undefined : {
     command: process.env.NEXUS_PREVIEW
       ? 'npm exec -- vite preview --host 127.0.0.1 --port 5174 --strictPort --bypass-lock'
       : 'npm run dev -- --host 127.0.0.1 --port 5174 --strictPort',

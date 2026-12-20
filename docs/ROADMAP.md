@@ -159,7 +159,7 @@ Verified locally on codex/phase-6. [Model and evidence](METHODOLOGY.md#scenario-
 ### Phase 7 — Automated economic intelligence
 Objective: Allow routine updates without manual intervention.
 
-See [local operating guide](UPDATES.md) and [verified state](STATUS.md). Checks below cover tested local functionality. Only the original monthly API and BACI workflow has a hosted manual result. The new workflow, receipt deployment, unattended runs and long-term free capacity remain unverified. Provider changes require human review. Incremental delivery uses changed files, with full source scans. New BACI editions require review and a coordinated rebuild.
+See [operating guide](UPDATES.md) and [verification record](STATUS.md) for local and hosted evidence. Production receipt deployment, unattended runs and long-term free capacity require separate verification. Provider changes require human review. Incremental delivery uses changed files, with full source scans. New BACI editions require review and a coordinated rebuild.
 - [x] 7.1 Configure scheduled GitHub Actions.
 - [x] 7.2 Establish automated release detection for the current WDI, HS22 and TiVA source identifiers.
 - [ ] 7.3 Integrate recent monthly aggregate trade data.
@@ -188,9 +188,9 @@ Objective: Make Nexus professionally presentable and publicly accessible.
 - [x] 8.6 Test multiple browsers where available.
 - [x] 8.7 Test desktop layouts.
 - [x] 8.8 Test mobile layouts.
-- [ ] 8.9 Improve accessibility.
-- [ ] 8.10 Improve loading performance.
-- [ ] 8.11 Review application design.
+- [x] 8.9 Improve accessibility. Keyboard home link and mobile control bounds checked. Full certification outside this scope.
+- [x] 8.10 Improve loading performance. Defer country-specific data at the unselected home. The optional globe remains lazy-loaded.
+- [x] 8.11 Review application design. Desktop and narrow navigation inspected.
 - [x] 8.12 Finalise methodological documentation.
 - [x] 8.13 Finalise installation documentation.
 - [x] 8.14 Prepare professional screenshots.
@@ -199,7 +199,7 @@ Objective: Make Nexus professionally presentable and publicly accessible.
 - [x] 8.17 Publish the website.
 - [x] 8.18 Verify the live application.
 - [x] 8.19 Prepare the first official release.
-- [ ] 8.20 Prepare portfolio and professional materials.
+- [x] 8.20 Prepare [portfolio summary, reproducible links and screenshots](PORTFOLIO.md).
 Expected result: A public, functional and professionally documented open-source geopolitical intelligence website.
 ### Phase 9 — Advanced geopolitical intelligence
 Objective: Expand Nexus into a sophisticated quantitative international political economy research platform.

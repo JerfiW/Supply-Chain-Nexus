@@ -26,7 +26,7 @@ Gaulier, G. and Zignago, S. (2010). *BACI: International Trade Database at the P
 
 ## Geography
 
-Natural Earth geography is public domain. The bundled world-atlas distribution carries the [ISC notice](frontend/public/atlas-license.txt), copied into the build. Python uses pycountry at build time to check identifiers. No Python library code is bundled into the browser data.
+[Natural Earth geography](https://www.naturalearthdata.com/about/terms-of-use/) is public domain. The bundled world-atlas distribution carries the [ISC notice](frontend/public/atlas-license.txt), copied into the build. Python uses pycountry at build time to check identifiers. No Python library code is bundled into the browser data.
 
 
 The optional globe uses locally bundled [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) under its [BSD notice](frontend/public/maplibre-license.txt). Both projections use the same existing world-atlas geography. No commercial base map service is used.
@@ -49,8 +49,8 @@ We interpret the flag as a technical artefact in these listings. The basis for r
 
 ## Phase 7 update policy
 
-The [proposed checks](docs/UPDATES.md) use public endpoints. The terms above support the selected attributed outputs, with source-specific limits. Automatic retrieval alone cannot decide whether future licence changes, third-party exceptions or attribution changes permit a new release. Recheck provider pages and metadata before requesting a public patch. The GitHub artifact can itself redistribute data. Exclude raw files and unknown licences. No unreviewed provider observations are uploaded by the proposed workflow.
+The [source checks](docs/UPDATES.md) use public endpoints. The terms above support the selected attributed outputs, with source-specific limits. Automatic retrieval alone cannot decide whether future licence changes, third-party exceptions or attribution changes permit a new release. Recheck provider pages and metadata before requesting a public patch. The GitHub artifact can itself redistribute data. Exclude raw files and unknown licences. No unreviewed provider observations are uploaded by the workflow.
 
 - World Bank uses [source metadata](https://api.worldbank.org/v2/sources/2?format=json) for internal identity and date checks and [bulk WDI](https://databank.worldbank.org/data/download/WDI_CSV.zip) for publication. Require the reviewed provider credit and CC BY-4.0 in each selected series. Verify any newly dated release against the official notes before approval.
-- CEPII checks the [catalogue](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37) weekly in the draft. Keep full downloads monthly or for a specifically requested release. Inspect the version, actual years, date, provisional status, attribution and terms before adoption.
+- CEPII checks the [catalogue](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37) weekly. Keep full downloads monthly or for a specifically requested release. Inspect the version, actual years, date, provisional status, attribution and terms before adoption.
 - OECD checks use seven sequential requests per run including one [latest-version probe](https://sdmx.oecd.org/sti-public/rest/dataflow/OECD.STI.PIE/DSD_TIVA_MAINLV@DF_MAINLV/latest?references=none). The [API guidance](https://www.oecd.org/en/data/insights/data-explainers/2024/11/Api-best-practices-and-recommendations.html) sets 60 downloads per hour, restricts VPN and anonymised access and warns of challenges. Avoid repeated dispatches and overlapping downloads. No fallback identities or retries on refusal. Review the [data terms](https://www.oecd.org/en/about/terms-conditions.html) and source notices for each edition. A hosted runner may be blocked even after a successful local run.

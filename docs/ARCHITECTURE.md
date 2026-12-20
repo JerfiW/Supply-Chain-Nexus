@@ -2,7 +2,7 @@
 
 ## Release boundary
 
-Pages builds only the reviewed Git snapshot. The scheduled job validates isolated API and BACI candidates. Public WDI observations, economy names and credits come from DataBank bulk CSV via pipeline/public_wdi.py. Exact replay checks equality. The Phase 7 local draft also accepts revised observations against the same reviewed schema and stages an isolated replacement. A bundled frontend/src/snapshot.json pins the manifest and both secondary indexes. The client verifies SHA-256 with Web Crypto when available. The three dates in the freshness panel describe collection of the included release. No live requests to GitHub or data providers are required. The browser uses static relative URLs, with no provider credentials or runtime data calls to providers. See [deployment and refresh](DEPLOYMENT.md).
+Pages builds only the reviewed Git snapshot. The scheduled job validates isolated API and BACI candidates. Public WDI observations, economy names and credits come from DataBank bulk CSV via pipeline/public_wdi.py. Exact replay checks equality. Phase 7 also accepts revised observations against the same reviewed schema and stages an isolated replacement. A bundled frontend/src/snapshot.json pins the manifest and both secondary indexes. The client verifies SHA-256 with Web Crypto when available. The three dates in the freshness panel describe collection of the included release. No live requests to GitHub or data providers are required. The browser uses static relative URLs, with no provider credentials or runtime data calls to providers. See [deployment and refresh](DEPLOYMENT.md).
 
 ## Offline pipeline
 
@@ -32,6 +32,8 @@ The 236-key union includes economies, territories and source-specific areas. Mem
 
 ## Client and scheduling
 
+A bare repository URL opens the global map without a selection. Default parameters are omitted in that state. Historical URLs preserve explicit area names, comparison settings, products and scenario cases. Earlier profile and research links that omit the economy still open the original Germany example. The brand is a normal link to Vite's project base. It clears query state and the browser Back action can restore the previous deep link. Global explorer returns within the app, retaining the selection. The unselected home defers bilateral and concentration requests until needed.
+
 frontend/src/geography.ts converts bundled topology into projected SVG paths. main.tsx manages the explorer and research view. style.css defines responsive colours and layout. The selector loads the local economy reference list, checks numeric IDs and keeps a reviewed Kosovo-to-XKX exception for world-atlas 2.0.2. Unmapped references stay selectable except S19. Missing reference files fall back to geography-only mode. No map tile or statistics service is contacted at runtime.
 
 ### Explorer
@@ -53,7 +55,7 @@ The additional chapter files occupy 1,069,967 bytes before compression. The orig
 
 ### Candidate collection
 
-The read-only collect.yml checks WDI API and BACI candidates. The separate refresh.yml draft checks the public bulk source, BACI catalogue and OECD independently. Python builds in a temporary directory then renames it only after validation. The workflow separately reconciles the staged files against provider inputs. Changes to WDI and TiVA use source-specific fingerprints and a one-day reviewed patch. Only changed files, the release stamp and a receipt travel in that patch. Full source processing remains necessary to identify historical revisions. The browser keeps its existing partitions and lazy loading. See [review and deployment flow](UPDATES.md).
+The read-only collect.yml checks WDI API and BACI candidates. The separate refresh.yml workflow checks the public bulk source, BACI catalogue and OECD independently. Python builds in a temporary directory then renames it only after validation. The workflow separately reconciles the staged files against provider inputs. Changes to WDI and TiVA use source-specific fingerprints and a one-day reviewed patch. Only changed files, the release stamp and a receipt travel in that patch. Full source processing remains necessary to identify historical revisions. The browser keeps its existing partitions and lazy loading. See [review and deployment flow](UPDATES.md).
 
 ## Phase 5 data delivery
 
@@ -71,7 +73,7 @@ Two independently checked subdirectories extend the 78-file base release. The ap
 
 ### Value added
 
-[pipeline.tiva](../pipeline/tiva.py) collects or replays six OECD resources into a fresh candidate, validating identity, dimensions, units, grid completeness, components and domestic origins before promotion. The proposed quarterly workflow first checks the latest principal dataflow and then calls this builder. TiVA stays independent of monthly BACI validation. tiva/index.json holds source URLs and hashes, edition, retrieval date, the area and industry dictionaries, year span, measure order and per-economy hashes. Each economy file has annual rows by activity ordered from 1995, and a separate 2024 origin dictionary per activity. [ValueAdded](../frontend/src/ValueAdded.tsx) loads the index and one economy. Industry and year switches are local. A link with view=tiva restores the economy, with total activity and 2024 as defaults.
+[pipeline.tiva](../pipeline/tiva.py) collects or replays six OECD resources into a fresh candidate, validating identity, dimensions, units, grid completeness, components and domestic origins before promotion. The quarterly workflow first checks the latest principal dataflow and then calls this builder. TiVA stays independent of monthly BACI validation. tiva/index.json holds source URLs and hashes, edition, retrieval date, the area and industry dictionaries, year span, measure order and per-economy hashes. Each economy file has annual rows by activity ordered from 1995, and a separate 2024 origin dictionary per activity. [ValueAdded](../frontend/src/ValueAdded.tsx) loads the index and one economy. Industry and year switches are local. A link with view=tiva restores the economy, with total activity and 2024 as defaults.
 
 ### Local size and latency
 

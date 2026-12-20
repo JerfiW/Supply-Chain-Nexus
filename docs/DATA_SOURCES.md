@@ -77,6 +77,8 @@ The simulator reuses the verified HS22 V202601 product layer above, without addi
 
 ## Phase 7 source checks
 
+The [reviewed site](https://jerfiw.github.io/Supply-Chain-Nexus/) identifies source editions and dates under Methodology. Its map opens without a reporting economy. Choose one before reading bilateral denominators. The initial Scenario Laboratory example uses Germany and China when there is no selected reporter.
+
 See [source audit, schedules and approvals](UPDATES.md). The [World Bank source record](https://api.worldbank.org/v2/sources/2?format=json) is a date and identity check before and after downloading DataBank. The public WDI layer retains only the independently derived bulk values and the reviewed source date. The [BACI catalogue](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37) supplies the versioned HS22 link. Annual ZIP members determine actual years. The [OECD latest MAINLV metadata](https://sdmx.oecd.org/sti-public/rest/dataflow/OECD.STI.PIE/DSD_TIVA_MAINLV@DF_MAINLV/latest?references=none) supplements the existing versioned checks. Identifier changes and new series outside these selections require manual review.
 
 ## Contemporary trade options · assessment only

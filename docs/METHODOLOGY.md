@@ -2,6 +2,8 @@
 
 Use [annual observations and credits](DATA_SOURCES.md) for the same reporting economy and calendar year. Null means unavailable. A reported zero remains zero. No interpolation, backfilling, mirroring or adjustment for inflation is applied.
 
+For source dates open **Methodology** in the [explorer](https://jerfiw.github.io/Supply-Chain-Nexus/). Chart years refer to observations. A workflow run date does not indicate a new observation or a published revision.
+
 ## Comparing releases
 
 Compare the same source, identifiers, units and observation periods. A null becoming zero is an addition. A zero becoming null is a withdrawal. A changed number is a revision, including revisions to earlier years. The review log records source cells once. Derived WDI ratios and balances are recalculated from the new inputs. WDI coverage losses exceeding 5% relative to a previously populated field-year halt preparation, including derived fields. TiVA requires the complete selected grid. Changes to the selected crosswalk or observation span require a separate review.

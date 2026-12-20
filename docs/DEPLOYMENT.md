@@ -2,9 +2,9 @@
 
 See [status](STATUS.md) for actual runs. The site is static. The repository contains the app, tests, documentation, workflows and reviewed browser files. Local source archives, API responses, CSV, Parquet, tools, credentials and build outputs stay outside Git. Keep the original development branches local because their history contains superseded API extracts. Public milestone copies use bulk WDI data, corresponding manifests, snapshot precision checks and GitHub no-reply metadata. Earlier audit reports describe tests on the original development versions. Use the final release for reproduction.
 
-## Phase 7 proposal · local only
+## Phase 7 rollout
 
-The [operating guide](UPDATES.md) includes the source audit, cold checks, manual fingerprint approval, patch and receipt, Pages trigger and rollback. The published workflows described below remain unchanged on GitHub. If the draft is approved, manual dispatch remains available and a main push with a reviewed receipt also enters the deployment pipeline. Ordinary code pushes do not trigger deployment.
+The [operating guide](UPDATES.md) includes the source audit, cold checks, manual fingerprint approval, patch and receipt, Pages trigger and rollback. Manual dispatch remains available and a main push with a reviewed receipt also enters the deployment pipeline. Ordinary code pushes do not trigger deployment.
 
 ## Release steps
 
@@ -15,7 +15,7 @@ The [operating guide](UPDATES.md) includes the source audit, cold checks, manual
 
 ## Updating data
 
-[Candidate collection](../.github/workflows/collect.yml) is read-only, manual or scheduled on the fifth at 06:23 UTC. It compares WDI API and BACI candidates and tests detailed trade data. It cannot write to the repository or deploy. The runner discards raw inputs. Update frontend/src/snapshot.json dates and digests together for any approved manual source replacement. A failed retrieval leaves the published data intact. Inspect the failed step and provider notices, respect backoff and reproduce locally before retrying. No economic source updates the site automatically.
+[Candidate collection](../.github/workflows/collect.yml) is read-only, manual or scheduled on the fifth at 06:23 UTC. It compares WDI API and BACI candidates and tests detailed trade data. It cannot write to the repository or deploy. The runner discards raw inputs. Update frontend/src/snapshot.json dates and digests together for any approved manual source replacement. A failed retrieval leaves the published data intact. Inspect the failed step and provider notices, respect backoff and reproduce locally before retrying. No check commits economic updates. Reviewed receipt merges can trigger Pages.
 
 - **WDI**. Download the [DataBank archive](https://databank.worldbank.org/data/download/WDI_CSV.zip) into ignored storage. For this release, with the source saved in data/raw, run `.venv\Scripts\python -m pipeline.public_wdi data/raw/WDI_CSV.zip data/interim/wdi-reviewed` from the repository root with an existing parent and unused target. Compare the input checksum to the release manifest and compare staged files byte for byte. The exact replay builder is pinned to the reviewed grid. Use pipeline.refresh for same-grid revisions. For revisions review the new release date, licence and credits for each series, change detection, coverage and crosswalks before updating pins and fixtures. Never publish the country API result or copy the API candidate over the public layer.
 - **BACI**. Use the [candidate and product audits](DEVELOPMENT.md). For a new archive review the dictionary, area mapping, years and provisional status. Reconcile annual files, product partitions, BACI fields in economies and manifest, file hashes and index pins together.

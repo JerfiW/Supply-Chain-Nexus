@@ -4,7 +4,7 @@ import { test, expect, type Page } from '@playwright/test'
 const root = 'http://127.0.0.1:5174/Supply-Chain-Nexus/'
 const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
 async function open(p: Page) {
-  await p.goto(root)
+  await p.goto(root + '?area=Germany')
   await button(p, 'Full country profile').click()
   await expect(p.locator('.history .readout')).toContainText('79.05%')
 }
@@ -167,7 +167,7 @@ test('damaged product file can be retried and a partner can be mapped', async ({
 })
 
 test('globe remains selected while inspecting a profile', async ({ page }) => {
-  await page.goto(root)
+  await page.goto(root + '?area=Germany')
   await button(page, 'Globe').click()
   await expect(page.locator('.globe[data-ready="true"]')).toBeVisible({ timeout: 12000 })
   await button(page, 'Full country profile').click()

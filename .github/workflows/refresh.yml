@@ -11,7 +11,7 @@ on:
         description: Source to check
         type: choice
         required: true
-        options: [wdi, tiva, baci]
+        options: [wdi, tiva, baci, rehearsal]
       approval:
         description: Optional reviewed fingerprint for a WDI or TiVA patch
         type: string
@@ -25,8 +25,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  rehearsal:
+    if: github.event_name == 'workflow_dispatch' && inputs.source == 'rehearsal' && inputs.approval == '' && github.repository == 'JerfiW/Supply-Chain-Nexus' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - run: "python -m pip install --only-binary=:all: -r requirements-dev.txt"
+      - name: Exercise approval, patch and receipt in an isolated synthetic repository
+        run: |
+          echo "Synthetic review test only. No data for publication. $GITHUB_SHA" > rehearsal.txt
+          python -m pytest -v tests/test_refresh.py::test_replay_revision_approval_and_receipt >> rehearsal.txt
+          cat rehearsal.txt
+          git diff --exit-code HEAD -- frontend
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: synthetic-review-evidence
+          path: rehearsal.txt
+          if-no-files-found: error
+          retention-days: 1
   check:
-    if: github.repository == 'JerfiW/Supply-Chain-Nexus' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    if: inputs.source != 'rehearsal' && github.repository == 'JerfiW/Supply-Chain-Nexus' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

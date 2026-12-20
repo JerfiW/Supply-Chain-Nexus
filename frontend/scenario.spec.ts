@@ -7,9 +7,9 @@ const set = (p: Page, name: string, v: string) =>
   p.getByRole('combobox', { name, exact: true }).selectOption(v)
 const slider = (p: Page, name: string) => p.getByRole('slider', { name, exact: true })
 async function open(p: Page) {
-  await p.goto(root)
+  await p.goto(root + '?area=Germany')
   await expect(p.getByTestId('primary')).toHaveText('79.05%')
-  await click(p, 'Scenarios')
+  await click(p, 'Scenario Laboratory')
   await expect(p.getByTestId('net')).toContainText('4,383,280,814.5')
 }
 async function layout(page: Page) {
@@ -186,7 +186,7 @@ test('map, globe, profile, research links and return to the laboratory', async (
   await click(page, 'Country profile ↗')
   await expect(page.locator('.highlights')).toBeVisible()
   await expect(page).toHaveURL(/observation=2023/)
-  await click(page, 'Scenarios')
+  await click(page, 'Scenario Laboratory')
   await expect(page.getByTestId('annual')).toHaveText('12,329,720,512')
   await click(page, 'Possible suppliers ↗')
   await expect(page.getByRole('region', { name: 'Candidate exporters' })).toBeVisible()

@@ -241,7 +241,7 @@ function Workspace(
       <div className="between labTitle">
         <div>
           <div className="kicker">Hypothetical · Direct trade exposure</div>
-          <h1>Scenario laboratory</h1>
+          <h1>Scenario Laboratory</h1>
         </div>
         <div className="labActions">
           <button

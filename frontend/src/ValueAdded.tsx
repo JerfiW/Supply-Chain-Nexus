@@ -63,7 +63,7 @@ export default function ValueAdded({
     '). Nexus selection. Retain OECD acknowledgement in all subsequent sublicences.'
   return (
     <main className="profile strategy tiva">
-      <div className="kicker">Value added / OECD TiVA 2026</div>
+      <div className="kicker">Trade in Value Added / OECD TiVA 2026</div>
       <h1>{meta?.areas[code] ?? entry?.name ?? 'Choose an economy'}</h1>
       <p>
         OECD inter-country input-output estimates trace where value was created across industries,
@@ -118,7 +118,7 @@ export default function ValueAdded({
       ) : !meta || data.loading ? (
         <p role="status">Loading OECD estimates…</p>
       ) : !rows || !current || !origins ? (
-        <p>Unavailable for this economy. Select one of the 83 OECD reporting economies.</p>
+        <p>{entry && 'Unavailable for this economy. '}Select one of the 83 OECD reporting economies.</p>
       ) : (
         <>
           <div className="columns">

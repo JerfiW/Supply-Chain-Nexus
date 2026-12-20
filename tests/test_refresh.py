@@ -128,7 +128,11 @@ def test_schedules_and_privileges():
     assert {row["cron"] for row in workflow["on"]["schedule"]} == {
         "17 7 6 * *", "31 7 7 1,4,7,10 *", "43 7 * * 2"}
     assert workflow["permissions"] == {"contents":"read"}
+    rehearsal = workflow["jobs"]["rehearsal"]
+    assert "workflow_dispatch" in rehearsal["if"] and "permissions" not in rehearsal
+    assert rehearsal["steps"][-1]["with"]["path"] == "rehearsal.txt"
     check = workflow["jobs"]["check"]
+    assert "inputs.source != 'rehearsal'" in check["if"]
     assert "refs/heads/main" in check["if"] and "public" in check["if"]
     assert "permissions" not in check
     steps = check["steps"]

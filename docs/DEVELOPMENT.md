@@ -69,9 +69,11 @@ try {
 }
 ```
 
+For a release check in a fresh PowerShell window inside frontend, set `$env:NEXUS_LIVE = '1'` and run `npm.cmd run e2e`. This runs only release.spec.ts against the public site. Set `$env:NEXUS_CHROME = '1'` for Chrome. Close that shell before local tests. The release journeys exercise the unselected root, saved links, keyboard home navigation, layout, attribution and downloads without writing to the site.
+
 The test server uses 127.0.0.1 port 5174. Leave that port free. The globe test needs WebGL in Edge. The app can fall back to the flat map on unsupported machines. Vite reports a size advisory for the optional MapLibre bundle, which is lazy-loaded. The accessibility checks exercise selected WCAG A/AA rules with axe at two widths. This is not a full conformance assessment.
 
-For a quick manual check, use the initial 2024 Germany profile. Trade openness is 79.05%. Under Trading partners select China. The Imports view shows 11.11% of German merchandise imports and Exports shows 5.81% of German merchandise exports. Switch to a World Bank metric for years outside 2022–2024. Select Geography only to hide the statistics.
+For a quick manual check, select Germany on the unselected home map in 2024. Trade openness is 79.05%. Under Trading partners select China. The Imports view shows 11.11% of German merchandise imports and Exports shows 5.81% of German merchandise exports. Switch to a World Bank metric for years outside 2022–2024. Select Geography only to hide the statistics.
 
 Open **Full country profile**. Compare Germany with France in 2024 and check 79.05% versus 68.30% openness. Switch to Product mix and check German imports under HS 85 (14.89%). Select the Channel Islands by code CHI. The 2024 CSV reports 168,126 people, with GDP blank. The profile tests include these cases, downloads, gap handling, map return and axe checks. The test preview can serve the same built files alongside a separate local preview on port 5173. Port 5174 remains exclusive to the tests.
 
@@ -110,14 +112,14 @@ For offline replay supply the original retrieval date and the folder containing 
 
 After successful audits, compare candidate and installed files. For a reviewed replacement copy only data/products or tiva into the corresponding frontend/public/data subdirectory and update the SHA-256 index pins in frontend/src/snapshot.json. Keep the product archive, dictionary and economy keys consistent with the main manifest. Use Get-FileHash on each index and preserve LF endings. Rerun the regular suites and the production preview. Check the build against the intended candidates before a local checkpoint.
 
-In the preview open **Supply chains** for Germany, HS 850760, 2024. Verify the China share (54.70%), change the year and direction, and check both bilateral flows. Switch to **Value added** and check 19.674% foreign content in 2024 across all activities. Browser tests also cover 375 px keyboard table scrolling, industry selection, CSV missing values, non-polygon search and damaged responses.
+In the preview open **Supply chains** for Germany, HS 850760, 2024. Verify the China share (54.70%), change the year and direction, and check both bilateral flows. Switch to **Trade in Value Added** and check 19.674% foreign content in 2024 across all activities. Browser tests also cover 375 px keyboard table scrolling, industry selection, CSV missing values, non-polygon search and damaged responses.
 
 ## Run and verify the scenario laboratory
 
-Start the application using the Windows instructions above. Open **Scenarios** on the Germany example. The initial historical selection is lithium-ion accumulators (850760) from China in provisional 2024. With 50% severity, 30% assumed recovery and 12 months, check the USD 4,383,280,814.50 shortfall and 19.15% share. Try the following checks.
+Start the application using the Windows instructions above. Open **Scenario Laboratory** on the Germany example. The initial historical selection is lithium-ion accumulators (850760) from China in provisional 2024. With 50% severity, 30% assumed recovery and 12 months, check the USD 4,383,280,814.50 shortfall and 19.15% share. Try the following checks.
 
 1. Pin for comparison. Change duration to six months. Both reference and shortfall halve, leaving the share unchanged. Change recovery to 100%. The simulated shortfall becomes zero. Swap cases or clear the comparison.
-2. Change product or add a group. The product rows use each six-digit code once. Open the seller → buyer details, choose a mapped economy or use Inspect economy for smaller territories. Open Possible suppliers and use Scenarios to return.
+2. Change product or add a group. The product rows use each six-digit code once. Open the seller → buyer details, choose a mapped economy or use Inspect economy for smaller territories. Open Possible suppliers and use Scenario Laboratory to return.
 3. Copy the link and open it on the same preview, or reload. Both cases should return. Clipboard access can require localhost or HTTPS. If it fails, copy the address bar. Opening another view changes its URL, so copy the lab URL first.
 4. Download CSV. Filter by Case and Scope before analysis. The same trade can appear in totals, economy rows, individual links and product rows. Other economies in the global comparison are labelled separately. Keep codes as text to preserve leading zeroes, and leave unavailable cells blank.
 

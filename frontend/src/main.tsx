@@ -130,12 +130,12 @@ function Methods({ back }: { back: () => void }) {
         and include unspecified goods. Chapter names are shortened. A gap means no observation.
         Downloads keep missing numbers blank.
       </p>
-      <h2>Scenario laboratory</h2>
+      <h2>Scenario Laboratory</h2>
       <p>
         Hypothetical scenarios apply severity to recorded BACI product flows, then recover the
         user-selected percentage of the disruption. Divide the remaining shortfall by the same
         period’s relevant imports or exports. Short periods assume uniform monthly trade. See
-        Scenarios for assumptions, denominators and comparisons. No GDP or welfare forecast.
+        Scenario Laboratory for assumptions, denominators and comparisons. No GDP or welfare forecast.
       </p>
       <h2>Strategic supply chains and value added</h2>
       <p>
@@ -146,12 +146,14 @@ function Methods({ back }: { back: () => void }) {
         estimating replacement capacity.
       </p>
       <p>
-        Value added uses{' '}
+        Trade in Value Added uses{' '}
         <a href="https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html">
           OECD TiVA 2026
         </a>{' '}
         input-output estimates for 1995–2024. Its industries cover goods and services. They do not
-        identify HS products. Neither view predicts GDP or welfare losses.
+        identify HS products. Neither view predicts GDP or welfare losses. Keep OECD credits with
+        derivatives and require downstream acknowledgement. See the{' '}
+        <a href="https://www.oecd.org/en/about/terms-conditions.html">OECD data terms</a>.
       </p>
       <h2>Coverage and attribution</h2>
       <p>
@@ -217,7 +219,9 @@ function App() {
   const [base, setBase] = useState(
     initialYear(+get('base')) && get('base') !== get('year') ? +get('base') : 0,
   )
-  const [name, select] = useState(initial.has('area') ? get('area') : 'Germany')
+  // Old profile and research links could omit the original example economy.
+  const legacyExample = profile || section === 'supply' || section === 'tiva'
+  const [name, select] = useState(initial.get('area') ?? (legacyExample ? 'Germany' : ''))
   const [target, setTarget] = useState(get('partner') || 'CHN')
   const [direction, setDirection] = useState<Direction>(
     start === 'to' || start === 'marketHhi'
@@ -430,7 +434,12 @@ function App() {
       params.set('tab', String(tab))
       if (extra) params.set('union', extra)
     }
-    history.replaceState(null, '', '?' + params)
+    const home =
+      !name && !section && !profile && metric === 'tradePct' && year === 2024 &&
+      !compare && direction === 'imports' && !lines && count === 5
+    const url = location.pathname + (home ? '' : '?' + params) + location.hash
+    if (url !== location.pathname + location.search + location.hash)
+      history.replaceState(null, '', url)
   }, [
     name,
     metric,
@@ -453,7 +462,7 @@ function App() {
   return (
     <>
       <header>
-        <strong className="brand">
+        <a className="brand" href={import.meta.env.BASE_URL} aria-label="Nexus home · World map">
           <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <path d="M4 29V8L31 28V7M4 29L31 7" stroke="currentColor" strokeWidth="3.5" />
             {[
@@ -466,8 +475,8 @@ function App() {
             ))}
           </svg>
           NEXUS
-        </strong>
-        <nav>
+        </a>
+        <nav aria-label="Nexus tools">
           <button aria-pressed={!methods && !profile && !section} onClick={backToMap}>
             Global explorer
           </button>
@@ -478,10 +487,10 @@ function App() {
             Supply chains
           </button>
           <button aria-pressed={!methods && section === 'tiva'} onClick={() => openSection('tiva')}>
-            Value added
+            Trade in Value Added
           </button>
           <button aria-pressed={!methods && section === 'lab'} onClick={() => startLab()}>
-            Scenarios
+            Scenario Laboratory
           </button>
           <button aria-pressed={methods} onClick={() => showMethods(true)}>
             Methodology
@@ -695,6 +704,7 @@ function App() {
         <div className="workspace">
           <section className="mapArea" aria-label="Global explorer">
             <div className="mapHead">
+              {!entry && <h1 className="sr">Nexus global trade explorer</h1>}
               <div className="kicker">
                 {scope(metric)} {period && ' / ' + period}
               </div>
@@ -706,6 +716,7 @@ function App() {
                     ? 'Select an economy to explore'
                     : covered + ' economies with data · ' + source}
                 {bac && provisional && ' · 2024 provisional'}
+                {!entry && !geo && !loading && ' · Select an economy to explore'}
               </div>
             </div>
             <World
@@ -793,6 +804,7 @@ function App() {
           )}
         </div>
       </main>
+      <footer className="founder">Created by Jerfi Wigley</footer>
     </>
   )
 }

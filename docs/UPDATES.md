@@ -1,12 +1,12 @@
 # Reviewing economic updates
 
-Phase 7 is a local proposal. The [public site](https://jerfiw.github.io/Supply-Chain-Nexus/) and remote workflows have not been changed by this work. Use [status](STATUS.md) to distinguish local and hosted evidence.
+The [public site](https://jerfiw.github.io/Supply-Chain-Nexus/) serves an approved snapshot. Use [status](STATUS.md) to distinguish local and hosted evidence.
 
-## Audit on 20 December 2026
+## Pre-rollout audit on 20 December 2026
 
 GitHub main was aeac41d. Both workflow blobs matched the release. All three listed runs were manual. [Candidate validation](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50677895733) on 49466e8 downloaded ten World Bank inputs and the CEPII archive, then passed 42 regular, 12 source/snapshot and two product checks. [Final Pages deployment](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50678379241) succeeded on aeac41d. There was no unattended run in the history. No scheduled job could commit, deploy or check public WDI bulk or TiVA.
 
-| Source in public snapshot | Observation and retrieval dates | Existing hosted process | Proposed checks in UTC | How changes reach users |
+| Source in public snapshot | Observation and retrieval dates | Existing hosted process | Configured checks in UTC | How changes reach users |
 |---|---|---|---|---|
 | [World Bank WDI bulk](DATA_SOURCES.md), updated 16 Dec 2026 | 1960–2025, 217 economies, retrieved 20 Dec | Monthly API comparison on fifth at 06:23. These inputs differ from the public archive. | Sixth at 07:17, bulk and source date, all selected cells including revisions, recalculate four derived measures | Same grid and credits only. Reviewer requests patch, reviews and merges separately. |
 | [CEPII BACI HS22 V202601](DATA_SOURCES.md), released 22 Jan and updated 30 Jan 2026 | 2022–2024, last year provisional, retrieved 19 Dec | Same monthly job downloads the pinned ZIP, validates and builds country, partner, chapter and product files | Also check HS22 catalogue Tuesdays 07:43. Monthly full check detects byte changes under the existing name. | New edition held for manual codebook, rights, years and application review. Rebuild together, then manually dispatch Pages. |
@@ -41,12 +41,16 @@ Read report.json in each ignored data/processed folder. WDI and OECD also produc
 
 For offline replay use `--raw data/processed/world1/raw --retrieved YYYY-MM-DD` or the equivalent TiVA folder and original UTC retrieval date. For the catalogue use its original run folder. Raw files stay local. Exact replay of a past source depends on keeping its inputs. A Git checkout suffices to rebuild the reviewed website.
 
+## Rehearse without publishing
+
+Dispatch **Check public economic sources** with source **rehearsal** and blank approval. It exercises the real patch and receipt functions against a fictitious row in a temporary Git repository. It checks that the frontend tree stayed unchanged. Download synthetic-review-evidence and check rehearsal.txt against the run SHA. The artifact contains only the test report. No candidate data, deployment credentials or deployment trigger are involved. This exercise cannot prove production receipt deployment or provider access.
+
 ## Approve a same-grid update
 
 1. Start with current main. Run **Check public economic sources** with the source and blank approval. Check the independently validated result. Compare with a local check when reviewing individual revisions. The developer and reviewer must have checked attribution and terms before issuing a patch because a public repository artifact can be downloaded. Never approve from a hash alone.
 2. After review dispatch the same workflow for WDI or TiVA with the exact 64-character fingerprint. It fetches again, rejects stale or empty changes, applies a candidate patch in an ephemeral checkout, reruns tests and the build, and returns only review.patch for one day. Source archives, research files and unapproved data are excluded. No write token or external credential is needed. Alternatively use the local CLI with a fresh name and `--approve FINGERPRINT` on the reviewed inputs. Run all the same checks locally.
 3. After authorisation, download the reviewed artifact from the matching workflow run. Start a dedicated branch at the unchanged main SHA. Inspect `git apply --stat review.patch`, then `git apply --check --index review.patch` and `git apply --index review.patch`. Keep the patch outside tracked paths. Inspect the staged diff including the source stamp, receipt, dates and hashes. Run [tests and preview](DEVELOPMENT.md). Commit the staged data alone, run `python -m pipeline.receipt BASE_SHA` with the previous main commit, and seek review of that branch. Use the normal merge process after approval. A fingerprint is a consistency check. Human review and repository permissions provide authorisation.
-4. The proposed Pages workflow also runs on a main push touching releases/approved/*.json. It checks a single receipt against the previous main, limits its diff to that source, verifies integrity, tests and builds before deployment. A superseded run stops before deploying. Merge one data change at a time. Concurrent or stale changes require a new check against main. There is no commit loop. A push of Phase 7 alone contains no receipt and will not deploy the UI. A separately approved manual Pages run remains available for code, new editions, rollback and initial activation.
+4. The Pages workflow also runs on a main push touching releases/approved/*.json. It checks a single receipt against the previous main, limits its diff to that source, verifies integrity, tests and builds before deployment. A superseded run stops before deploying. Merge one data change at a time. Concurrent or stale changes require a new check against main. There is no commit loop. A code-only push contains no receipt and will not deploy the UI. A separately approved manual Pages run remains available for code, new editions, rollback and initial activation.
 5. Verify workflow SHA, URL, public data and examples using [deployment steps](DEPLOYMENT.md). A failed build leaves Pages unchanged even if main has advanced. On failure inspect the logs and correct the reviewed change. To roll back, restore the entire known-good release in a new reviewed commit, including pins, data, receipt state, source labels and relevant code. After review dispatch Pages manually and verify the resulting SHA. Do not force-push or disable integrity checks.
 
 ## Limits and cost
