@@ -1,0 +1,425 @@
+main[hidden] {
+  display: none;
+}
+.openProfile,
+.profile .action {
+  border: 1px solid #37616a;
+  background: #16343f;
+  color: #83efdd;
+  font-size: 13px;
+  font-weight: 600;
+}
+.openProfile {
+  margin-top: 12px;
+  padding: 7px 11px;
+}
+.openProfile span {
+  margin-left: 9px;
+}
+.profile {
+  display: block;
+  flex: none;
+  width: min(1220px, 94%);
+  margin: 22px auto 60px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.profile h1 {
+  font-size: clamp(27px, 3vw, 38px);
+  outline: none;
+}
+.profile h2 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.profile h3 {
+  margin: 22px 0 0;
+  font-size: 16px;
+}
+.profile p,
+.subline {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 8px;
+  line-height: 1.55;
+}
+.profile .back {
+  padding: 6px 0;
+  color: var(--mute);
+  grid-column: 1/-1;
+  justify-self: start;
+}
+.profileTop {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: end;
+  gap: 8px 16px;
+}
+.profile label {
+  color: var(--mute);
+  font-size: 13px;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.profileTop label:last-child select {
+  max-width: 245px;
+}
+.profileTabs,
+.tradeTitle,
+.controlRow,
+.readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.profileTabs {
+  margin: 22px 0 18px;
+  border-bottom: 1px solid var(--edge);
+  gap: 24px;
+}
+.profileTabs button:not(.action) {
+  padding: 12px 1px;
+  color: var(--mute);
+  font-weight: 600;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+.profileTabs button[aria-pressed='true']:not(.action) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.profileTabs .action {
+  margin-left: auto;
+  margin-bottom: 7px;
+}
+.highlights,
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+  align-items: start;
+}
+.highlights {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  margin-top: 10px;
+}
+.card {
+  padding: clamp(15px, 1.6vw, 24px);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  min-width: 0;
+}
+.highlights .card {
+  padding-block: 15px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.highlights strong,
+.inspection strong {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--text);
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: -0.025em;
+}
+.highlights small {
+  font-weight: 600;
+  font-size: 12px;
+  display: inline-block;
+  width: 31px;
+}
+.highlights .card > div:nth-child(2) small,
+.inspection strong,
+.series0 {
+  color: var(--accent);
+}
+.highlights .card > div:nth-child(3) small,
+.series1 {
+  color: #ffc17c;
+}
+.profile table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+  table-layout: fixed;
+}
+.profile th,
+.profile td {
+  padding: 8px 0;
+  text-align: right;
+  border-bottom: 1px solid var(--edge);
+  font-weight: 500;
+}
+.profile th:first-child {
+  text-align: left;
+  width: 45%;
+  color: #c0d3e3;
+  font-weight: 400;
+}
+.profile td,
+.profile th:not(:first-child) {
+  padding-left: 6px;
+}
+.profile thead th,
+.profile thead th:first-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.profile thead th:nth-child(2) {
+  color: var(--accent);
+}
+.profile thead th:nth-child(3):last-child {
+  color: #ffc17c;
+}
+.profile .profileFoot {
+  border-top: 1px solid var(--edge);
+  padding: 16px 0 26px;
+  margin-top: 22px;
+}
+.controlRow {
+  margin-top: 16px;
+  flex-wrap: nowrap;
+}
+.controlRow select:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.profile details {
+  margin-top: 14px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.profile summary {
+  color: var(--accent);
+}
+.profile details th:first-child,
+.profile .inspection th:first-child {
+  width: 19%;
+}
+.readout {
+  margin-top: 18px;
+  gap: 6px 16px;
+  font-size: 14px;
+}
+.plot {
+  display: flex;
+  gap: 14px;
+  height: 175px;
+  margin: 24px 14px 35px 0;
+  color: var(--mute);
+  font-size: 12px;
+}
+.ticks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: -9px 0;
+  align-items: flex-end;
+}
+.ticks span:only-child {
+  margin: auto;
+}
+.canvas {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+.canvas svg,
+.canvas input {
+  width: 100%;
+  position: absolute;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  overflow: visible;
+}
+.canvas svg > * {
+  vector-effect: non-scaling-stroke;
+}
+.canvas i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.canvas .series1 {
+  border-radius: 0;
+}
+.canvas i.inspected {
+  box-shadow:
+    0 0 0 3px var(--panel),
+    0 0 0 4px currentColor;
+}
+.canvas input {
+  opacity: 0;
+  cursor: crosshair;
+}
+.canvas:focus-within {
+  outline: 2px solid #ffcf84;
+  outline-offset: 6px;
+}
+.canvas .between {
+  position: absolute;
+  top: calc(100% + 7px);
+  width: 100%;
+}
+.tradeTitle .switch {
+  margin-left: auto;
+  min-width: 205px;
+}
+.tradeTitle p {
+  margin-top: 3px;
+}
+.breakdown .between {
+  gap: 10px;
+}
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 105px 81px;
+  text-align: right;
+  width: 100%;
+  position: relative;
+  border-radius: 0;
+  padding: 12px 3px;
+  gap: 4px;
+  border-bottom: 4px solid #25394c;
+}
+.barRow span:first-child {
+  text-align: left;
+}
+.barRow i {
+  position: absolute;
+  bottom: -4px;
+  height: 4px;
+  border-radius: 3px;
+  background: #329f9c;
+}
+.barRow b,
+.barRow[aria-pressed='true'] {
+  color: var(--accent);
+}
+.barRow[aria-pressed='true'] {
+  background: #183740;
+}
+.barRow[aria-pressed='true'] i {
+  background: var(--accent);
+}
+.barHeading {
+  font-size: 12px;
+  color: var(--mute);
+  border-bottom: 1px solid var(--edge);
+}
+.ranked {
+  max-height: 580px;
+  overflow: auto;
+  padding: 4px 4px 7px;
+  scrollbar-color: #34536a transparent;
+}
+.inspection select {
+  width: 100%;
+  min-width: 0;
+}
+.inspection h2 {
+  margin: 16px 0 6px;
+}
+.inspection .action,
+.card p + .action {
+  margin-top: 12px;
+}
+.profile .inspection th:nth-child(2) {
+  width: 50%;
+}
+.profile .inspection th:last-child {
+  color: var(--mute);
+}
+@media (max-width: 1000px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .profile {
+    max-width: 740px;
+  }
+  .tradeTitle .switch {
+    margin: 0;
+  }
+  .tradeTitle > div:first-child {
+    width: 100%;
+  }
+  .highlights {
+    gap: 10px;
+  }
+}
+@media (max-width: 720px) {
+  .profile {
+    width: 92%;
+    margin-top: 10px;
+  }
+  .profileTop {
+    grid-template-columns: 115px minmax(0, 1fr);
+  }
+  .identity {
+    grid-column: 1/-1;
+  }
+  .profileTop label:last-child select {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .profileTabs {
+    gap: 4px 13px;
+    font-size: 13px;
+    margin: 10px 0;
+  }
+  .profileTabs .action {
+    margin: 5px 0 12px;
+  }
+  .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .highlights .card {
+    padding: 12px;
+  }
+  .profile table,
+  .profile thead th,
+  .profile thead th:first-child {
+    font-size: 12px;
+  }
+  .profile th:first-child {
+    width: 39%;
+  }
+  .barRow {
+    grid-template-columns: minmax(0, 1fr) 80px 68px;
+    font-size: 12px;
+  }
+  .controlRow {
+    flex-wrap: wrap;
+  }
+  .controlRow select:first-child {
+    flex-basis: 100%;
+  }
+  .plot {
+    height: 145px;
+  }
+  .ranked {
+    max-height: 410px;
+  }
+  .profile select {
+    font-size: 13px;
+  }
+  .readout {
+    font-size: 13px;
+  }
+  .profile details td {
+    word-break: break-word;
+  }
+}

@@ -21,6 +21,7 @@ The checked-in snapshot lives in frontend/public/data. Vite copies it to dist/da
 | wdi-YYYY.json | Nexus key to an array of numbers or nulls ordered by manifest.wdi.columns |
 | flows-YYYY.json | Seller key to buyer key to current USD, aggregated across HS22 |
 | hhi-YYYY.json | Key to supplierHhi and marketHhi, calculated over recorded flows |
+| chapters-YYYY.json | Sorted two-character chapters array, plus imports and exports objects keyed by Nexus code. Each row follows that array, with current USD or null. |
 | hs22.json | Six-character product key to CEPII description |
 
 The 236-key union includes economies, territories and source-specific areas. Membership is source-dependent. For ISO matches, join map IDs by zero-padded numeric string. CHI (Channel Islands), XKX (Kosovo) and S19 (Other Asia, nes) lack an ISO match in this table. Do not invent mappings for disputed polygons or relabel S19. Mayotte (MYT) is listed in the codebook but absent from all three BACI partitions. BACI numbers can differ from ISO, and customs areas may differ even when keys align. Never use names to join observations.
@@ -35,6 +36,16 @@ frontend/src/geography.ts converts bundled topology into projected SVG paths. ma
 - economics.ts indexes columns by manifest field name. It builds incoming and outgoing books in one pass over each requested flow matrix. The map and panel share calculation, missingness and formatting functions. Comparison loads only the baseline layer required by the indicator. The selected profile can also request current-year WDI, HHI and flow files for context. No product-level records are sent to the client.
 - main.tsx stores analytical controls in the URL. Zoom, projection and panel scroll position are local display preferences. Search.tsx accepts names and codes, with a separate native selector. Panel.tsx exposes exact bilateral values and denominators, annual context and the full list of recorded partners.
 - World.tsx renders precomputed Equal Earth paths and graticules. Zoom and pan change the SVG viewport. Hover movement reuses the map component. Globe.tsx lazily loads MapLibre GL JS and its bundled worker with the same local geometry and colours. D3 splits non-polar date-line crossings for MapLibre. The flat map remains available if WebGL or the globe module fails. MapLibre's optional chunk exceeds Vite's 500 kB warning threshold. It stays out of the initial download.
+
+### Expanded profiles
+
+The sidebar opens Country.tsx. The explorer stays mounted and hidden to keep zoom, globe and indicator state. The same directory and search select the primary area. The URL adds profile=1, observation (profile year) and optional vs (second economy key). Reload opens the overview. Direction changes inside a profile, selected tab, inspected rows and trend controls are local. Mapping a partner explicitly sets the map year, direction and partner and clears the difference view.
+
+History.tsx loads the selected annual WDI window or the three HHI years. Trade.tsx requests the three flow matrices for partners or the three chapter files for products. The series loader shares checked responses with the map and limits each series to four concurrent reads. It drops superseded results, preserves the year order and offers a retry on failure. History paths restart at the next observed year after a gap. A keyboard slider and the annual table expose values without depending on colour or hover.
+
+profile.ts computes concentration ratios, effective counts, reciprocal exposures and chapter shares. CSV creation runs locally. Overview and history exports keep blank numeric cells for missing observations. Partner and product exports list all recorded rows in the chosen direction across all three years, independent of the display limit. A missing row carries no zero claim.
+
+The additional chapter files occupy 1,069,967 bytes before compression. The complete data directory is 5,559,129 bytes including the manifest. The sidebar alone requests no chapter files. The raw ZIP and six-digit flow Parquet stay out of Git and the production build.
 
 ### Candidate collection
 

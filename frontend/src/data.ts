@@ -1,4 +1,5 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+﻿import type { Annual, Chapters } from './profile'
+import { useEffect, useMemo, useState } from 'react'
 import { graph, type Hhi, type Manifest, type Matrix, type Wdi } from './economics'
 import { directory, type References } from './geography'
 
@@ -103,4 +104,45 @@ export function usePeriod(
       f.error ? 'Trade flows ' + year : '',
     ].filter(Boolean),
   }
+}
+
+const products = (raw: unknown) => raw as Chapters
+type Layer = 'wdi' | 'hhi' | 'partners' | 'products'
+// A change of window, layer or retry invalidates the entire displayed series.
+export function useSeries(m: Manifest, start: number, end: number, layer: Layer, attempt: number) {
+  const key = [start, end, layer, attempt].join('/')
+  const [result, set] = useState<{ key: string; data?: Annual[]; error?: boolean }>({ key: '' })
+  useEffect(() => {
+    let live = true
+    const rows: Annual[] = []
+    let next = start
+    async function worker() {
+      while (live && next <= end) {
+        const year = next++
+        function fetchYear<T>(name: string, parse: (input: unknown) => T) {
+          const file = name + '-' + year + '.json'
+          if (!m.files[file]) throw Error(file)
+          return read(file, m.files[file], parse)
+        }
+        const row: Annual = { year, columns: m.wdi.columns }
+        if (layer === 'wdi') row.wdi = await fetchYear('wdi', annual)
+        else if (layer === 'hhi') row.hhi = await fetchYear('hhi', scores)
+        else if (layer === 'partners') row.graph = await fetchYear('flows', flows)
+        else row.products = await fetchYear('chapters', products)
+        rows[year - start] = row
+      }
+    }
+    Promise.all(Array.from({ length: 4 }, worker))
+      .then(() => {
+        if (live) set({ key, data: rows })
+      })
+      .catch(() => {
+        if (live) set({ key, error: true })
+        live = false
+      })
+    return () => {
+      live = false
+    }
+  }, [m, key, start, end, layer])
+  return key === result.key ? result : { key }
 }

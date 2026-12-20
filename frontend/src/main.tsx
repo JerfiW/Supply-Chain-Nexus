@@ -16,10 +16,13 @@ import {
   type Direction,
   type Metric,
 } from './economics'
-import Panel, { rank } from './Panel'
+import Panel from './Panel'
+import { rank } from './profile'
+import Profile from './Country'
 import { World } from './World'
 import { Search } from './Search'
 import './style.css'
+import './profile.css'
 
 const initial = new URLSearchParams(location.search)
 const get = (name: string) => initial.get(name) ?? ''
@@ -78,6 +81,14 @@ function Methods({ back }: { back: () => void }) {
         political leverage. Partner lines connect approximate geographic centres. They represent trade
         relationships, not shipping routes.
       </p>
+      <h2>Country profiles</h2>
+      <p>
+        Open a full profile from the sidebar. Comparisons use the same calendar year and source for both
+        economies. Each top group adds the largest recorded partner shares. The effective count is one
+        divided by HHI. Product shares group six-digit HS22 codes by their first two digits and include
+        unspecified goods. Chapter names are shortened. A gap means no observation. Downloads keep
+        missing numbers blank.
+      </p>
       <h2>Coverage and attribution</h2>
       <p>
         Figures use current US dollars unless indicated. Reported zeros are retained. Missing inputs, a
@@ -111,6 +122,12 @@ function App() {
   const [attempt, retry] = useState(0)
   const [metric, setMetric] = useState<Metric>(start)
   const [year, setYear] = useState(initialYear(+get('year')) ? +get('year') : 2024)
+  const [profile, showProfile] = useState(get('profile') === '1')
+  const py = +get('observation')
+  const [observation, setObservation] = useState(
+    Number.isInteger(py) && py >= 1960 && py <= 2025 ? py : year,
+  )
+  const [benchmark, setBenchmark] = useState(get('vs'))
   const [base, setBase] = useState(
     initialYear(+get('base')) && get('base') !== get('year') ? +get('base') : 0,
   )
@@ -234,7 +251,16 @@ function App() {
     switchMetric(direction === 'imports' ? 'from' : 'to')
     setLines(true)
   }
+  function backToMap() {
+    showMethods(false)
+    showProfile(false)
+    window.scrollTo(0, 0)
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLButtonElement>('.openProfile')?.focus({ preventScroll: true }),
+    )
+  }
   function choose(area: string) {
+    if (profile && entries.find((e) => e.name === area)?.code === benchmark) setBenchmark('')
     select(area)
     showMethods(false)
   }
@@ -249,8 +275,26 @@ function App() {
     if (pair) params.set('partner', target)
     if (count !== 5) params.set('count', String(count))
     if (lines) params.set('lines', '1')
+    if (profile) {
+      params.set('profile', '1')
+      params.set('observation', String(observation))
+      if (benchmark) params.set('vs', benchmark)
+    }
     history.replaceState(null, '', '?' + params)
-  }, [name, metric, year, direction, compare, pair, target, lines, count])
+  }, [
+    name,
+    metric,
+    year,
+    direction,
+    compare,
+    pair,
+    target,
+    lines,
+    count,
+    profile,
+    observation,
+    benchmark,
+  ])
 
   return (
     <>
@@ -270,7 +314,7 @@ function App() {
           NEXUS
         </strong>
         <nav>
-          <button aria-pressed={!methods} onClick={() => showMethods(false)}>
+          <button aria-pressed={!methods && !profile} onClick={backToMap}>
             Global explorer
           </button>
           <button aria-pressed={methods} onClick={() => showMethods(true)}>
@@ -285,191 +329,227 @@ function App() {
           }}
         />
       </header>
-      {methods ? (
-        <Methods back={() => showMethods(false)} />
-      ) : (
-        <main>
-          <section className="toolbar" aria-label="Map controls">
+      {methods && <Methods back={profile ? () => showMethods(false) : backToMap} />}
+      {profile &&
+        !methods &&
+        (meta && entry && refs.data ? (
+          <Profile
+            meta={meta}
+            entry={entry}
+            entries={entries}
+            names={names}
+            year={observation}
+            setYear={setObservation}
+            benchmark={benchmark}
+            setBenchmark={setBenchmark}
+            initialDirection={direction}
+            back={backToMap}
+            mapPair={(side, code) => {
+              setYear(observation)
+              setBase(0)
+              setDirection(side)
+              setMetric(side === 'imports' ? 'from' : 'to')
+              setTarget(code)
+              setLines(true)
+              backToMap()
+            }}
+          />
+        ) : (
+          <main>
+            {refs.loading || manifest.loading ? (
+              <p role="status">Loading profile…</p>
+            ) : (
+              <div role="alert">
+                Profile unavailable. <button onClick={() => retry(attempt + 1)}>Retry</button>
+                <button onClick={backToMap}>Back to map</button>
+              </div>
+            )}
+          </main>
+        ))}
+      <main hidden={methods || profile}>
+        <section className="toolbar" aria-label="Map controls">
+          <label>
+            Indicator
+            <select value={metric} onChange={(e) => switchMetric(e.target.value as Metric)}>
+              {groups.map(([label, keys]) => (
+                <optgroup key={label} label={label}>
+                  {keys.map((k) => (
+                    <option key={k} value={k}>
+                      {metrics[k]}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          {pair && (
             <label>
-              Indicator
-              <select value={metric} onChange={(e) => switchMetric(e.target.value as Metric)}>
-                {groups.map(([label, keys]) => (
-                  <optgroup key={label} label={label}>
-                    {keys.map((k) => (
-                      <option key={k} value={k}>
-                        {metrics[k]}
-                      </option>
-                    ))}
-                  </optgroup>
+              {metric === 'from' ? 'Supplier' : 'Destination'}
+              <select value={partner} onChange={(e) => setTarget(e.target.value)}>
+                {partners.map((e) => (
+                  <option key={e.code} value={e.code}>
+                    {e.name}
+                  </option>
                 ))}
               </select>
             </label>
-            {pair && (
+          )}
+          {!geo && (
+            <>
               <label>
-                {metric === 'from' ? 'Supplier' : 'Destination'}
-                <select value={partner} onChange={(e) => setTarget(e.target.value)}>
-                  {partners.map((e) => (
-                    <option key={e.code} value={e.code}>
-                      {e.name}
-                    </option>
+                Year
+                <select
+                  value={year}
+                  onChange={(e) => {
+                    const y = +e.target.value
+                    setYear(y)
+                    if (y === base) setBase(0)
+                  }}
+                >
+                  {years.map((y) => (
+                    <option key={y}>{y}</option>
                   ))}
                 </select>
               </label>
-            )}
-            {!geo && (
-              <>
-                <label>
-                  Year
-                  <select
-                    value={year}
-                    onChange={(e) => {
-                      const y = +e.target.value
-                      setYear(y)
-                      if (y === base) setBase(0)
-                    }}
-                  >
-                    {years.map((y) => (
+              <label>
+                Compare with
+                <select value={compare} onChange={(e) => setBase(+e.target.value)}>
+                  <option value="0">Off</option>
+                  {years
+                    .filter((y) => y !== year)
+                    .map((y) => (
                       <option key={y}>{y}</option>
                     ))}
-                  </select>
-                </label>
-                <label>
-                  Compare with
-                  <select value={compare} onChange={(e) => setBase(+e.target.value)}>
-                    <option value="0">Off</option>
-                    {years
-                      .filter((y) => y !== year)
-                      .map((y) => (
-                        <option key={y}>{y}</option>
-                      ))}
-                  </select>
-                </label>
-                <button
-                  className="lineToggle"
-                  aria-pressed={lines && !!book}
-                  disabled={!book}
-                  title="Select an economy with BACI trade in 2022–2024"
-                  onClick={() => setLines(!lines)}
+                </select>
+              </label>
+              <button
+                className="lineToggle"
+                aria-pressed={lines && !!book}
+                disabled={!book}
+                title="Select an economy with BACI trade in 2022–2024"
+                onClick={() => setLines(!lines)}
+              >
+                <svg
+                  viewBox="0 0 24 18"
+                  width="22"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  aria-hidden="true"
                 >
-                  <svg
-                    viewBox="0 0 24 18"
-                    width="22"
-                    height="18"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 14Q9 -5 21 8" />
-                    <circle cx="3" cy="15" r="2" />
-                    <circle cx="21" cy="8" r="2" />
-                  </svg>
-                  Trade links
-                </button>
-              </>
-            )}
-          </section>
-          {errors.length > 0 && (
-            <div role="alert">
-              Could not load · {errors.join(', ')}{' '}
-              <button onClick={() => retry(attempt + 1)}>Retry</button>
-            </div>
+                  <path d="M3 14Q9 -5 21 8" />
+                  <circle cx="3" cy="15" r="2" />
+                  <circle cx="21" cy="8" r="2" />
+                </svg>
+                Trade links
+              </button>
+            </>
           )}
-          <div className="workspace">
-            <section className="mapArea" aria-label="Global explorer">
-              <div className="mapHead">
-                <div className="kicker">
-                  {scope(metric)} {period && ' / ' + period}
-                </div>
-                <h2>{compare ? 'Change in ' + title[0].toLowerCase() + title.slice(1) : title}</h2>
-                <div className="byline" role="status">
-                  {loading
-                    ? 'Loading observations…'
-                    : geo
-                      ? 'Select an economy to explore'
-                      : covered + ' economies with data · ' + source}
-                  {bac && provisional && ' · 2024 provisional'}
-                </div>
-              </div>
-              <World
-                selected={entry}
-                colors={colors}
-                arcs={arcs}
-                hints={hints}
-                caption={caption}
-                choose={choose}
-                reset={resetView}
-                resetId={resetId}
-              />
-              <div className="mapFoot">
-                {lines && book && (
-                  <div className="linkNote">
-                    {year} BACI{year === 2024 ? ' provisional' : ''} ·{' '}
-                    {direction === 'imports' ? 'Suppliers → ' + entry?.name : entry?.name + ' → markets'}{' '}
-                    · {arcs.length}/{candidates.length} links drawn · Width by share · Trade
-                    relationships, not shipping routes.
-                    {arcs.length < candidates.length ? ' Some areas lack polygons.' : ''}
-                  </div>
-                )}
-                {!geo && (
-                  <div className="legend" aria-label="Colour legend">
-                    <div className="between">
-                      <b>{legend.unit}</b>
-                      <span>
-                        <i style={{ background: missing }} />
-                        Unavailable
-                      </span>
-                    </div>
-                    <div className="scale">
-                      {legend.colors.map((color, i) => (
-                        <div key={color} style={{ background: color }}>
-                          {i > 0 && <span>{legend.ticks[i - 1]}</span>}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                <div className="credits">
-                  <span>
-                    {geo
-                      ? 'Geographic preview'
-                      : source +
-                        ' · ' +
-                        period +
-                        ' · Updated ' +
-                        ((bac ? meta?.baci.updated : meta?.wdi.updated) ?? '…')}
-                    {availability && !geo && entry && !bac
-                      ? ' · BACI updated ' + meta?.baci.updated
-                      : ''}
-                  </span>
-                  <a href="atlas-license.txt">Natural Earth</a>
-                </div>
-              </div>
-            </section>
-            {entry && (
-              <Panel
-                entry={entry}
-                metric={metric}
-                year={year}
-                base={compare}
-                {...read(entry.code)}
-                now={now.data}
-                partner={partner}
-                names={names}
-                direction={direction}
-                setDirection={changeDirection}
-                pick={pick}
-                close={() => select('')}
-                count={count}
-                setCount={setCount}
-                loading={loading}
-                failed={!!errors.length}
-                wdiUpdated={meta?.wdi.updated}
-              />
-            )}
+        </section>
+        {errors.length > 0 && (
+          <div role="alert">
+            Could not load · {errors.join(', ')}{' '}
+            <button onClick={() => retry(attempt + 1)}>Retry</button>
           </div>
-        </main>
-      )}
+        )}
+        <div className="workspace">
+          <section className="mapArea" aria-label="Global explorer">
+            <div className="mapHead">
+              <div className="kicker">
+                {scope(metric)} {period && ' / ' + period}
+              </div>
+              <h2>{compare ? 'Change in ' + title[0].toLowerCase() + title.slice(1) : title}</h2>
+              <div className="byline" role="status">
+                {loading
+                  ? 'Loading observations…'
+                  : geo
+                    ? 'Select an economy to explore'
+                    : covered + ' economies with data · ' + source}
+                {bac && provisional && ' · 2024 provisional'}
+              </div>
+            </div>
+            <World
+              selected={entry}
+              colors={colors}
+              arcs={arcs}
+              hints={hints}
+              caption={caption}
+              choose={choose}
+              reset={resetView}
+              resetId={resetId}
+            />
+            <div className="mapFoot">
+              {lines && book && (
+                <div className="linkNote">
+                  {year} BACI{year === 2024 ? ' provisional' : ''} ·{' '}
+                  {direction === 'imports' ? 'Suppliers → ' + entry?.name : entry?.name + ' → markets'} ·{' '}
+                  {arcs.length}/{candidates.length} links drawn · Width by share · Trade relationships,
+                  not shipping routes.
+                  {arcs.length < candidates.length ? ' Some areas lack polygons.' : ''}
+                </div>
+              )}
+              {!geo && (
+                <div className="legend" aria-label="Colour legend">
+                  <div className="between">
+                    <b>{legend.unit}</b>
+                    <span>
+                      <i style={{ background: missing }} />
+                      Unavailable
+                    </span>
+                  </div>
+                  <div className="scale">
+                    {legend.colors.map((color, i) => (
+                      <div key={color} style={{ background: color }}>
+                        {i > 0 && <span>{legend.ticks[i - 1]}</span>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div className="credits">
+                <span>
+                  {geo
+                    ? 'Geographic preview'
+                    : source +
+                      ' · ' +
+                      period +
+                      ' · Updated ' +
+                      ((bac ? meta?.baci.updated : meta?.wdi.updated) ?? '…')}
+                  {availability && !geo && entry && !bac ? ' · BACI updated ' + meta?.baci.updated : ''}
+                </span>
+                <a href="atlas-license.txt">Natural Earth</a>
+              </div>
+            </div>
+          </section>
+          {entry && (
+            <Panel
+              entry={entry}
+              metric={metric}
+              year={year}
+              base={compare}
+              {...read(entry.code)}
+              now={now.data}
+              partner={partner}
+              names={names}
+              direction={direction}
+              setDirection={changeDirection}
+              pick={pick}
+              openProfile={() => {
+                setObservation(year)
+                setBenchmark('')
+                showProfile(true)
+              }}
+              close={() => select('')}
+              count={count}
+              setCount={setCount}
+              loading={loading}
+              failed={!!errors.length}
+              wdiUpdated={meta?.wdi.updated}
+            />
+          )}
+        </div>
+      </main>
     </>
   )
 }

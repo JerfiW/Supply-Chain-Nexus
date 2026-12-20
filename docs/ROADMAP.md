@@ -89,22 +89,25 @@ Expected result: A functional interactive world map displaying real economic ind
 Verified locally on codex/phase-3 with an Equal Earth map and optional MapLibre globe. Tests cover the 2024 WDI and BACI examples, 1960 and 2025 coverage, changes, map interactions, a production subpath preview, and automated accessibility checks in desktop and mobile-width Edge. See [status](STATUS.md) for limitations. Physical-device and additional browser checks remain part of Phase 8. Product-specific layers remain in Phase 5.
 ### Phase 4 — Country intelligence
 Objective: Develop comprehensive country-level analytical profiles.
-- [ ] 4.1 Create the country information sidebar.
-- [ ] 4.2 Create expanded country pages.
-- [ ] 4.3 Implement macroeconomic profiles.
-- [ ] 4.4 Implement major import supplier charts.
-- [ ] 4.5 Implement major export destination charts.
-- [ ] 4.6 Implement product composition visualisations.
-- [ ] 4.7 Calculate supplier HHI.
-- [ ] 4.8 Calculate export-market HHI.
-- [ ] 4.9 Calculate concentration ratios.
-- [ ] 4.10 Implement historical trend charts.
-- [ ] 4.11 Implement economic exposure indicators.
-- [ ] 4.12 Implement country comparison.
-- [ ] 4.13 Implement downloadable analytical tables.
-- [ ] 4.14 Validate calculations against source data.
-- [ ] 4.15 Document limitations.
+- [x] 4.1 Create the country information sidebar.
+- [x] 4.2 Create expanded country pages.
+- [x] 4.3 Implement macroeconomic profiles.
+- [x] 4.4 Implement major import supplier charts.
+- [x] 4.5 Implement major export destination charts.
+- [x] 4.6 Implement product composition visualisations.
+- [x] 4.7 Calculate supplier HHI.
+- [x] 4.8 Calculate export-market HHI.
+- [x] 4.9 Calculate concentration ratios.
+- [x] 4.10 Implement historical trend charts.
+- [x] 4.11 Implement economic exposure indicators.
+- [x] 4.12 Implement country comparison.
+- [x] 4.13 Implement downloadable analytical tables.
+- [x] 4.14 Validate calculations against source data.
+- [x] 4.15 Document limitations.
 Expected result: Detailed economic intelligence profiles for countries with sufficient data coverage.
+
+Local verification on codex/phase-4 covers two economies at a time and the available annual series. Step 4.6 covers all recorded imports and exports grouped by two-digit HS22 prefix, across partners, for 2022–2024. Step 4.11 covers national gross trade relative to GDP within WDI and reciprocal partner exposure within BACI. The additional bilateral export-to-GDP measure in specification §14.11 remains deferred pending reconciliation of customs and national accounting areas. No strategic classification, bloc analysis, six-digit trade browser or product-specific bilateral exposure is claimed here. See [methods](METHODOLOGY.md) and [evidence](STATUS.md). All Phase 5 items remain open.
+
 ### Phase 5 — Strategic supply chain intelligence
 Objective: Investigate product-specific international economic vulnerabilities.
 - [ ] 5.1 Define strategic commodity categories.

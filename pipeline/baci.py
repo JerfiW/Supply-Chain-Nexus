@@ -79,6 +79,27 @@ def aggregate(db, source, year, mapping, products, parquet):
     return total, edges
 
 
+def composition(db, mapping, products, edges):
+    chapters = sorted({code[:2] for code in products})
+    result = {"chapters": chapters}
+    for side, field in (("imports", "importer"), ("exports", "exporter")):
+        totals = defaultdict(int)
+        for seller, buyers in edges.items():
+            for buyer, usd in buyers.items():
+                totals[buyer if side == "imports" else seller] += usd
+        # Positive records only. An absent chapter has no observed value.
+        values = {key: [None] * len(chapters) for key in totals}
+        for number, chapter, usd in db.execute(f"""
+            SELECT {field}, left(hs22, 2), sum(round(dollars)::BIGINT)
+            FROM flows GROUP BY 1, 2
+        """).fetchall():
+            values[mapping[number]][chapters.index(chapter)] = usd
+        for key, row in values.items():
+            require(sum(filter(None, row)) == totals[key], f"Chapter mismatch: {key} {side}")
+        result[side] = values
+    return result
+
+
 def concentration(edges):
     incoming = defaultdict(dict)
     for seller, buyers in edges.items():
@@ -111,6 +132,7 @@ def build(raw, out, refs):
                                 "absent": absent, "usd": sum(sum(b.values()) for b in edges.values())}
             write(out / f"flows-{year}.json", edges)
             write(out / f"hhi-{year}.json", summaries)
+            write(out / f"chapters-{year}.json", composition(db, mapping, products, edges))
     return {"years": stats, "classification": "HS22", "products": len(products),
             "economies": len(mapping), "updated": "2026-01-30", "url": PAGE,
             "released": "2026-01-22", "provisionalYears": [2024],

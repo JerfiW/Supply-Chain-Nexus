@@ -34,6 +34,12 @@ Latest version listed at retrieval was V202601. The archive readme dates the rel
 
 BACI reconciles mirror reports from UN Comtrade. Reporter coverage and revisions can affect recent results. The [BACI FAQ](https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html) cautions that 2024 is provisional and documents that the archive records positive flows only. It describes 490 as a possible proxy for Taiwan. Nexus keeps that area as S19 without assigning it to Taiwan, because its scope can include other trade. The panels describe recorded trade, including residual categories. See [all 236 keys](ECONOMY_COVERAGE.md). They cannot independently establish physical transport routes, value added or substitutability.
 
+### Country product composition
+
+The same [HS22 V202601 archive](https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip) supplies the three annual transaction files and product_codes_HS22_V202601.csv. The [local dictionary](../frontend/public/data/hs22.json) preserves all 5,609 six-digit codes. The browser groups by the first two digits in 2022, 2023 and 2024. There are 97 distinct prefixes, 01 through 76, 78 through 97 and 99. The last includes 999999 for unspecified commodities. [Short labels](../frontend/src/chapters.ts) are Nexus summaries for navigation. Codes determine the groups.
+
+Both directions cover the 226 observed BACI areas per year, including S19 in aggregation. This leaves 225 areas available as profile subjects with flows. Mayotte is absent. The same [coverage matrix](ECONOMY_COVERAGE.md) applies. [Methods](METHODOLOGY.md) explain why omitted positive-only records cannot be assumed to represent zero. No earlier BACI history or partner breakdown within a chapter is included.
+
 ## Geography and later sources
 
 [world-atlas 2.0.2](https://github.com/topojson/world-atlas) supplies Natural Earth 1:110m polygons. Review this static snapshot on upgrade. Generalisation omits small areas. Names are display labels only. Boundaries imply no position on disputed status.

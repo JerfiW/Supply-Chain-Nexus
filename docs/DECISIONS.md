@@ -25,3 +25,11 @@ Keep the existing Equal Earth view as the default, including its geography-only 
 Use 2024 to start the explorer because both providers cover it. Identify provisional BACI data. Do not borrow a neighbouring year for missing observations. Changing from a WDI-only year to a BACI indicator selects the visible 2024 default and clears an incompatible comparison. Partner filters apply to recorded merchandise only. Keep fixed bins to avoid changing the interpretation of colours year to year.
 
 Product filtering belongs to Phase 5. The snapshot carries a dictionary, while the browser has no product-level flows. A local sizing experiment grouped the existing HS22 Parquet rows starting with 8542 by numeric exporter and importer, summed USD, sorted the pairs and encoded compact JSON triples. For 2022, 2023 and 2024 respectively the results were 133,298, 139,173 and 132,057 bytes, around 48–51 kB each compressed with gzip. These are estimates for one heading, without crosswalks or provenance. Selective, validated product-year partitions look feasible at zero cost. No new product data was published or bundled. Validate code lists, overlapping definitions and total storage before scaling.
+
+## Phase 4 decisions
+
+Use annual two-digit country aggregates for the first product charts. They add about 1.07 MB uncompressed to the static release, with no extra provider calls, service, storage account or runtime package. Keep the underlying 33,900,195 product records offline. Preserve Phase 5 for reviewed strategic lists, product-by-partner partitions, product maps, concentration of suppliers within products and alternative sourcing.
+
+The profile compares two economies at a common year. It reuses the map directory, including non-polygon territories. Display names and source keys identify the selected area. No flag set has been added for territories, grouped or disputed areas. Keep the profile year independent so historical research does not change an existing map comparison. A user can explicitly map a profiled partner.
+
+Measure national exposure within WDI and bilateral exposure within BACI. Avoid a cross-source bilateral export-to-GDP calculation until the respective reporting units have been reconciled. CSV files are created on the user’s machine for local research. The World Bank downstream review and hosted workflow verification remain open.

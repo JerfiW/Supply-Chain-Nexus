@@ -70,3 +70,7 @@ try {
 The test server uses 127.0.0.1 port 5174. Leave that port free. The globe test needs WebGL in Edge. The app can fall back to the flat map on unsupported machines. Vite reports a size advisory for the optional MapLibre bundle, which is lazy-loaded. The accessibility checks exercise selected WCAG A/AA rules with axe at two widths. This is not a full conformance assessment.
 
 For a quick manual check, use the initial 2024 Germany profile. Trade openness is 79.05%. Under Trading partners select China. The Imports view shows 11.11% of German merchandise imports and Exports shows 5.81% of German merchandise exports. Switch to a World Bank metric for years outside 2022–2024. Select Geography only to hide the statistics.
+
+Open **Full country profile**. Compare Germany with France in 2024 and check 79.05% versus 68.30% openness. Switch to Product mix and check German imports under HS 85 (14.89%). Select the Channel Islands by code CHI. The 2024 CSV reports 168,126 people, with GDP blank. The profile tests include these cases, downloads, gap handling, map return and axe checks. The test preview can serve the same built files alongside a separate local preview on port 5173. Port 5174 remains exclusive to the tests.
+
+The candidate audit also reconciles both directions of all chapter totals with the ZIP. For an offline replay named phase4, set NEXUS_DATA to data/processed/phase4/data and NEXUS_RAW to data/raw for that invocation. Clear both variables before testing the checked-in snapshot. The source audit takes several minutes.

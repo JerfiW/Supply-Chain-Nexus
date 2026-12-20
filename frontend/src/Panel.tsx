@@ -9,7 +9,6 @@ import {
   metrics,
   scope,
   share,
-  type Book,
   type Direction,
   type Metric,
   type Period,
@@ -17,8 +16,7 @@ import {
 } from './economics'
 import type { Entry } from './geography'
 
-export const rank = (book: Book | undefined) =>
-  Object.entries(book?.partners ?? {}).sort((a, b) => b[1] - a[1])
+import { rank } from './profile'
 export const baciLabel = (year: number) => 'CEPII BACI · ' + year + (year === 2024 ? ' provisional' : '')
 export const reason = (entry: Entry, m: Metric, partner: string) => {
   if (!entry.code) return 'No matching economy in this snapshot.'
@@ -49,6 +47,7 @@ type Props = {
   direction: Direction
   setDirection: (d: Direction) => void
   pick: (code: string) => void
+  openProfile: () => void
   close: () => void
   count: number
   setCount: (count: number) => void
@@ -74,7 +73,9 @@ export default function Panel(p: Props) {
   const hhi = concentration(metric)
   const gap = entry.region ? '' : 'No separate polygon at this scale'
   const source = baci(metric) ? 'CEPII BACI' : 'World Bank WDI'
-  const label = pair ? (buying ? 'Imports from ' : 'Exports to ') + (names[partner] ?? partner) : metrics[metric]
+  const label = pair
+    ? (buying ? 'Imports from ' : 'Exports to ') + (names[partner] ?? partner)
+    : metrics[metric]
   const measures = [
     ['GDP', 'gdpUsd'],
     ['Population', 'population'],
@@ -104,6 +105,11 @@ export default function Panel(p: Props) {
       <output>
         {[key, gap, !key ? 'No matching economy in this snapshot' : ''].filter(Boolean).join(' · ')}
       </output>
+      {key && (
+        <button className="openProfile" onClick={p.openProfile}>
+          Full country profile <span aria-hidden="true">↗</span>
+        </button>
+      )}
       {metric !== 'geography' && (
         <>
           <div className="reading" aria-live="polite" aria-atomic="true">

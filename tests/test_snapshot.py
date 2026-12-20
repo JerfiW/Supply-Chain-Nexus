@@ -85,3 +85,22 @@ def test_baci_snapshot():
                 assert values[field] == pytest.approx(sum(v*v for v in vals) / sum(vals)**2, rel=1e-12)
     assert load("flows-2024.json")["CHN"]["DEU"] == 149480011357
     assert load("flows-2024.json")["DEU"]["CHN"] == 90179531116
+
+
+@pytest.mark.parametrize("year", [2022, 2023, 2024])
+def test_chapter_conservation(year):
+    data = load(f"chapters-{year}.json")
+    assert data["chapters"] == sorted({k[:2] for k in load("hs22.json")})
+    assert "01" in data["chapters"] and "99" in data["chapters"]
+    totals = {"imports": defaultdict(int), "exports": defaultdict(int)}
+    for seller, buyers in load(f"flows-{year}.json").items():
+        for buyer, usd in buyers.items():
+            totals["exports"][seller] += usd
+            totals["imports"][buyer] += usd
+    for side, expected in totals.items():
+        assert data[side].keys() == expected.keys()
+        assert "S19" in expected
+        for code, row in data[side].items():
+            assert len(row) == len(data["chapters"])
+            assert all(v is None or isinstance(v, int) and v > 0 for v in row)
+            assert sum(v for v in row if v is not None) == expected[code]

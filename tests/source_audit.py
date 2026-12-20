@@ -72,12 +72,16 @@ def test_baci_directions_and_totals(year):
     expected = {(numbers[i], numbers[j]): usd for i, buyers in flows.items()
                 for j, usd in buyers.items()}
     sums = defaultdict(Decimal)
+    chapters = {"imports": defaultdict(Decimal), "exports": defaultdict(Decimal)}
     with ZipFile(RAW / "BACI_HS22_V202601.zip") as archive:
         with archive.open(f"BACI_HS22_Y{year}_V202601.csv") as f:
             assert next(f).strip() == b"t,i,j,k,v,q"
             for count, line in enumerate(f, 1):
-                _, i, j, _, value, _ = line.split(b",")
-                sums[i, j] += Decimal(value.decode("ascii"))
+                _, i, j, k, value, _ = line.split(b",")
+                amount = Decimal(value.decode("ascii"))
+                sums[i, j] += amount
+                chapters["imports"][j, k[:2]] += amount
+                chapters["exports"][i, k[:2]] += amount
     assert count == MANIFEST["baci"]["years"][str(year)]["flows"]
     assert {(int(i), int(j)): round(total * 1000) for (i, j), total in sums.items()} == expected
     parquet = DATA.parent / f"hs22-{year}.parquet"
@@ -87,3 +91,9 @@ def test_baci_directions_and_totals(year):
     """, [str(parquet), year]).fetchall()
     assert sum(n for _, _, _, n in pairs) == count
     assert {(i, j): usd for i, j, usd, _ in pairs} == expected
+    published = json.loads((DATA / f"chapters-{year}.json").read_bytes())
+    for direction, groups in chapters.items():
+        assert {(int(i), k.decode("ascii")): round(v * 1000) for (i, k), v in groups.items()} == {
+            (numbers[area], chapter): value for area, row in published[direction].items()
+            for chapter, value in zip(published["chapters"], row, strict=True) if value is not None
+        }

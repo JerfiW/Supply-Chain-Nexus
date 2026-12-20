@@ -6,6 +6,10 @@ The local explorer maps World Bank indicators (1960–2025) and CEPII BACI merch
 
 ![Germany in the 2024 trade openness view with its five leading import suppliers](docs/explorer.png)
 
+Choose **Full country profile** in the sidebar. Compare two economies, inspect historical charts and download analytical CSV tables. Trading partners shows both perspectives on the same merchandise flow. Product mix groups all recorded imports or exports by two-digit HS22 chapter for 2022–2024. The [methods](docs/METHODOLOGY.md) explain the denominators and gaps.
+
+![Germany and France with matching 2024 indicators and trade openness trends](docs/country-profile.png)
+
 Sources include The World Bank, World Development Indicators and its [listed providers](frontend/public/data/manifest.json), CEPII BACI HS22 V202601 (catalogue updated 30 January 2026) and Natural Earth. Nexus calculates ratios, aggregates trade and draws relationships. [World Bank dataset terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets) and [data rights](DATA_LICENSES.md) apply. Public distribution review is still open.
 
 ## Run on Windows
