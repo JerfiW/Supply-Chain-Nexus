@@ -97,3 +97,51 @@ Use the published foreign share of gross exports. In 103 observations gross expo
 The [OECD guide, Annex A, p. 43](https://webfs-sti.oecd.org/files/STI-PIE/TIVA/2026/TiVA_2026_Indicators_Guide.pdf#page=43) cautions that recent years can depend on extrapolated national supply and use tables. The assumed similarity to earlier industry structures may be particularly unreliable during shocks.
 
 These estimates do not identify individual firms, factories, transport routes or precise supply chains. They do not predict GDP, employment or disruption losses. Shock propagation would require a separately justified model.
+
+## Scenario laboratory · direct accounting model 1
+
+Start with positive CEPII BACI HS22 V202601 flows in **current USD** for a single historical year (2022, 2023 or provisional 2024). A link is a unique year, seller, buyer and six-digit code. Form the set union of the selected code or [research group](STRATEGIC_PRODUCTS.md) and any second group before adding values. Treat each economy list as a set. Keep self-links out. Hold all other relationships constant.
+
+| Scenario | Annual affected amount F | Annual reference total T |
+|---|---|---|
+| Export restriction | Selected suppliers’ recorded sales to the selected importers | Those importers’ purchases of the selection from all sources |
+| Reduced foreign demand | Selected destinations’ recorded purchases from the selected exporters | Those exporters’ sales of the selection to all destinations |
+| Bilateral | A → B, B → A, or both, shown separately | Each affected buyer’s imports of the selection from all suppliers, once per buyer |
+
+All denominators include residual trade such as S19. S19 can be a specified partner but has no country proxy. The all-economy scope covers the 225 selectable BACI reporters. Group totals sum recorded amounts and available denominators over the selected reporters. Missing links provide no positive amount to add. An entirely absent affected flow stays unavailable, even with a known reference total. Show missing reference totals separately. Gaps can reflect reporting and cannot establish independence. Cross-border transfers among selected economies may count, each in one direction exactly once. Group percentages are ratios of sums. Never add or average individual percentages.
+
+For duration m whole months (1–12), severity s and recovery r (each 0–100 divided by 100), use:
+
+- Period affected trade B = F × m / 12. Period reference D = T × m / 12.
+- Gross disruption G = B × s.
+- Assumed recovery R = G × r. This represents replacement supply or recaptured demand within the period.
+- Remaining direct shortfall L = G − R. Remaining relevant trade = D − L.
+- Relative shortfall = 100 × L / D, unavailable if D is missing or nonpositive. Show only comparable period units. Ranges must satisfy 0 ≤ L ≤ G ≤ B ≤ D and 0 ≤ R ≤ G.
+
+A shorter period assumes uniform trade, severity and recovery throughout the selected fraction of the baseline year. Seasonality and timing can change actual flows. The percentage stays constant because both amounts scale together. This does not predict monthly trade or extend beyond one year. The illustrative annual case F = 40, T = 100, severity 50%, recovery 30% gives G = 20, R = 6, L = 14 and 14%.
+
+Use the same rates for every affected link. Exporters listed as research leads have no automatic effect on recovery. This model makes no independent estimate of capacity, inventories, prices, production, employment, inflation, GDP or welfare. It excludes indirect propagation and trade diversion. No WDI or OECD TiVA series enters the arithmetic. Compare scenarios side by side with each case’s own scope, year, duration and denominator. Do not interpret differences across unlike baselines as the effect of changing a single parameter.
+
+### Reading scenario results
+
+For supply and demand cases the headline and breakdowns use the selected reporters. The map and ranking separately extend the same partner shock to every selectable reporter to answer a worldwide comparison question. Selecting an economy there inspects its amounts without changing the headline. Bilateral mode restricts the map to the affected buyer or buyers. Rank by period shortfall in current USD or percentage of each reporter’s period reference. With no positive link, the reporter has no ranked result. A known link with zero severity or full recovery has an actual simulated zero. A missing reference is a separate map state. The amount and percentage may rank differently.
+
+Product rows use the individual code’s reference. Link rows reuse the relevant reporter’s full reference for the chosen selection. Do not sum repeated denominators, percentages or alternative breakdowns. If only one direction of a bilateral pair is recorded, only recorded amounts contribute and the other direction stays unavailable. A product group may be partly observed. Small denominators can magnify percentages. Calculations use unrounded inputs and browser floating-point arithmetic. Displayed amounts round to cents, percentages to two decimals, with small positive values marked below 0.01.
+
+### Independent examples
+
+The [archive check](../tests/scenario_audit.py) reads the original CEPII records with decimal arithmetic. The [client tests](../frontend/src/scenarios.test.js) independently reconstruct the examples from the compressed browser files. Rates and durations below are hypothetical.
+
+| Measure | Export restriction | Reduced foreign demand |
+|---|---:|---:|
+| Product | 850760 lithium-ion accumulators | 870380 electric passenger vehicles |
+| Seller → buyer | China → Germany | Germany → United Kingdom |
+| Year | 2024 provisional | 2023 |
+| Annual recorded flow, USD | 12,523,659,470 | 5,278,558,904 |
+| Annual reference, USD | German imports 22,894,031,789 | German exports 41,563,657,760 |
+| Severity / recovery / months | 50% / 30% / 12 | 40% / 25% / 6 |
+| Period reference, USD | 22,894,031,789 | 20,781,828,880 |
+| Gross disruption, USD | 6,261,829,735 | 1,055,711,780.80 |
+| Assumed recovery, USD | 1,878,548,920.50 | 263,927,945.20 |
+| Remaining shortfall, USD | 4,383,280,814.50 | 791,783,835.60 |
+| Share of period reference | 19.15% | 3.81% |

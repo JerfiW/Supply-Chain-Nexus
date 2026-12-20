@@ -10,9 +10,9 @@ import { loadProducts, type Index, type Market } from './products'
 import { ProductMap } from './ProductMap'
 import { Summary, Timeline, Pair, Alternatives, Rankings, exportMarket } from './MarketViews'
 
-const catalog = (x: unknown) => x as Record<string, string>
+export const catalog = (x: unknown) => x as Record<string, string>
 const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, ' ')
-const readIndex = (x: unknown) => {
+export const readIndex = (x: unknown) => {
   const data = x as Index
   if (data.schema !== 1 || data.years.join() !== bacYears.join() || !data.files || !data.counts)
     throw Error('Index')
@@ -28,6 +28,7 @@ export type Filters = {
   tab: number
 }
 type Props = {
+  simulate: (partner: string) => void
   meta: Manifest
   entry?: Entry
   entries: Entry[]
@@ -54,6 +55,7 @@ export default function Strategy(p: Props) {
   return <Explorer {...p} dict={dict.data} index={data.data} />
 }
 function Explorer({
+  simulate,
   index,
   dict,
   meta,
@@ -65,8 +67,6 @@ function Explorer({
   filter,
   update,
 }: Props & { index: Index; dict: Record<string, string> }) {
-  const [query, search] = useState('')
-  const [chapter, selectChapter] = useState('')
   const [limit, setLimit] = useState(5)
   const [attempt, retry] = useState(0)
   const [result, setResult] = useState<{ key: string; markets?: Market[] }>()
@@ -89,22 +89,6 @@ function Explorer({
     .filter(Boolean)
     .map((k) => scopeLabel(k, dict))
     .join(' + ')
-  const products = useMemo(
-    () =>
-      Object.keys(dict)
-        .filter((k) => index.counts[k]?.some(Boolean))
-        .sort(),
-    [dict, index],
-  )
-  const searchText = useMemo(() => products.map((k) => normalize(k + ' ' + dict[k])), [products, dict])
-  const term = normalize(query).trim()
-  const words = term.split(/ +/)
-  const matches = products.filter(
-    (k, i) => k.startsWith(chapter) && words.every((w) => searchText[i].includes(w)),
-  )
-  const groups = Object.keys(baskets).filter(
-    (k) => !chapter && (!term || baskets[k].title.toLowerCase().includes(term)),
-  )
   const markets = result?.key === key ? result.markets : undefined
   const current = usePeriod(meta, year, attempt, false, false, tab === 3)
   useEffect(() => {
@@ -120,11 +104,6 @@ function Explorer({
       live = false
     }
   }, [key, index, product, extra])
-  function pick(product: string) {
-    set({ product, extra: '' })
-    search('')
-    selectChapter('')
-  }
   function inspect(k: string) {
     set({ partner: k, tab: 1 })
     window.scrollTo(0, 0)
@@ -134,8 +113,6 @@ function Explorer({
     ? { markets, year, side, code, partner, names, codes, scope, all: current.data.graph }
     : undefined
   const title = entry?.name ?? 'Choose an economy'
-  const show = chapter ? matches : matches.slice(0, 150)
-  const shown = [...groups, ...show]
   return (
     <main className="profile strategy">
       <div className="between">
@@ -143,96 +120,18 @@ function Explorer({
           <div className="kicker">Strategic supply chains / HS22</div>
           <h1>{title}</h1>
         </div>
+        {people.some((e) => e.code === code) && (
+          <button className="action" onClick={() => simulate(partner)}>
+            Simulate this trade ↗
+          </button>
+        )}
         {entry?.code && (
           <button className="action" onClick={() => profile(title)}>
             Country profile ↗
           </button>
         )}
       </div>
-      <div className="picker card">
-        <label>
-          Find a product
-          <input
-            type="search"
-            aria-label="Find HS product"
-            placeholder="Name or six digits"
-            value={query}
-            onChange={(e) => search(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && shown.length) pick(shown[0])
-            }}
-          />
-        </label>
-        <label>
-          Browse chapters
-          <select value={chapter} onChange={(e) => selectChapter(e.target.value)}>
-            <option value="">All chapters</option>
-            {Object.keys(chapters)
-              .sort()
-              .filter((c) => c !== '99')
-              .map((c) => (
-                <option key={c} value={c}>
-                  {c} · {chapters[c]}
-                </option>
-              ))}
-          </select>
-        </label>
-        <label>
-          Product or group
-          <select
-            aria-label="Product or group"
-            value={term || chapter ? '' : product}
-            onChange={(e) => {
-              if (e.target.value) pick(e.target.value)
-            }}
-          >
-            {(term || chapter) && (
-              <option value="">{shown.length ? 'Choose a match' : 'No matches'}</option>
-            )}
-            {!shown.includes(product) && !term && !chapter && (
-              <option value={product}>{scopeLabel(product, dict)}</option>
-            )}
-            <optgroup label="Strategic groups">
-              {groups.map((k) => (
-                <option key={k} value={k}>
-                  {baskets[k].title}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label="HS22 products">
-              {show.map((k) => (
-                <option key={k} value={k}>
-                  {scopeLabel(k, dict)}
-                </option>
-              ))}
-            </optgroup>
-          </select>
-        </label>
-        <label>
-          Combine with
-          <select
-            aria-label="Combine with group"
-            value={extra}
-            onChange={(e) => set({ extra: e.target.value })}
-          >
-            <option value="">None</option>
-            {Object.keys(baskets)
-              .filter((k) => k !== product)
-              .map((k) => (
-                <option key={k} value={k}>
-                  {baskets[k].title}
-                </option>
-              ))}
-          </select>
-        </label>
-        <p aria-live="polite">
-          {matches.length.toLocaleString('en-US')} products ·{' '}
-          {matches.length > show.length
-            ? 'First 150 shown. Select a chapter to browse all its products. '
-            : ''}
-          Press Enter to apply the first match. Each code counts once.
-        </p>
-      </div>
+      <ProductPicker {...{ index, dict, product, extra, set }} />
       <h2>{scope}</h2>
       <p>
         {baciLabel(year)} · Merchandise · {codes.length} unique HS22{' '}
@@ -247,8 +146,8 @@ function Explorer({
         <summary>Definitions, codes & limits</summary>
         <p>
           Nexus classification v{classification}. Research selections based on the{' '}
-          <a href="data/hs22.json">CEPII product dictionary</a>. Group shares combine current USD across
-          different goods and may hide differences within a group. No group is exhaustive.
+          <a href="data/hs22.json">CEPII product dictionary</a>. Group shares combine current USD
+          across different goods and may hide differences within a group. No group is exhaustive.
         </p>
         {[product, extra]
           .filter((k) => baskets[k])
@@ -259,7 +158,7 @@ function Explorer({
           ))}
         {codes.map((k) => (
           <p key={k}>
-            <button className="action" onClick={() => pick(k)}>
+            <button className="action" onClick={() => set({ product: k, extra: '' })}>
               {k}
             </button>{' '}
             {dict[k]} {overlap(k).length > 1 && ' · Shared by ' + overlap(k).join(' and ')}
@@ -422,11 +321,142 @@ function Explorer({
         </>
       )}
       <p className="profileFoot">
-        CEPII BACI HS22 V202601 · updated 30 January 2026 · 2022–2024 only · 2024 provisional. Positive
-        flows in current USD. Missing records are unavailable, including blank CSV values. Other Asia,
-        nes (S19) is a residual area included in totals and rankings without a polygon.{' '}
-        <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37">CEPII source</a>
+        CEPII BACI HS22 V202601 · updated 30 January 2026 · 2022–2024 only · 2024 provisional.
+        Positive flows in current USD. Missing records are unavailable, including blank CSV values.
+        Other Asia, nes (S19) is a residual area included in totals and rankings without a polygon.{' '}
+        <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37">
+          CEPII source
+        </a>
       </p>
     </main>
+  )
+}
+
+export function ProductPicker({
+  index,
+  dict,
+  product,
+  extra,
+  set,
+}: {
+  index: Index
+  dict: Record<string, string>
+  product: string
+  extra: string
+  set: (patch: Partial<Pick<Filters, 'product' | 'extra'>>) => void
+}) {
+  const [query, search] = useState('')
+  const [chapter, selectChapter] = useState('')
+  const products = useMemo(
+    () =>
+      Object.keys(dict)
+        .filter((k) => index.counts[k]?.some(Boolean))
+        .sort(),
+    [dict, index],
+  )
+  const searchText = useMemo(
+    () => products.map((k) => normalize(k + ' ' + dict[k])),
+    [products, dict],
+  )
+  const term = normalize(query).trim()
+  const words = term.split(/ +/)
+  const matches = products.filter(
+    (k, i) => k.startsWith(chapter) && words.every((w) => searchText[i].includes(w)),
+  )
+  const groups = Object.keys(baskets).filter(
+    (k) => !chapter && (!term || baskets[k].title.toLowerCase().includes(term)),
+  )
+  function pick(product: string) {
+    set({ product, extra: '' })
+    search('')
+    selectChapter('')
+  }
+  const show = chapter ? matches : matches.slice(0, 150)
+  const shown = [...groups, ...show]
+  return (
+    <div className="picker card">
+      <label>
+        Find a product
+        <input
+          type="search"
+          aria-label="Find HS product"
+          placeholder="Name or six digits"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && shown.length) pick(shown[0])
+          }}
+        />
+      </label>
+      <label>
+        Browse chapters
+        <select value={chapter} onChange={(e) => selectChapter(e.target.value)}>
+          <option value="">All chapters</option>
+          {Object.keys(chapters)
+            .sort()
+            .filter((c) => c !== '99')
+            .map((c) => (
+              <option key={c} value={c}>
+                {c} · {chapters[c]}
+              </option>
+            ))}
+        </select>
+      </label>
+      <label>
+        Product or group
+        <select
+          aria-label="Product or group"
+          value={term || chapter ? '' : product}
+          onChange={(e) => {
+            if (e.target.value) pick(e.target.value)
+          }}
+        >
+          {(term || chapter) && (
+            <option value="">{shown.length ? 'Choose a match' : 'No matches'}</option>
+          )}
+          {!shown.includes(product) && !term && !chapter && (
+            <option value={product}>{scopeLabel(product, dict)}</option>
+          )}
+          <optgroup label="Strategic groups">
+            {groups.map((k) => (
+              <option key={k} value={k}>
+                {baskets[k].title}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="HS22 products">
+            {show.map((k) => (
+              <option key={k} value={k}>
+                {scopeLabel(k, dict)}
+              </option>
+            ))}
+          </optgroup>
+        </select>
+      </label>
+      <label>
+        Combine with
+        <select
+          aria-label="Combine with group"
+          value={extra}
+          onChange={(e) => set({ extra: e.target.value })}
+        >
+          <option value="">None</option>
+          {Object.keys(baskets)
+            .filter((k) => k !== product)
+            .map((k) => (
+              <option key={k} value={k}>
+                {baskets[k].title}
+              </option>
+            ))}
+        </select>
+      </label>
+      <p aria-live="polite">
+        {matches.length.toLocaleString('en-US')} products ·{' '}
+        {matches.length > show.length
+          ? 'First 150 shown. Select a chapter to browse all its products. '
+          : ''}
+        Press Enter to apply the first match. Each code counts once.
+      </p>
+    </div>
   )
 }

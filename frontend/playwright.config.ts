@@ -1,6 +1,6 @@
 ﻿import { defineConfig } from '@playwright/test'
 export default defineConfig({
-  testMatch: ['explorer.spec.ts', 'profile.spec.ts', 'strategic.spec.ts'],
+  testMatch: ['explorer.spec.ts', 'profile.spec.ts', 'strategic.spec.ts', 'scenario.spec.ts'],
   use: { channel: 'msedge' },
   webServer: {
     command: process.env.NEXUS_PREVIEW

@@ -134,25 +134,28 @@ Step 5.11 ranks economies by supplier or destination concentration as a single e
 
 ### Phase 6 — Geopolitical scenario laboratory
 Objective: Build the interactive economic disruption simulator.
-- [ ] 6.1 Establish model assumptions and formulas.
-- [ ] 6.2 Implement direct export restriction scenarios.
-- [ ] 6.3 Implement reduced foreign demand scenarios.
-- [ ] 6.4 Implement product-specific disruptions.
-- [ ] 6.5 Implement multiple-country scenarios.
-- [ ] 6.6 Implement severity controls.
-- [ ] 6.7 Implement duration controls.
-- [ ] 6.8 Implement substitution and recovery assumptions.
-- [ ] 6.9 Implement dynamic result recalculation.
-- [ ] 6.10 Implement baseline comparisons.
-- [ ] 6.11 Visualise affected countries on the map.
-- [ ] 6.12 Implement affected-economy rankings.
-- [ ] 6.13 Implement product exposure breakdowns.
-- [ ] 6.14 Implement scenario comparison.
-- [ ] 6.15 Implement scenario result downloads.
-- [ ] 6.16 Implement mathematical validation tests.
-- [ ] 6.17 Implement boundary and sensitivity tests.
-- [ ] 6.18 Document interpretation and limitations.
+- [x] 6.1 Establish model assumptions and formulas.
+- [x] 6.2 Implement direct export restriction scenarios.
+- [x] 6.3 Implement reduced foreign demand scenarios.
+- [x] 6.4 Implement product-specific disruptions.
+- [x] 6.5 Implement multiple-country scenarios.
+- [x] 6.6 Implement severity controls.
+- [x] 6.7 Implement duration controls.
+- [x] 6.8 Implement substitution and recovery assumptions.
+- [x] 6.9 Implement dynamic result recalculation.
+- [x] 6.10 Implement baseline comparisons.
+- [x] 6.11 Visualise affected countries on the map.
+- [x] 6.12 Implement affected-economy rankings.
+- [x] 6.13 Implement product exposure breakdowns.
+- [x] 6.14 Implement scenario comparison.
+- [x] 6.15 Implement scenario result downloads.
+- [x] 6.16 Implement mathematical validation tests.
+- [x] 6.17 Implement boundary and sensitivity tests.
+- [x] 6.18 Document interpretation and limitations.
 Expected result: An interactive simulator grounded in real trade data and transparent calculations.
+
+Verified locally on codex/phase-6. [Model and evidence](METHODOLOGY.md#scenario-laboratory--direct-accounting-model-1) · [Test and release status](STATUS.md). Steps 6.2–6.5 cover product-specific restrictions, reduced demand and one-way or two-way bilateral shocks, with custom lists or all reporters. Duration is limited to 1–12 months at a uniform rate. Recovery is hypothetical. Maps, rankings, product and partner tables, two-case comparisons, reproducible links and CSV operate on the existing BACI snapshot. Neither supplier capacity nor indirect losses are inferred. The next decision is the founder’s separate review before any GitHub backup or public release.
+
 ### Phase 7 — Automated economic intelligence
 Objective: Allow routine updates without manual intervention.
 - [ ] 7.1 Configure scheduled GitHub Actions.

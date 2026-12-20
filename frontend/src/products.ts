@@ -1,4 +1,12 @@
-import { graph, share, change, type Graph, type Book, type Matrix, type Direction } from './economics'
+import {
+  graph,
+  share,
+  change,
+  type Graph,
+  type Book,
+  type Matrix,
+  type Direction,
+} from './economics'
 import { rank } from './profile'
 export type Index = {
   schema: number
@@ -68,6 +76,7 @@ export function unpack(
   bytes: Uint8Array,
   chosen: Set<string>,
   years: Matrix[],
+  detail?: Record<string, Matrix[]>,
 ) {
   const n = bytes.length / 8
   let pos = 0
@@ -86,6 +95,12 @@ export function unpack(
             throw Error('Product record')
           const row = (years[i][seller] ??= {})
           row[buyer] = (row[buyer] ?? 0) + amount
+          if (detail) {
+            const product = (detail[key] ??= years.map(() => ({})))
+            const sales = (product[i][seller] ??= {})
+            if (sales[buyer] !== undefined) throw Error('Duplicate product flow')
+            sales[buyer] = amount
+          }
         }
       }
       pos += count
@@ -97,11 +112,13 @@ export async function loadProducts(
   index: Index,
   codes: string[],
   get: (file: string, sha: string) => Promise<ArrayBuffer>,
+  detail?: Record<string, Matrix[]>,
 ) {
   const headings = [...new Set(codes.map((c) => c.slice(0, 4)))]
   const selected = new Set(codes)
   const matrices: Matrix[] = index.years.map(() => ({}))
-  for (const code of selected) if (!index.counts[code]?.some(Boolean)) throw Error('Unknown product')
+  for (const code of selected)
+    if (!index.counts[code]?.some(Boolean)) throw Error('Unknown product')
   // Bounded downloads even for a union of two baskets.
   for (let i = 0; i < headings.length; i += 4) {
     await Promise.all(
@@ -109,7 +126,14 @@ export async function loadProducts(
         if (!index.files[h]) throw Error('Missing heading')
         const blob = new Blob([await get('products/' + h + '.bin', index.files[h])])
         const decoded = blob.stream().pipeThrough(new DecompressionStream('gzip'))
-        unpack(index, h, new Uint8Array(await new Response(decoded).arrayBuffer()), selected, matrices)
+        unpack(
+          index,
+          h,
+          new Uint8Array(await new Response(decoded).arrayBuffer()),
+          selected,
+          matrices,
+          detail,
+        )
       }),
     )
   }

@@ -27,12 +27,17 @@ import './strategy.css'
 import Strategy, { type Filters } from './Strategy'
 import ValueAdded from './ValueAdded'
 import { baskets } from './commodities'
+import { decode, encode, example, type Scenario } from './scenarios'
+import Laboratory from './Laboratory'
+import './laboratory.css'
 
 const initial = new URLSearchParams(location.search)
 const get = (name: string) => initial.get(name) ?? ''
 const start: Metric = Object.hasOwn(metrics, get('metric')) ? (get('metric') as Metric) : 'tradePct'
 const initialYear = (year: number) =>
-  year >= (baci(start) ? 2022 : 1960) && year <= (baci(start) ? 2024 : 2025) && Number.isInteger(year)
+  year >= (baci(start) ? 2022 : 1960) &&
+  year <= (baci(start) ? 2024 : 2025) &&
+  Number.isInteger(year)
 const fallback = directory({})
 const groups = [
   ['Goods & services', ['tradePct', 'exportsPct', 'importsPct']],
@@ -54,70 +59,82 @@ function Methods({ back }: { back: () => void }) {
         indicator, years, selection and partner settings.
       </p>
       <p>
-        Colour shows the selected indicator for the observation year. In comparison mode, subtract the
-        comparison year from the displayed year. The change is in percentage points or HHI units.
-        Thresholds include their lower bound. A missing year leaves the change unavailable. The circle
-        and white outline identify the selected area.
+        Colour shows the selected indicator for the observation year. In comparison mode, subtract
+        the comparison year from the displayed year. The change is in percentage points or HHI
+        units. Thresholds include their lower bound. A missing year leaves the change unavailable.
+        The circle and white outline identify the selected area.
       </p>
       <h2>Trade relative to GDP</h2>
       <p>
-        World Bank World Development Indicators (WDI), 1960–2025, updated 16 December 2026. Goods and
-        services ratios use national accounts. Merchandise ratios divide WTO merchandise exports, imports
-        or their sum by current GDP and multiply by 100. Balance is exports minus imports. Gross flows
-        can exceed domestic value added because of re-exports and imported inputs. These ratios do not
-        predict GDP losses.
+        World Bank World Development Indicators (WDI), 1960–2025, updated 16 December 2026. Goods
+        and services ratios use national accounts. Merchandise ratios divide WTO merchandise
+        exports, imports or their sum by current GDP and multiply by 100. Balance is exports minus
+        imports. Gross flows can exceed domestic value added because of re-exports and imported
+        inputs. These ratios do not predict GDP losses.
       </p>
       <h2>Suppliers and markets</h2>
       <p>
-        CEPII BACI HS22 V202601 covers 2022–2024. Released 22 January 2026, catalogue updated 30 January
-        2026. Treat 2024 as provisional. Gaulier and Zignago (2010), CEPII Working Paper 2010-23. BACI
-        reconciles mirror reports on a free-on-board basis. Its totals may differ from WDI.
+        CEPII BACI HS22 V202601 covers 2022–2024. Released 22 January 2026, catalogue updated 30
+        January 2026. Treat 2024 as provisional. Gaulier and Zignago (2010), CEPII Working Paper
+        2010-23. BACI reconciles mirror reports on a free-on-board basis. Its totals may differ from
+        WDI.
       </p>
       <p>
         For each economy, divide the value imported from a supplier by all its recorded imports. For
-        exports, divide sales to a market by all its recorded exports. Use the same year and direction,
-        including unspecified products and residual areas. Select a partner to keep it fixed while
-        exploring other economies. The reference economy’s self-share is undefined.
+        exports, divide sales to a market by all its recorded exports. Use the same year and
+        direction, including unspecified products and residual areas. Select a partner to keep it
+        fixed while exploring other economies. The reference economy’s self-share is undefined.
       </p>
       <p>
-        The Herfindahl–Hirschman index (HHI) adds squared fractional partner shares. Higher values mean
-        greater concentration. One partner gives 1, four equal partners give 0.25. It cannot establish
-        political leverage. Partner lines connect approximate geographic centres. They represent trade
-        relationships, not shipping routes.
+        The Herfindahl–Hirschman index (HHI) adds squared fractional partner shares. Higher values
+        mean greater concentration. One partner gives 1, four equal partners give 0.25. It cannot
+        establish political leverage. Partner lines connect approximate geographic centres. They
+        represent trade relationships, not shipping routes.
       </p>
       <h2>Country profiles</h2>
       <p>
-        Open a full profile from the sidebar. Comparisons use the same calendar year and source for both
-        economies. Each top group adds the largest recorded partner shares. The effective count is one
-        divided by HHI. Product shares group six-digit HS22 codes by their first two digits and include
-        unspecified goods. Chapter names are shortened. A gap means no observation. Downloads keep
-        missing numbers blank.
+        Open a full profile from the sidebar. Comparisons use the same calendar year and source for
+        both economies. Each top group adds the largest recorded partner shares. The effective count
+        is one divided by HHI. Product shares group six-digit HS22 codes by their first two digits
+        and include unspecified goods. Chapter names are shortened. A gap means no observation.
+        Downloads keep missing numbers blank.
+      </p>
+      <h2>Scenario laboratory</h2>
+      <p>
+        Hypothetical scenarios apply severity to recorded BACI product flows, then recover the
+        user-selected percentage of the disruption. Divide the remaining shortfall by the same
+        period’s relevant imports or exports. Short periods assume uniform monthly trade. See
+        Scenarios for assumptions, denominators and comparisons. No GDP or welfare forecast.
       </p>
       <h2>Strategic supply chains and value added</h2>
       <p>
-        Supply chains uses recorded HS22 trade in 2022–2024. Search by code or product name, or choose a
-        research group. Combined groups count each code once. The dependency map shows concentration or a
-        partner’s share. The bilateral view compares the same flow with the buyer’s imports and seller’s
-        exports. Supplier lists describe recorded trade without estimating replacement capacity.
+        Supply chains uses recorded HS22 trade in 2022–2024. Search by code or product name, or
+        choose a research group. Combined groups count each code once. The dependency map shows
+        concentration or a partner’s share. The bilateral view compares the same flow with the
+        buyer’s imports and seller’s exports. Supplier lists describe recorded trade without
+        estimating replacement capacity.
       </p>
       <p>
         Value added uses{' '}
-        <a href="https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html">OECD TiVA 2026</a>{' '}
+        <a href="https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html">
+          OECD TiVA 2026
+        </a>{' '}
         input-output estimates for 1995–2024. Its industries cover goods and services. They do not
         identify HS products. Neither view predicts GDP or welfare losses.
       </p>
       <h2>Coverage and attribution</h2>
       <p>
-        Figures use current US dollars unless indicated. Reported zeros are retained. Missing inputs, a
-        zero denominator or absent BACI records never imply zero dependence. Data are not interpolated. A
-        region can be present in only one source. Other Asia, nes is a residual grouping and has no
-        assigned polygon.
+        Figures use current US dollars unless indicated. Reported zeros are retained. Missing
+        inputs, a zero denominator or absent BACI records never imply zero dependence. Data are not
+        interpolated. A region can be present in only one source. Other Asia, nes is a residual
+        grouping and has no assigned polygon.
       </p>
       <p>
-        Natural Earth 1:110m via <a href="atlas-license.txt">world-atlas</a>. The flat Equal Earth map
-        preserves relative area. The optional <a href="maplibre-license.txt">MapLibre globe</a> uses the
-        same simplified boundaries. Some economies are listed without shapes. Geographic matches may
-        differ from historical or customs areas. Boundaries imply no position on disputed status.
+        Natural Earth 1:110m via <a href="atlas-license.txt">world-atlas</a>. The flat Equal Earth
+        map preserves relative area. The optional <a href="maplibre-license.txt">MapLibre globe</a>{' '}
+        uses the same simplified boundaries. Some economies are listed without shapes. Geographic
+        matches may differ from historical or customs areas. Boundaries imply no position on
+        disputed status.
       </p>
       <p>
         Local research build. Public redistribution review remains open. See{' '}
@@ -126,16 +143,25 @@ function Methods({ back }: { back: () => void }) {
           World Bank dataset terms
         </a>
         , <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,{' '}
-        <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37">CEPII BACI</a> and{' '}
-        <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2-0">Etalab 2.0</a>. No affiliation
-        or endorsement.
+        <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37">CEPII BACI</a>{' '}
+        and <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2-0">Etalab 2.0</a>. No
+        affiliation or endorsement.
       </p>
     </article>
   )
 }
 
 function App() {
-  const [section, setSection] = useState(['supply', 'tiva'].includes(get('view')) ? get('view') : '')
+  const [section, setSection] = useState(
+    ['supply', 'tiva', 'lab'].includes(get('view')) ? get('view') : '',
+  )
+  const [lab, setLab] = useState(initial.get('case') ?? (section === 'lab' ? encode(example) : ''))
+  const [saved, setSaved] = useState(get('pin'))
+  const [notice, setNotice] = useState('')
+  function updateCase(s: Scenario) {
+    setNotice('')
+    setLab(encode(s))
+  }
   const [filters, setFilters] = useState<Filters>({
     year: [2022, 2023, 2024].includes(+get('sy')) ? +get('sy') : 2024,
     product: /^\d{6}$/.test(get('hs')) || Object.hasOwn(baskets, get('hs')) ? get('hs') : '850760',
@@ -215,7 +241,13 @@ function App() {
   const title = pair
     ? (metric === 'from' ? 'Imports from ' : 'Exports to ') + (names[partner] ?? partner)
     : metrics[metric]
-  const caption = [title, scope(metric), period, source, bac && provisional ? '2024 provisional' : '']
+  const caption = [
+    title,
+    scope(metric),
+    period,
+    source,
+    bac && provisional ? '2024 provisional' : '',
+  ]
     .filter(Boolean)
     .join(' · ')
   const legend = scale(metric, !!compare)
@@ -283,6 +315,27 @@ function App() {
     showProfile(false)
     window.scrollTo(0, 0)
   }
+  function startLab(fromSupply?: string) {
+    if (fromSupply || !lab) {
+      const id = partners.find((p) => p.name === name)?.code
+      const peer = fromSupply ?? (id === 'CHN' ? 'DEU' : 'CHN')
+      updateCase({
+        ...example,
+        targets: [id ?? 'DEU'],
+        peers: [peer],
+        ...(fromSupply
+          ? {
+              product: filters.product,
+              extra: filters.extra,
+              year: filters.year,
+              mode: filters.side === 'imports' ? 'supply' : 'demand',
+            }
+          : {}),
+      })
+      if (!id) setNotice('No BACI reporter selected. Showing the Germany example.')
+    }
+    openSection('lab')
+  }
   function openProfile(area: string) {
     if (section === 'supply') setObservation(filters.year)
     select(area)
@@ -300,6 +353,15 @@ function App() {
     )
   }
   function choose(area: string) {
+    if (section === 'lab') {
+      const selected = partners.find((p) => p.name === area)?.code
+      const s = decode(lab)
+      showMethods(false)
+      if (!selected || !s || (s.peers.length === 1 && s.peers[0] === selected)) {
+        setNotice('Selection unchanged. Choose a BACI reporter distinct from the partner.')
+      } else updateCase({ ...s, targets: [selected], all: false })
+      return
+    }
     if (profile && entries.find((e) => e.name === area)?.code === benchmark) setBenchmark('')
     select(area)
     showMethods(false)
@@ -321,6 +383,10 @@ function App() {
       if (benchmark) params.set('vs', benchmark)
     }
     if (section) params.set('view', section)
+    if (section === 'lab') {
+      params.set('case', lab)
+      if (saved) params.set('pin', saved)
+    }
     if (section === 'supply') {
       const { year, product, side, partner, extra, tab } = filters
       params.set('sy', String(year))
@@ -346,6 +412,8 @@ function App() {
     benchmark,
     section,
     filters,
+    lab,
+    saved,
   ])
 
   return (
@@ -369,11 +437,17 @@ function App() {
           <button aria-pressed={!methods && !profile && !section} onClick={backToMap}>
             Global explorer
           </button>
-          <button aria-pressed={!methods && section === 'supply'} onClick={() => openSection('supply')}>
+          <button
+            aria-pressed={!methods && section === 'supply'}
+            onClick={() => openSection('supply')}
+          >
             Supply chains
           </button>
           <button aria-pressed={!methods && section === 'tiva'} onClick={() => openSection('tiva')}>
             Value added
+          </button>
+          <button aria-pressed={!methods && section === 'lab'} onClick={() => startLab()}>
+            Scenarios
           </button>
           <button aria-pressed={methods} onClick={() => showMethods(true)}>
             Methodology
@@ -397,8 +471,43 @@ function App() {
             </div>
           </main>
         ) : meta && refs.data ? (
-          section === 'supply' ? (
+          section === 'lab' ? (
+            <Laboratory
+              meta={meta}
+              entries={entries}
+              names={names}
+              raw={lab}
+              saved={saved}
+              pin={setSaved}
+              update={updateCase}
+              notice={notice}
+              navigate={(code, s, research) => {
+                const area = names[code]
+                if (research === 'profile') {
+                  setObservation(s.year)
+                  openProfile(area)
+                  window.scrollTo(0, 0)
+                  return
+                }
+                const other =
+                  s.mode === 'pair' && code === s.peers[0]
+                    ? s.targets[0]
+                    : s.peers.find((k) => k !== code)
+                setFilters({
+                  year: s.year,
+                  product: s.product,
+                  extra: s.extra,
+                  partner: other ?? '',
+                  side: s.mode === 'demand' ? 'exports' : 'imports',
+                  tab: research === 'suppliers' ? 2 : 0,
+                })
+                select(area)
+                openSection('supply')
+              }}
+            />
+          ) : section === 'supply' ? (
             <Strategy
+              simulate={startLab}
               entry={entry}
               entries={entries}
               meta={meta}
@@ -579,9 +688,11 @@ function App() {
               {lines && book && (
                 <div className="linkNote">
                   {year} BACI{year === 2024 ? ' provisional' : ''} ·{' '}
-                  {direction === 'imports' ? 'Suppliers → ' + entry?.name : entry?.name + ' → markets'} ·{' '}
-                  {arcs.length}/{candidates.length} links drawn · Width by share · Trade relationships,
-                  not shipping routes.
+                  {direction === 'imports'
+                    ? 'Suppliers → ' + entry?.name
+                    : entry?.name + ' → markets'}{' '}
+                  · {arcs.length}/{candidates.length} links drawn · Width by share · Trade
+                  relationships, not shipping routes.
                   {arcs.length < candidates.length ? ' Some areas lack polygons.' : ''}
                 </div>
               )}
@@ -612,7 +723,9 @@ function App() {
                       period +
                       ' · Updated ' +
                       ((bac ? meta?.baci.updated : meta?.wdi.updated) ?? '…')}
-                  {availability && !geo && entry && !bac ? ' · BACI updated ' + meta?.baci.updated : ''}
+                  {availability && !geo && entry && !bac
+                    ? ' · BACI updated ' + meta?.baci.updated
+                    : ''}
                 </span>
                 <a href="atlas-license.txt">Natural Earth</a>
               </div>

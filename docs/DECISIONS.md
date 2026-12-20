@@ -39,3 +39,9 @@ Measure national exposure within WDI and bilateral exposure within BACI. Avoid a
 Retain the Phase 4 chapter view. A separate compressed layer fits all recorded six-digit USD observations within the static budget. Partition by heading to share both directions and all three years in one request. Keep raw quantities offline. Use explicit, versioned code lists and a set union to avoid double-counting. Report concentration by one measure at a time. Order possible suppliers by global recorded exports without speculative weights.
 
 Keep OECD TiVA independent from BACI, with manual candidate review, ten activity selections and named origins for 2024 only. Retain published levels even when components differ. Hide a share with a zero published denominator. Do not infer shock propagation, substitution capacity or political leverage. Release review includes OECD metadata status, World Bank downstream terms and a hosted test of the read-only workflow.
+
+## Phase 6 decisions
+
+Use direct accounting on one historical BACI product selection at a time. Scale both annual amounts for the same duration. Make recovery an editable percentage of the gross disruption. Treat bilateral directions as separate import exposures to avoid counting sales and purchases of the same flow twice. Show case-specific totals and a clearly labelled worldwide comparison. Give missing links, unavailable denominators and simulated zeroes different states.
+
+Keep assumptions in the URL. Compute both cases locally and present them side by side without calculating a causal difference across incomparable periods. Preserve the supplier explorer for separate research. Defer monthly dynamics, automatic diversion, price and inventory models, elasticities, input-output propagation and macroeconomic forecasts. The next step is a separate founder review. No GitHub write or deployment was authorised.

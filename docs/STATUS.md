@@ -1,6 +1,6 @@
 ﻿# Handover · 20 December 2026
 
-Phase 5 is verified locally on codex/phase-5, based on the Phase 4 checkpoint f5f5e5d. The [roadmap](ROADMAP.md) records the tested scope. No push, visibility change, hosted run, deployment or expenditure. The [audit](AUDIT.md) describes the pre-Phase 3 release. See [architecture](ARCHITECTURE.md), [methods](METHODOLOGY.md), [sources](DATA_SOURCES.md) and the [coverage matrix](ECONOMY_COVERAGE.md).
+Phase 6 is verified locally on codex/phase-6, directly based on the Phase 5 checkpoint 2385de5. The next milestone is the founder’s separate review. The [roadmap](ROADMAP.md) records the tested scope. No push, visibility change, hosted run, deployment or expenditure. The [audit](AUDIT.md) describes the pre-Phase 3 release. See [architecture](ARCHITECTURE.md), [methods](METHODOLOGY.md), [sources](DATA_SOURCES.md) and the [coverage matrix](ECONOMY_COVERAGE.md).
 
 ## Explore
 
@@ -13,7 +13,16 @@ Phase 5 is verified locally on codex/phase-5, based on the Phase 4 checkpoint f5
 - **Value added** opens OECD TiVA 2026 estimates for 83 economies and ten overlapping ISIC Rev. 4 selections, 1995–2024. Explore gross exports, domestic and foreign content, the foreign percentage, domestic value reaching final demand abroad, annual charts and CSV. Named origins are for 2024 only. These are industry estimates derived from OECD input-output tables, separate from BACI. See [source details](DATA_SOURCES.md#oecd-tiva-2026).
 - [Run and test locally](DEVELOPMENT.md) using the explicit Python 3.13 environment. Plain python selects 3.11 on this machine. The browser works from the Git snapshot alone.
 
-## Phase 5 verification · 20 December 2026
+## Phase 6 verification · 20 December 2026
+
+Open **Scenarios** or **Simulate this trade** from Supply chains. Model an export restriction, reduced foreign demand or a bilateral shock in one or both directions. Select a product or combine research groups. Set one or more suppliers or markets and individual, multiple or all reporters. Adjust severity, assumed recovery and duration. Inspect the map, globe, rankings, economy and HS22 breakdowns and seller → buyer links. Pin one case and edit the other, swap them, copy the URL or export CSV. See the [preview](scenario-lab.png), [calculations](METHODOLOGY.md#scenario-laboratory--direct-accounting-model-1) and [local instructions](DEVELOPMENT.md).
+
+- The two independent [ZIP checks](../tests/scenario_audit.py) passed. The original annual amounts and references for China → Germany lithium-ion accumulators in provisional 2024 and Germany → UK electric passenger vehicles in 2023 match the new client tests. Hypothetical shortfalls are USD 4,383,280,814.50 (19.15% of German imports in scope) and USD 791,783,835.60 (3.81% of comparable six-month German exports). Observations support the baselines only.
+- All 40 regular Python tests and 24 frontend unit tests passed. The latter include eight new tests covering the specification example, boundaries, sensitivity, overlap, missing values, residuals, relative denominators, direction and real products. TypeScript and Vite passed. All 38 Edge journeys passed on the local production subpath, including all 31 existing journeys and seven new ones. The new tests cover keyboard interaction, selected axe rules, 1440 and 375 px layouts, differing comparison baselines, URL reload, CSV, maps, globe, profile return, multiple partners, all reporters, missing links, delayed responses and retry. No physical device or additional browser is claimed.
+- No economic data changed. The production build is 109,347,409 bytes. The original optional-globe size advisory remains. The local first scenario needed 477,557 encoded data bytes after the explorer opened. Timing and cache details are in [architecture](ARCHITECTURE.md).
+- The model covers one historical year at a time. Short periods assume even monthly trade. Recovery is independent of the supplier list. No reallocation, live flows, inventories, price responses, tariff effects, indirect propagation or macroeconomic forecasts are included. No TiVA or WDI values enter calculations.
+
+## Earlier Phase 5 verification · 20 December 2026
 
 - All 40 regular Python tests passed. The separate candidate run passed all 12 snapshot and source checks, including six also discovered by the regular suite. Both product audits passed, comparing every decoded row with Parquet and independently checking China–Germany trade against the original ZIP. The TiVA audit matched 193,390 values to the captured OECD CSVs and verified input hashes. Direct API requests and offline replay were tested separately. No hosted refresh is claimed.
 - All 16 frontend unit tests passed, including decoding and reconciling all product headings with all three annual trade matrices. The TypeScript and Vite production build passed. All 31 Edge browser tests passed on the local /Supply-Chain-Nexus/ production preview, including all 22 existing tests. Coverage includes the flat map and globe, profiles, comparison, bilateral direction, selection without a polygon, chart gaps, overlapping codes, CSV, mobile keyboard scrolling, supplier filters, rankings, retry and selected axe WCAG A/AA checks at 1440 and 375 px. Tests do not certify full accessibility.
@@ -35,4 +44,9 @@ Phase 2 items 2.2 ([World Bank downstream terms and country metadata](../DATA_LI
 
 The OECD dataflow status annotation and third-party conditions need review before public reuse. TiVA refresh remains manual. The scheduled read-only BACI job now includes product packing and reconciliation. Its hosted runtime, access, disk and timeout remain unverified. No deployment was attempted. New releases can grow Git history even when individual requests are small.
 
-Next when requested, start Phase 6 with documented assumptions and validation for hypothetical changes to these directed trade baselines. Concentration ranks describe exposure. Recorded exports cannot establish replacement capacity. No scenario model, input-output shock propagation or GDP loss forecast has been implemented.
+### Before backup and launch
+
+1. Founder review of the local build and [limitations](METHODOLOGY.md). Obtain explicit approval for any backup, check the intended remote, repository visibility, account access, Git history and data rights for that destination. No push, merge or visibility change is authorised.
+2. Before public release, resolve the World Bank downstream and country metadata questions and review the OECD NonProductionDataflow annotation and third-party terms. Recheck all licences, dates and attribution. Confirm that the intended hosting and Actions configuration stays free.
+3. Verify collection on an eligible hosted runner when authorised. Check platform permissions, source downloads, runtime and storage. The workflow remains read-only and gated on public visibility. TiVA is a separate manual refresh. Phase 7 automation and Phase 8 launch checks remain open.
+4. Complete additional browser, physical-device and accessibility checks. Only after separate deployment approval, prepare Pages, verify the hosted subpath, assets and data integrity, and test the live site. No founder action is required for local use.

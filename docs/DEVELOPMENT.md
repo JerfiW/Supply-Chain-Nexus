@@ -109,3 +109,20 @@ For offline replay supply the original retrieval date and the folder containing 
 After successful audits, compare candidate and installed files. For a reviewed replacement copy only data/products or tiva into the corresponding frontend/public/data subdirectory and update the SHA-256 index pins in frontend/src/data.ts. Keep the product archive, dictionary and economy keys consistent with the main manifest. Use Get-FileHash on each index and preserve LF endings. Rerun the regular suites and the production preview. Check the build against the intended candidates before a local checkpoint.
 
 In the preview open **Supply chains** for Germany, HS 850760, 2024. Verify the China share (54.70%), change the year and direction, and check both bilateral flows. Switch to **Value added** and check 19.674% foreign content in 2024 across all activities. Browser tests also cover 375 px keyboard table scrolling, industry selection, CSV missing values, non-polygon search and damaged responses.
+
+## Run and verify the scenario laboratory
+
+Start the application using the Windows instructions above. Open **Scenarios** on the Germany example. The initial historical selection is lithium-ion accumulators (850760) from China in provisional 2024. With 50% severity, 30% assumed recovery and 12 months, check the USD 4,383,280,814.50 shortfall and 19.15% share. Try the following checks.
+
+1. Pin for comparison. Change duration to six months. Both reference and shortfall halve, leaving the share unchanged. Change recovery to 100%. The simulated shortfall becomes zero. Swap cases or clear the comparison.
+2. Change product or add a group. The product rows use each six-digit code once. Open the seller → buyer details, choose a mapped economy or use Inspect economy for smaller territories. Open Possible suppliers and use Scenarios to return.
+3. Copy the link and open it on the same preview, or reload. Both cases should return. Clipboard access can require localhost or HTTPS. If it fails, copy the address bar. Opening another view changes its URL, so copy the lab URL first.
+4. Download CSV. Filter by Case and Scope before analysis. The same trade can appear in totals, economy rows, individual links and product rows. Other economies in the global comparison are labelled separately. Keep codes as text to preserve leading zeroes, and leave unavailable cells blank.
+
+Use the complete test and production preview commands above. The extra raw-data test is optional on a checkout without provider inputs. It reads the original ZIP without using the application parser. From the repository root with the archive in data/raw run
+
+```powershell
+.venv\Scripts\python -m pytest -q tests/scenario_audit.py
+```
+
+For the review1 download set NEXUS_RAW to data/processed/review1/raw for that test and clear it afterward. A fresh checkout can run the app and the regular suites without the raw archive. In case of a failed product request, retry. For a persistent digest mismatch check the release pins and directory, then rebuild. Do not disable verification or replace missing flows with zeros.

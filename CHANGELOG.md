@@ -8,3 +8,5 @@
 
 - Added searchable six-digit BACI dependencies, twelve versioned research groups, mapped trade links, bilateral comparisons, supplier discovery, concentration rankings, export specialisation and CSV exports. Added compressed static delivery and source reconciliation.
 - Added a separate OECD TiVA 2026 view with five annual measures, 2024 value-added origins, activity filters, charts and downloads. Added candidate replay, independent audits, accessibility checks and [Phase 5 handover](docs/STATUS.md).
+
+- Added the local Scenario laboratory with product-specific supply, demand and bilateral scenarios, direct shortfall accounting, multi-economy rankings, map and globe, comparison links and CSV. Added two independent BACI examples, model sensitivity tests and desktop and mobile-width browser journeys. See the [Phase 6 handover](docs/STATUS.md).
