@@ -13,6 +13,7 @@ import {
   unpack,
 } from './products'
 import { graph } from './economics'
+import { analyse, presets } from './blocs'
 const file = (name) => readFileSync('public/data/' + name)
 test('the browser decoder reconstructs every directed annual matrix from all products', () => {
   const matrices = [{}, {}, {}]
@@ -95,4 +96,27 @@ test('preserves leading zeros, missing edges, and rejects malformed payloads', a
   const all = graph({ A: { B: 100 }, C: { A: 300 } })
   expect(rca(m, all, 'A')).toBeCloseTo(3.2)
   expect(rca(m, all, 'B')).toBeNull()
+})
+
+test('all five fixed rosters reconcile in every BACI year and product unions count shared codes once', async () => {
+  const selection = members('clean','batteries')
+  const merged = await loadProducts(index,selection,get)
+  const individual = await Promise.all(selection.map(k=>loadProducts(index,[k],get)))
+  index.years.forEach((year,i)=>{
+    const g = graph(JSON.parse(file('flows-'+year+'.json')))
+    const covered = new Set(Object.keys(g.imports).filter(k=>g.exports[k] && k!=='S19'))
+    expect(covered.size).toBe(225)
+    for (const { codes } of Object.values(presets)) {
+      const result = analyse(g,codes,covered)
+      expect(result).toBeTruthy()
+      const union = analyse(merged[i].flows,codes,covered)
+      const parts = individual.map(series=>analyse(series[i].flows,codes,covered))
+      expect(union.internal).toBe(parts.reduce((s,r)=>s+(r.internal??0),0))
+      for (const side of ['imports','exports']) {
+        expect(result[side].book.total+result.internal).toBe(codes.reduce((s,k)=>s+g[side][k].total,0))
+        expect(union[side].book.total).toBe(parts.reduce((s,r)=>s+r[side].book.total,0))
+        expect(union[side].rows.some(([k])=>codes.includes(k))).toBe(false)
+      }
+    }
+  })
 })

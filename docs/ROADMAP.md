@@ -212,7 +212,7 @@ Objective: Expand Nexus into a sophisticated quantitative international politica
 - [ ] 9.6 Investigate Monte Carlo simulation.
 - [ ] 9.7 Develop trade diversion models.
 - [ ] 9.8 Introduce tariff elasticity modelling.
-- [ ] 9.9 Develop custom economic blocs.
+- [x] 9.9 Develop custom economic blocs. [Verified first scope](METHODOLOGY.md#economic-blocs) uses recorded 2022–2024 BACI merchandise trade, five fixed rosters and custom groups, internal flows, external partner shares and HHI, two-group comparisons, maps, links and CSV. Year-varying rosters and bloc simulations remain outside scope. Selected before 9.4 by the founder.
 - [ ] 9.10 Develop historical geopolitical replay.
 - [ ] 9.11 Introduce statistical anomaly detection.
 - [ ] 9.12 Develop automated country reports.

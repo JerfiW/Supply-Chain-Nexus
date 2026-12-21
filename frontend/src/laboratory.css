@@ -5,7 +5,7 @@ nav {
   gap: clamp(10px, 1.2vw, 22px);
   white-space: nowrap;
 }
-@media (max-width: 1190px) {
+@media (max-width: 1360px) {
   header {
     flex-wrap: wrap;
     padding: 10px 4vw;
@@ -21,7 +21,7 @@ nav {
     padding: 6px 0;
   }
 }
-@media (max-width: 630px) {
+@media (max-width: 780px) {
   nav {
     display: flex;
     flex-wrap: wrap;
@@ -35,10 +35,10 @@ nav {
     min-height: 34px;
   }
   nav button:nth-child(3) {
-    flex-basis: 39%;
+    flex-basis: 28%;
   }
   nav button:nth-child(n + 4) {
-    flex-basis: 44%;
+    flex-basis: 28%;
   }
 }
 @media (max-width: 365px) {

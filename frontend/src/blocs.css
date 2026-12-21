@@ -1,0 +1,167 @@
+.blocs .blocBar {
+  margin: 18px 0 8px;
+  align-items: end;
+  gap: 12px;
+}
+.blocBar .switch {
+  margin: 0;
+}
+.blocBar > :last-child {
+  margin-left: auto;
+}
+.blocs .columns {
+  align-items: stretch;
+}
+.blocs .rosterTop,
+.blocStats dl,
+.blocRatios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.blocs select {
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+}
+.blocs summary,
+.blocList button {
+  color: var(--accent);
+}
+.blocs summary {
+  padding: 7px 0;
+}
+.blocs .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0;
+}
+.chips button {
+  background: #1b3546;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.blocs .blocWarning {
+  color: #ffcc87;
+  margin: 0 0 16px;
+}
+.blocStats dl {
+  display: block;
+  margin-bottom: 0;
+}
+.blocStats dl div,
+.blocList li > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.blocStats dl div {
+  border-bottom: 1px solid var(--edge);
+  padding: 7px 0;
+}
+.blocStats dd {
+  font-weight: 600;
+  margin: 0;
+}
+.blocs .solo {
+  margin: 12px 0;
+}
+.blocRatios,
+.solo .blocStats dl {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.blocRatios {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 12px;
+}
+.blocRatios strong,
+.solo .blocStats dd {
+  display: block;
+  color: var(--text);
+  font-size: clamp(15px, 1.4vw, 21px);
+  margin-top: 4px;
+}
+.blocs .blocInspect {
+  text-align: center;
+  margin-top: 8px;
+}
+.blocs .between {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.blocs h3 {
+  margin: 0;
+}
+.blocList {
+  padding: 0;
+  list-style: none;
+  max-height: 440px;
+  overflow: auto;
+}
+.blocList li {
+  padding: 7px 5px;
+}
+.blocList button {
+  padding: 4px 0;
+  text-align: left;
+  font-weight: 600;
+}
+.blocList li > span {
+  color: var(--mute);
+  font-size: 13px;
+}
+.blocTrack {
+  margin-top: 5px;
+  background: #293c50;
+}
+.blocTrack div {
+  height: 5px;
+  border-radius: 4px;
+}
+@media (min-width: 830px) {
+  .solo .blocStats dl {
+    display: grid;
+  }
+  .solo .blocStats dl div {
+    display: block;
+  }
+}
+@media (max-width: 550px) {
+  .blocs .rosterTop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .blocBar > :last-child {
+    margin-left: 0;
+  }
+  .blocBar label,
+  .blocBar .switch {
+    width: 100%;
+  }
+  .blocRatios {
+    gap: 5px;
+  }
+  .blocs .blocStats dl div {
+    font-size: 13px;
+  }
+}
+
+.insideBloc {
+  margin-top: 10px;
+}
+.insideBloc ol {
+  max-height: 250px;
+  overflow: auto;
+  padding: 0 6px 0 0;
+}
+.insideBloc li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 0;
+  border-top: 1px solid var(--edge);
+}

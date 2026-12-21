@@ -116,3 +116,17 @@ Use the actual UTC retrieval date of the inputs for replay. The example date app
 The [foreign exposure calculation](METHODOLOGY.md#foreign-exposure-in-exports--2024) reuses the published TiVA 2026 files unchanged. Matched the six 20 December SDMX files and three 21 December industry CSVs to their recorded SHA-256 digests. OECD's [2026 indicators guide](https://webfs-sti.oecd.org/files/STI-PIE/TIVA/2026/TiVA_2026_Indicators_Guide.pdf#page=38) §7.1 and the EXGRVA dataflow metadata describe the same four roles. MAINLV and MAINSH use the exporting economy and industry with world counterpart. Industry and all-activity origin levels use the same current USD million scale. Preserve the [OECD credits and downstream requirements](../DATA_LICENSES.md#oecd) in all exports.
 
 Alternative access check. The [OECD ICIO catalogue](https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html) offers an earlier layout and RData on request via ICIO-TiVA.Contact@oecd.org. No contact or access workaround was attempted. The [OECD.STI.PIE catalogue](https://sdmx.oecd.org/sti-public/rest/dataflow/OECD.STI.PIE/all/latest) returned 15 latest flows, including EXGRVA and emissions indicators, without a full intermediate-use matrix. [Harmonised national tables](https://www.oecd.org/en/data/datasets/input-output-tables.html) do not give the required bilateral industry detail. No full ICIO table was obtained. The prior archive refusal remains unresolved.
+
+## Bloc membership v1
+
+Fixed research definitions verified 21 December 2026. Apply unchanged to 2022, 2023 and provisional 2024. These selections describe the named cohorts, without reconstructing accession dates, current membership or customs union borders. Editing any preset creates a custom set. Preserve v1 keys in [the roster definitions](../frontend/src/blocs.ts) when adding future versions.
+
+| Preset and source | Included BACI crosswalk keys | Scope |
+| --- | --- | --- |
+| [EU 27](https://european-union.europa.eu/principles-countries-history/eu-countries_en) | AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE | The 27 member states |
+| [G7](https://www.consilium.europa.eu/en/meetings/international-summit/2022/06/26-28/) | CAN FRA DEU ITA JPN GBR USA | Seven economies. EU institutional participation adds no extra trade. |
+| [BRICS five](https://brics.br/en/about-the-brics) | BRA RUS IND CHN ZAF | Five-country grouping before the 2024 expansion |
+| [ASEAN 2023](https://asean.org/wp-content/uploads/2023/07/NEW-FINAL-ASEAN-Annual-Report-2022-2023.pdf) | BRN KHM IDN LAO MYS MMR PHL SGP THA VNM | Ten members in the 2022–23 annual report |
+| [Mercosur founders](https://www.mercosur.int/acerca-del-mercosur/paises) | ARG BRA PRY URY | Four signatories of the founding treaty |
+
+All listed members have annual BACI records in both directions for each year. Each annual file has 226 trading areas. Users can select 225, including territories without polygons. S19 is reserved for residual trade. Mayotte and economies outside BACI coverage cannot be selected. Use the [crosswalk](ECONOMY_COVERAGE.md) as published. Do not add other territorial keys automatically. Product-level coverage can vary. The 5,606 codes with observations and the 12 Nexus baskets use existing verified files. See [methods](METHODOLOGY.md#economic-blocs) and [reuse terms](../DATA_LICENSES.md).

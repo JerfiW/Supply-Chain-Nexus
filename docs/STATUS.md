@@ -2,6 +2,14 @@
 
 The founder authorised publication of Phases 1–6. The original Phase 6 checkpoint ac45932 is retained locally. See [deployment](DEPLOYMENT.md), [rights review](../DATA_LICENSES.md), [roadmap](ROADMAP.md) and [historical audit](AUDIT.md).
 
+## Phase 9.9 · Economic blocs
+
+[Compare the EU and G7](https://jerfiw.github.io/Supply-Chain-Nexus/?view=blocs&bloc=eu27&against=g7&sy=2024&side=imports) · [Fixed membership definitions](DATA_SOURCES.md#bloc-membership-v1) · [Accounting and worked example](METHODOLOGY.md#economic-blocs).
+
+The founder prioritised 9.9 ahead of 9.4. The feature uses existing verified CEPII BACI HS22 files only. Compare two groups, inspect individual internal sales and external partner shares, explore the map and globe, open a profile, share a link or download CSV. All five fixed rosters reconcile across 2022–2024. Custom groups support 225 areas. The 2024 data is provisional. Future revisions still require human approval. ICIO access and cascading shocks remain open.
+
+Local checks passed 70 regular Python tests, the separate original BACI archive audit, 32 frontend tests, the production build and 49 Edge browser journeys under the Pages subpath. Tests cover all rosters, pooled HHI, overlapping groups and products, missing members, no recorded flows, data failures, links, keyboard and emulated touch, maps, CSV and automated accessibility checks. No physical-device certification. The build warns about chunk sizes for the main script and optional globe.
+
 ## Publication and maintenance
 
 [Pages run 50739208976](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50739208976) succeeded on manual dispatch for [6bd4965](https://github.com/JerfiW/Supply-Chain-Nexus/commit/6bd49652b31c6f5ff2ca4c4130b2fed21b367324) on main. Hosted logs confirm 68 Python tests, 27 frontend tests, production build and deployment. The live bundle matched the local build. Six production journeys each passed in Chrome and Edge against the public site, including desktop and narrow layouts, exposure links, keyboard and touch emulation, CSV and automated accessibility checks. Physical devices remain untested.

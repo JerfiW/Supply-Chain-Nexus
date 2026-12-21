@@ -1,3 +1,8 @@
+# Phase 9.9 · 21 December 2026
+
+- Added Economic blocs with five fixed rosters, custom membership, two-group comparisons, internal sales, external partner rankings, maps, links and CSV downloads.
+- Reused the reviewed BACI snapshot and checked EU figures against original records. Phase 9.4 remains open.
+
 # Repository maintenance · 21 December 2026
 
 - Added a private vulnerability reporting policy, read-only application checks and workflow safeguards.

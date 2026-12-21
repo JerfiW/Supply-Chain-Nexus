@@ -177,3 +177,27 @@ Every share uses the selected **exporting** industry's gross exports, including 
 Display signed values without clipping. Zero can reflect rounding. Missing amounts remain unavailable. Suppress ratios with missing, zero or negative gross exports. Flag negative or above-total estimates for inspection. Rank available amounts from largest to smallest, breaking ties by code. Bars scale positive values to the largest in their own table. CSV blanks denote unavailable values. This accounting view models neither shock propagation nor substitution, inventories, geopolitical leverage or losses of output.
 
 For German motor vehicle exports (C29), EXGR was 192,002.779 million USD. China across all source industries contributed 4,811.433 million (2.506%). Chinese electronics, computer and optical products (C26) contributed 356.852 million (0.186%), already included in that 2.506%.
+
+## Economic blocs
+
+How much merchandise moves between members, how much crosses the group boundary and which outside partners account for it? Choose one [fixed or custom roster](DATA_SOURCES.md#bloc-membership-v1), a year (2022–2024, provisional in 2024) and all merchandise or a [product selection](STRATEGIC_PRODUCTS.md). All amounts are recorded gross trade in current USD, CEPII BACI HS22 V202601. This view uses neither national accounts nor OECD estimates.
+
+Use a set of members G. A directed sale goes from exporter to importer. Sum across selected HS22 codes once per distinct code, even when two baskets contain it. For all merchandise use the reviewed bilateral matrix. For a supplier p or destination q outside G:
+
+| Result | Calculation |
+| --- | --- |
+| Internal | Sum sales from members to other members once. A sale in the reverse direction is a separate observation. A singleton has no internal international trade. |
+| External imports from p | Sum sales by p to buyers in G. The denominator sums this amount over all outside suppliers. |
+| External exports to q | Sum sales by sellers in G to q. The denominator sums this amount over all outside destinations. |
+| Partner share | 100 × pooled partner amount / external total in that direction. |
+| HHI and leading shares | Sum squared fractional partner shares (0–1 scale). Top one and top three sum the largest one or up to three shares. Rank by descending USD with ties ordered by code. |
+
+Never add both sides of the internal sales ledger. Country percentages and HHI scores cannot be averaged to recover these group measures. Two groups share the same filters and are computed independently, including when one contains the other. Shared members are named. Do not add overlapping results. For example, an EU member outside the G7 can be an external supplier to the G7.
+
+Verify annual coverage first. An unsupported member blocks results until removed. Inside the selected product scope, absent positive observations contribute no recorded amount. The interface identifies members missing a direction. A total with no observations and a ratio without a positive denominator are unavailable. Blank CSV amounts carry the same meaning. No record cannot establish independence. S19 remains an external residual partner including in HHI. The internal detail and external partner rows in the CSV are breakdowns of the totals.
+
+### Independent 2024 check
+
+For the EU 27, the original provisional BACI file gives USD 3,774,172,205,849 among members, USD 2,772,488,831,078 of external imports and USD 2,651,291,149,215 of external exports. China supplied USD 611,725,505,996, or 22.064% of external imports. Supplier HHI was 0.0829. For lithium-ion accumulators (850760), China's USD 24,915,345,180 divided by USD 28,812,978,598 gives 86.473%. This measures trade concentration. It cannot establish substitutability, cascading effects or economic losses.
+
+With the original archive in data/raw, run `.venv\Scripts\python -m pytest tests/bloc_audit.py`. It checks the archive hash, excludes obsolete codebook rows (including historical Germany and Belgium-Luxembourg), reads the original export and import identifiers and converts thousands of USD with decimal arithmetic. Browser tests compare these reference figures to the displayed amounts and download.

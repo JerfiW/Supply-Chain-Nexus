@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { lazy, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import snapshot from './snapshot.json'
 import { usePeriod, useSnapshot } from './data'
@@ -34,6 +34,11 @@ import { decode, encode, example, type Scenario } from './scenarios'
 import Laboratory from './Laboratory'
 import './laboratory.css'
 
+import { defaults, readChoice, writeChoice } from './blocs'
+const Blocs = lazy(() => import('./BlocView').catch(() => ({
+  default: () => <main><div role="alert">Could not load economic blocs.{' '}
+    <button onClick={() => location.reload()}>Reload</button></div></main>,
+})))
 const initial = new URLSearchParams(location.search)
 const get = (name: string) => initial.get(name) ?? ''
 const start: Metric = Object.hasOwn(metrics, get('metric')) ? (get('metric') as Metric) : 'tradePct'
@@ -132,6 +137,13 @@ function Methods({ back }: { back: () => void }) {
         and include unspecified goods. Chapter names are shortened. A gap means no observation.
         Downloads keep missing numbers blank.
       </p>
+      <h2>Economic blocs</h2>
+      <p>Use a fixed roster or build a group. Trade between two members counts once as internal.
+        Each external supplier’s share divides its sales to the group by all purchases from outside.
+        Export market shares use sales to outsiders instead. Concentration uses these pooled shares.
+        Compare overlapping groups separately. See the{' '}
+        <a href="https://github.com/JerfiW/Supply-Chain-Nexus/blob/main/docs/METHODOLOGY.md#economic-blocs">bloc methods</a>.
+      </p>
       <h2>Scenario Laboratory</h2>
       <p>
         Hypothetical scenarios apply severity to recorded BACI product flows, then recover the
@@ -194,8 +206,9 @@ function Methods({ back }: { back: () => void }) {
 
 function App() {
   const [section, setSection] = useState(
-    ['supply', 'tiva', 'lab'].includes(get('view')) ? get('view') : '',
+    ['supply', 'tiva', 'lab', 'blocs'].includes(get('view')) ? get('view') : '',
   )
+  const [bloc, setBloc] = useState(() => readChoice(initial))
   const [lens, setLens] = useState(() => readLens(initial))
   const [lab, setLab] = useState(initial.get('case') ?? (section === 'lab' ? encode(example) : ''))
   const [saved, setSaved] = useState(get('pin'))
@@ -427,6 +440,7 @@ function App() {
       if (benchmark) params.set('vs', benchmark)
     }
     if (section) params.set('view', section)
+    if (section === 'blocs') writeChoice(params, bloc)
     if (section === 'tiva' && lens.tab !== 'history') {
       params.set('lens', lens.tab)
       params.set('exportIndustry', lens.exporter)
@@ -468,6 +482,7 @@ function App() {
     observation,
     benchmark,
     section,
+    bloc,
     lens,
     filters,
     lab,
@@ -501,6 +516,9 @@ function App() {
           >
             Supply chains
           </button>
+          <button aria-pressed={!methods && section === 'blocs'} onClick={() => openSection('blocs')}>
+            Economic blocs
+          </button>
           <button aria-pressed={!methods && section === 'tiva'} onClick={() => openSection('tiva')}>
             Trade in Value Added
           </button>
@@ -529,7 +547,17 @@ function App() {
             </div>
           </main>
         ) : meta && refs.data ? (
-          section === 'lab' ? (
+          section === 'blocs' ? (
+            <Suspense fallback={<main role="status">Loading economic blocs…</main>}>
+              {bloc ? <Blocs meta={meta} names={names} entries={entries} entry={entry} c={bloc}
+                update={setBloc} choose={choose} profile={(area) => {
+                  setObservation(bloc.year)
+                  openProfile(area)
+                  window.scrollTo(0, 0)
+                }} /> : <main><div role="alert">Invalid group, product or year in this link.{' '}
+                  <button onClick={() => setBloc(defaults)}>Reset economic blocs</button></div></main>}
+            </Suspense>
+          ) : section === 'lab' ? (
             <Laboratory
               meta={meta}
               entries={entries}

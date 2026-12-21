@@ -53,3 +53,7 @@ The founder subsequently authorised publication. Keep the original phase branche
 ## Phase 7 local decisions
 
 Keep the scheduled checker read-only. Separate bulk WDI from API research, query OECD sequentially and quarantine new HS22 editions. Prefer narrowly scoped, reviewed patches over granting a collector write access. A reviewed data commit carries a receipt to trigger Pages. No approvals or hosted execution are implied by the local implementation. See [operating guide](UPDATES.md).
+
+## Phase 9.9 · Fixed rosters and recorded merchandise
+
+Use fixed cohorts and explicit member lists for comparable historical calculations. Keep the same roster identifier tied to the same membership. Use the published annual bilateral graph as the coverage reference for any product cut. Pool by external partner first and count the internal ledger from the export side only. Keep other datasets, hypothetical shocks and later ICIO work outside the calculation. See [methods](METHODOLOGY.md#economic-blocs).
