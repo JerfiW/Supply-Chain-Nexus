@@ -2,17 +2,27 @@
 
 The [public site](https://jerfiw.github.io/Supply-Chain-Nexus/) serves an approved snapshot. Use [status](STATUS.md) to distinguish local and hosted evidence.
 
+## Hosted checks in December 2026
+
+The rollout checks in this section ran manually at 3e5c17c. The [WDI bulk](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50682489731) and [OECD SDMX](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50682494011) checks found no selected revisions and passed independent reconciliation. The [BACI catalogue](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50682498039) matched HS22 V202601. The [approval rehearsal](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50682501988) exercised a synthetic change and rejected a stale fingerprint in isolation. Its temporary report artifact was uploaded, downloaded and inspected. No provider revision or deployment receipt was published.
+
+On 20 December at 21:30:33 UTC, the [full collection](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50682485787) stopped on HTTP 403 at the [CEPII catalogue](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37), before any ZIP request. The separate catalogue check succeeded seconds later. The response did not establish the reason for refusal. The [BACI documentation](https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html) and [crawler guidance](https://www.cepii.fr/robots.txt) supplied no explanation for this request. Crawler directives alone do not grant access.
+
+After reviewing provider guidance and waiting over six hours, one [ordinary manual retry](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50727744829) ran from 04:23:37 to 04:28:51 UTC on 21 December. The unchanged workflow fetched BACI_HS22_V202601.zip and passed 66 regular tests, 12 candidate reconciliation checks and two detailed product audits. No access restriction was bypassed. This confirms access on that run only. If refusals recur, stop, keep the verified snapshot and seek provider guidance before a further attempt. The collection has read-only permissions and cannot publish.
+
 ## Pre-rollout audit on 20 December 2026
 
 GitHub main was aeac41d. Both workflow blobs matched the release. All three listed runs were manual. [Candidate validation](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50677895733) on 49466e8 downloaded ten World Bank inputs and the CEPII archive, then passed 42 regular, 12 source/snapshot and two product checks. [Final Pages deployment](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50678379241) succeeded on aeac41d. There was no unattended run in the history. No scheduled job could commit, deploy or check public WDI bulk or TiVA.
 
-| Source in public snapshot | Observation and retrieval dates | Existing hosted process | Configured checks in UTC | How changes reach users |
+## Current schedules and review
+
+| Source in public snapshot | Observation and retrieval dates | Before rollout | Active checks in UTC | How changes reach users |
 |---|---|---|---|---|
-| [World Bank WDI bulk](DATA_SOURCES.md), updated 16 Dec 2026 | 1960–2025, 217 economies, retrieved 20 Dec | Monthly API comparison on fifth at 06:23. These inputs differ from the public archive. | Sixth at 07:17, bulk and source date, all selected cells including revisions, recalculate four derived measures | Same grid and credits only. Reviewer requests patch, reviews and merges separately. |
-| [CEPII BACI HS22 V202601](DATA_SOURCES.md), released 22 Jan and updated 30 Jan 2026 | 2022–2024, last year provisional, retrieved 19 Dec | Same monthly job downloads the pinned ZIP, validates and builds country, partner, chapter and product files | Also check HS22 catalogue Tuesdays 07:43. Monthly full check detects byte changes under the existing name. | New edition held for manual codebook, rights, years and application review. Rebuild together, then manually dispatch Pages. |
+| [World Bank WDI bulk](DATA_SOURCES.md), updated 16 Dec 2026 | 1960–2025, 217 economies, retrieved 20 Dec | Monthly API comparison on fifth at 06:23. These inputs differ from the public archive. | Monthly API comparison continues. Sixth at 07:17, bulk and source date, all selected cells including revisions, recalculate four derived measures | Same grid and credits only. Reviewer requests patch, reviews and merges separately. |
+| [CEPII BACI HS22 V202601](DATA_SOURCES.md), released 22 Jan and updated 30 Jan 2026 | 2022–2024, last year provisional, retrieved 19 Dec | Same monthly job downloads the pinned ZIP, validates and builds country, partner, chapter and product files | HS22 catalogue Tuesdays 07:43. Full check on the fifth at 06:23 detects byte changes under the existing name. | New edition held for manual codebook, rights, years and application review. Rebuild together, then manually dispatch Pages. |
 | [OECD TiVA 2026](DATA_SOURCES.md#oecd-tiva-2026), SDMX 1.2 | Estimates 1995–2024, origins 2024, retrieved 20 Dec. No precise issue day asserted. | Separate local six-request capture only | Seventh of Jan, Apr, Jul and Oct at 07:31. Latest MAINLV metadata then three structures and three CSVs | Same edition, dimensions and coverage only. Review and patch as for WDI. Hold new versions for manual mapping. |
 
-Schedules describe polling. WDI can revise prior years between releases, BACI normally has an annual edition, and TiVA is edition-based without an assumed fixed refresh interval. An OECD series under a different dataset identifier will require checking the [official catalogue](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html). Access to the SDMX service succeeded locally. A separate automated request for the topic webpage returned 403 and was stopped. Do not bypass restrictions.
+Schedules describe polling. WDI can revise prior years between releases, BACI normally has an annual edition, and TiVA is edition-based without an assumed fixed refresh interval. An OECD series under a different dataset identifier will require checking the [official catalogue](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html). Access to the SDMX service succeeded locally and by manual GitHub dispatch. A separate automated request for the topic webpage returned 403 and was stopped. Do not bypass restrictions.
 
 ## Check without publishing
 

@@ -159,7 +159,7 @@ Verified locally on codex/phase-6. [Model and evidence](METHODOLOGY.md#scenario-
 ### Phase 7 — Automated economic intelligence
 Objective: Allow routine updates without manual intervention.
 
-See [operating guide](UPDATES.md) and [verification record](STATUS.md) for local and hosted evidence. Production receipt deployment, unattended runs and long-term free capacity require separate verification. Provider changes require human review. Incremental delivery uses changed files, with full source scans. New BACI editions require review and a coordinated rebuild.
+See [operating guide](UPDATES.md) and [verification record](STATUS.md) for local and hosted evidence. Manual GitHub checks verified WDI and TiVA source access and reconciliation, BACI release detection and a synthetic approval artifact. See [hosted evidence](UPDATES.md#hosted-checks-in-december-2026). A real receipt deployment, unattended schedules and sustained free capacity require separate verification. Provider changes require human review. Incremental delivery uses changed files, with full source scans. New BACI editions require review and a coordinated rebuild.
 - [x] 7.1 Configure scheduled GitHub Actions.
 - [x] 7.2 Establish automated release detection for the current WDI, HS22 and TiVA source identifiers.
 - [ ] 7.3 Integrate recent monthly aggregate trade data.
@@ -178,7 +178,7 @@ See [operating guide](UPDATES.md) and [verification record](STATUS.md) for local
 Expected result: An application capable of automatically incorporating new economic data while retaining verified historical releases.
 ### Phase 8 — Testing and public launch
 
-See [release checks](STATUS.md) and [deployment](DEPLOYMENT.md). Layout checks use desktop Edge and Chrome with emulated widths. The licence review covers the selected extracts only.
+See [release checks](STATUS.md) and [deployment](DEPLOYMENT.md). Verified the deployed 3e5c17c release on 21 December 2026 in desktop Edge and Chrome at 1440 and 375 CSS pixels. Mobile coverage uses viewport emulation. Physical phones, other browser engines and full accessibility certification remain unverified. The licence review covers the selected extracts only.
 Objective: Make Nexus professionally presentable and publicly accessible.
 - [x] 8.1 Conduct comprehensive functional testing.
 - [x] 8.2 Conduct statistical accuracy testing.
