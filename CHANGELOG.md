@@ -1,3 +1,8 @@
+# Repository maintenance · 21 December 2026
+
+- Added a private vulnerability reporting policy, read-only application checks and workflow safeguards.
+- Linked the public wiki and documented CodeQL and Dependabot review. The website and economic snapshot remain unchanged.
+
 # Phase 9.3 · 21 December 2026
 
 - Added a 2024 foreign exposure view inside Trade in Value Added with comparable gross-export shares, foreign origin rankings, industry detail, shareable selections and an attributed CSV.

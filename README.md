@@ -2,7 +2,7 @@
 
 Explore international trade dependencies and test transparent scenarios using historical trade data.
 
-**[Open Supply Chain Nexus](https://jerfiw.github.io/Supply-Chain-Nexus/)** · [Documentation](docs/PORTFOLIO.md) · [Data sources](docs/DATA_SOURCES.md) · [Methodology](docs/METHODOLOGY.md) · [MIT licence](LICENSE) · [Data rights](DATA_LICENSES.md)
+**[Open Supply Chain Nexus](https://jerfiw.github.io/Supply-Chain-Nexus/)** · [User guide](https://github.com/JerfiW/Supply-Chain-Nexus/wiki) · [Documentation](docs/PORTFOLIO.md) · [Data sources](docs/DATA_SOURCES.md) · [Methodology](docs/METHODOLOGY.md) · [MIT licence](LICENSE) · [Data rights](DATA_LICENSES.md) · [Security](SECURITY.md)
 
 [![Global explorer showing World Bank trade openness in 2024](docs/explorer.png)](https://jerfiw.github.io/Supply-Chain-Nexus/)
 

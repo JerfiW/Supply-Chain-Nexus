@@ -206,6 +206,7 @@ Objective: Expand Nexus into a sophisticated quantitative international politica
 - [x] 9.1 Investigate OECD input-output data. [Regular and extended ICIO 2026, access and rights](DATA_SOURCES.md#industry-links-and-icio--2026-edition).
 - [x] 9.2 Integrate international industry relationships. The verified first scope is 2024 OECD TiVA industry-to-industry origins for 83 economies and six manufacturing industries. The regular ICIO archive returned HTTP 403. Direct intermediate purchases remain a separate open extension, without any claim to have integrated the Z matrix.
 - [x] 9.3 Model indirect economic exposure. [2024 TiVA accounting view](METHODOLOGY.md#foreign-exposure-in-exports--2024) compares foreign value embodied in exports across 83 economies and six industries, including indirect contributions. Separating only indirect paths, measuring direct purchases and modelling losses remain outside this verified scope.
+  - [Published on Pages](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50739208976) and verified on the public site in Chrome and Edge. See [current checks](STATUS.md) for release and repository maintenance evidence.
 - [ ] 9.4 Develop cascading economic disruption models.
 - [ ] 9.5 Introduce uncertainty analysis.
 - [ ] 9.6 Investigate Monte Carlo simulation.

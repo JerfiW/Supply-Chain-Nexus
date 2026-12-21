@@ -2,6 +2,12 @@
 
 The founder authorised publication of Phases 1–6. The original Phase 6 checkpoint ac45932 is retained locally. See [deployment](DEPLOYMENT.md), [rights review](../DATA_LICENSES.md), [roadmap](ROADMAP.md) and [historical audit](AUDIT.md).
 
+## Publication and maintenance
+
+[Pages run 50739208976](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50739208976) succeeded on manual dispatch for [6bd4965](https://github.com/JerfiW/Supply-Chain-Nexus/commit/6bd49652b31c6f5ff2ca4c4130b2fed21b367324) on main. Hosted logs confirm 68 Python tests, 27 frontend tests, production build and deployment. The live bundle matched the local build. Six production journeys each passed in Chrome and Edge against the public site, including desktop and narrow layouts, exposure links, keyboard and touch emulation, CSV and automated accessibility checks. Physical devices remain untested.
+
+GitHub private vulnerability reporting, Dependabot alerts and security updates are enabled. The [initial CodeQL analyses](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50773245485) succeeded for Actions, Python and JavaScript/TypeScript. Secret scanning and push protection were already active. No open alerts in those three alert lists at review. Local npm audit and PyPI metadata for nine pins returned no active advisory matches. The local workflow review passed actionlint, 70 Python tests (including two new workflow checks), 27 frontend tests and the production build. See [deployment controls](DEPLOYMENT.md#repository-checks) and the [public wiki](https://github.com/JerfiW/Supply-Chain-Nexus/wiki).
+
 ## Phase 9.3 · foreign exposure in exports
 
 [Open the worked example](https://jerfiw.github.io/Supply-Chain-Nexus/?view=tiva&area=Germany&lens=exposure&exportIndustry=C29&origin=CHN&originIndustry=C26) · [measure definitions](METHODOLOGY.md#foreign-exposure-in-exports--2024). This authorised scope adds a 2024 accounting view to Trade in Value Added and Industry links. Compare 82 foreign origins for each of 83 exporters and inspect six manufacturing industries. Both the all-activity figure and the industry breakdown can include indirect contributions. They cannot be added or interpreted as a forecast. The amount originating indirectly alone is unavailable.

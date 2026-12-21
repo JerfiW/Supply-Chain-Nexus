@@ -30,3 +30,13 @@ Publish the 2024 industry selection only with explicit review. The quarterly wor
 ## Exposure release check
 
 Before approving any TiVA change, check the year, measure order, multiplier, economy crosswalk, origin activities and mutual compatibility of both extracts. The existing quarterly check excludes the detailed origin files. Follow the [source audit](DEVELOPMENT.md#verify-exposure-against-retained-oecd-records), stage the paired index digests in frontend/src/exposure.ts only after the reconciliation, and run unit and production browser tests. A changed digest blocks the calculation. Treat this as a coordinated manual release when pairing changes, outside the single-source receipt route. Keep the prior verified pair available for rollback. No automatic economic data publication.
+
+## Repository checks
+
+The **Application checks** workflow runs on pull requests to main, relevant main pushes and manual dispatch. It runs pinned actions on a standard public runner, checks the Python pipeline and frontend, builds the site and compares the browser data with the reviewed files. It has read-only repository access, no deployment job, no configured secrets and no persistent checkout credentials. Checks are advisory. Review results before merging. A green build does not approve economic data.
+
+GitHub manages CodeQL default setup separately for Actions, Python and JavaScript/TypeScript. Check the Security and quality tab for analysis results and the Actions tab for failures. Its weekly schedule is separate from [economic source checks](UPDATES.md). Dependabot alerts and security updates cover known issues with available fixes. There is no routine version-update schedule or automatic merge. Review every patch and compatibility change.
+
+Keep GitHub Actions tokens read-only by default and keep PR approval by Actions disabled. Only the Pages deployment job in the repository workflows needs Pages and identity-token write access. Keep its environment scoped to main. Review the [security policy](../SECURITY.md) for private reports. Run actionlint after workflow edits.
+
+The [public wiki](https://github.com/JerfiW/Supply-Chain-Nexus/wiki) has a separate Git history at `https://github.com/JerfiW/Supply-Chain-Nexus.wiki.git`. Keep its guides aligned with released features and link back to versioned methods here. Wiki edits cannot deploy the application.
