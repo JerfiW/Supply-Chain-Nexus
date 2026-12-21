@@ -7,9 +7,19 @@ The founder authorised publication of Phases 1–6. The original Phase 6 checkpo
 Base fdc3d21 on main. Founder authorised the guides, public presentation and first industry view. This release adds a distinct OECD selection. Existing economic files and approval requirements are unchanged.
 
 - The [OECD investigation](DATA_SOURCES.md#industry-links-and-icio--2026-edition) confirmed regular ICIO layout and coverage from the workbook. Archive access returned 403. Trade in Value Added → Industry links uses 2024 EXGRVA industry origins from OECD SDMX. Direct input purchases remain unavailable. No propagation model is included.
-- All 245,016 foreign cells matched the provider rows independently. For example China C26 contributed USD 356.852 million to Germany C29 exports. Germany C29 contributed to China C26 exports in the amount of USD 168.956 million. Three CSVs of 91,105,097 bytes stay local. The 84 new browser files total 3,102,971 bytes.
+- All 245,016 foreign cells matched the provider rows independently. For example China C26 contributed USD 356.852 million to Germany C29 exports. Germany C29 contributed USD 168.956 million to China C26 exports. Three CSVs of 91,105,097 bytes stay local. The 84 new browser files total 3,102,971 bytes.
 - Local checks passed with 68 regular Python tests plus the independent industry audit, 24 frontend tests, a production build and all 43 Edge journeys on the repository subpath. New checks include guides, keyboard return, touch emulation, industry direction, integrity retry and automated accessibility scans. No physical phone or accessibility certification claim. Optional globe chunk advisory remains.
 - The [update procedure](DEPLOYMENT.md#industry-links) is manual for these records. First unattended execution and production revision receipt remain unverified. 9.3 is deferred. Direct intermediate use would require an approved table download and separate validation.
+
+### Hosted release verification · 21 December 2026
+
+[Pages run 50731853369](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50731853369) was manually dispatched on main. The hosted 68 Python and 24 frontend tests, build, data comparison and deployment passed. [Release v0.1.0](https://github.com/JerfiW/Supply-Chain-Nexus/releases/tag/v0.1.0), its tag and the Pages environment all point to 15851661ee4ce5146d445f2fc17593b58578e52d. Only documentation follows this deployment.
+
+On the public site, Edge and Chrome each passed two release journeys at 1440 and 375 CSS pixels and two guide and industry journeys at 1440 and 360 pixels. Narrow guide tests used emulated touch. The deliberate corruption test ran locally only. Sampled live WDI, BACI, TiVA, industry index and DEU and CHN industry data matched the build. The clean site URL, About description and ten topics were verified. Both README and release displayed the 1440-pixel map screenshot. The six prominent README links returned HTTP 200.
+
+### Curated lists
+
+[Awesome Economics submission 57](https://github.com/awelist/awesome-economics/pull/57) was open and ready for review on 21 December, with one entry in Visualization & Analysis Tools and the required relationship disclosure. No acceptance claimed. [Awesome Public Datasets](https://github.com/awesomedata/apd-core/blob/master/CONTRIBUTING.md) temporarily closed submissions and requests dataset links. [Antontarasenko](https://github.com/antontarasenko/awesome-economics) accepts reader links but last pushed in 2023. [Niyumard](https://github.com/niyumard/awesome-economics) includes similar trade resources but last pushed in 2022. No submission to these three.
 
 ## Phase 7 rollout and Phase 8 review
 
