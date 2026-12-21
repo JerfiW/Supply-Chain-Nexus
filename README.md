@@ -1,14 +1,24 @@
-﻿# Supply Chain Nexus
+# Supply Chain Nexus
 
-[Open the live explorer](https://jerfiw.github.io/Supply-Chain-Nexus/) · [Try a scenario](https://jerfiw.github.io/Supply-Chain-Nexus/?view=lab)
+Explore international trade dependencies and test transparent scenarios using historical trade data.
 
-Created by **Jerfi Wigley**, Nexus is an open-source research tool for exploring trade dependencies. Use historical data to compare economies and simulate direct exposure to trade disruptions. The site serves a reviewed snapshot. Updates require manual approval.
+**[Open Supply Chain Nexus](https://jerfiw.github.io/Supply-Chain-Nexus/)** · [Documentation](docs/PORTFOLIO.md) · [Data sources](docs/DATA_SOURCES.md) · [Methodology](docs/METHODOLOGY.md) · [MIT licence](LICENSE) · [Data rights](DATA_LICENSES.md)
+
+[![Global explorer showing World Bank trade openness in 2024](docs/explorer.png)](https://jerfiw.github.io/Supply-Chain-Nexus/)
+
+## Why Supply Chain Nexus?
+
+Where does Germany buy lithium-ion batteries? How much of its supply comes from a single partner? What if those purchases fall by half? Nexus brings the country profile, product records and a [worked scenario](https://jerfiw.github.io/Supply-Chain-Nexus/?view=lab) together so you can check the figures behind each answer.
+
+For a different perspective, explore how industries in one economy contribute value to another economy’s exports. Keep these OECD estimates separate from goods crossing borders and from hypothetical scenarios.
+
+Created by **Jerfi Wigley**. The open-source explorer serves a reviewed snapshot. Economic data updates require human approval.
+
+## Explore the data
 
 The home page opens on a world map with no economy selected. Select an economy on the map or search by name or three-letter code. The Nexus logo returns to the clean map. **Global explorer** keeps your current selection.
 
 The explorer maps World Bank indicators (1960–2025) and CEPII BACI merchandise relationships (2022–2024). Compare years, inspect concentration and map a supplier's or market's share of each economy's trade. The panel covers 177 map areas and 63 additional directory entries without separate polygons. Observation coverage varies. BACI 2024 is provisional.
-
-![World map of 2024 trade openness with no economy selected](docs/explorer.png)
 
 Choose **Full country profile** in the sidebar. Compare two economies, inspect historical charts and download analytical CSV tables. Trading partners shows both perspectives on the same merchandise flow. Product mix groups all recorded imports or exports by two-digit HS22 chapter for 2022–2024. The [methods](docs/METHODOLOGY.md) explain the denominators and gaps.
 
@@ -20,6 +30,8 @@ Choose **Supply chains** to investigate a product such as 850760 (lithium-ion ac
 
 Choose **Trade in Value Added** for [OECD TiVA 2026](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html) estimates across 83 economies and ten activity selections, 1995–2024, with origins for 2024. OECD Data Explorer, accessed 20 December 2026. Keep OECD acknowledgement downstream. These industry estimates are separate from direct merchandise flows. See [coverage](docs/DATA_SOURCES.md) and the [verification report](docs/STATUS.md).
 
+Within [Trade in Value Added](https://jerfiw.github.io/Supply-Chain-Nexus/?view=tiva&area=Germany), choose **Industry links · 2024**. Compare six manufacturing industries across 83 economies. This separate OECD TiVA selection (accessed 21 December 2026) traces the origin of value embodied in exports. It includes indirect contributions. Direct industry purchases and cascading disruption effects cannot be inferred.
+
 Open **Scenario Laboratory** or select **Simulate this trade** in Supply chains. Try a supplier restriction, reduced foreign demand or a bilateral disruption. Set severity, recovery and duration, inspect the map, pin a comparison or download the results. These [hypothetical calculations](docs/METHODOLOGY.md#scenario-laboratory--direct-accounting-model-1) use historical BACI merchandise values and hold other trade relationships fixed.
 
 ![Direct exposure illustration using China’s 2024 sales of lithium-ion accumulators to Germany](docs/scenario-lab.png)
@@ -28,7 +40,7 @@ Shortfall equals the affected annual flow multiplied by months divided by 12, th
 
 ## Data and review
 
-The [update process](docs/UPDATES.md) checks World Bank bulk data monthly, the BACI catalogue weekly, the full BACI archive monthly and OECD TiVA quarterly. A successful check can find no change, report revisions or flag a new edition for review. The workflow cannot commit data. Publishing a revision requires human review, a verified patch or coordinated edition update, and a reviewed merge. Open **Methodology** for source dates, coverage and attribution. Gaps remain unavailable. Current-dollar values include price changes, and recorded exports do not establish replacement capacity.
+The [update process](docs/UPDATES.md) checks World Bank bulk data monthly, the BACI catalogue weekly, the full BACI archive monthly and the original OECD TiVA indicators quarterly. The industry links extract has a separate manual review cycle. A successful check can find no change, report revisions or flag a new edition for review. The workflow cannot commit data. Publishing a revision requires human review, a verified patch or coordinated edition update, and a reviewed merge. Open **Methodology** for source dates, coverage and attribution. Gaps remain unavailable. Current-dollar values include price changes, and recorded exports do not establish replacement capacity.
 
 [Project overview and examples](docs/PORTFOLIO.md) · [Verification and limitations](docs/STATUS.md)
 

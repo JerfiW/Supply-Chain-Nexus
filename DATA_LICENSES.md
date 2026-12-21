@@ -41,6 +41,12 @@ OECD (2026), Trade in Value Added (TiVA) 2026 edition, Principal Indicators, lev
 
 [OECD terms §3](https://www.oecd.org/en/about/terms-conditions.html) generally permit extraction, adaptation, embedding and redistribution of data with credit, subject to dataset-specific restrictions and third-party rights. Require the same OECD acknowledgement in every sublicense and require subsequent recipients to pass that obligation on. The MIT code licence does not replace these conditions. Follow the [API limits](https://www.oecd.org/en/data/insights/data-explainers/2024/11/Api-best-practices-and-recommendations.html).
 
+### Industry origins and visual material
+
+The 2024 industry selection uses OECD (2026), Trade in Value Added 2026, Origin of value added in gross exports, [OECD Data Explorer](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html), accessed 21 December 2026. Nexus selects six origin and exporting industries and 83 individual economies, removes domestic entries and ranks estimates. [Exact SDMX requests](frontend/public/data/industry/index.json) use the same EXGRVA flow reviewed below. The OECD acknowledgement and sublicensing requirements above apply. No additional restriction was identified for this selection in the flow metadata. [OECD (2026), OECD Inter-Country Input-Output Tables](https://oe.cd/icio) informed the research. No direct ICIO table is redistributed.
+
+Project screenshots show the Nexus interface with the attributed provider data. Retain this notice and the relevant credits when reusing them. The map screenshot shows World Bank WDI 2024 trade openness and Natural Earth geography. Code licensing does not relicense the underlying datasets.
+
 ### Dataflow status review · 20 December 2026
 
 The [official edition](https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html) links to the [OECD Data Explorer](https://data-explorer.oecd.org/?bp=true&pg=0&snb=2+&tm=%22(TIVA)+2026+edition%22). Its three published selections correspond to OECD.STI.PIE version 1.2 MAINLV, MAINSH and EXGRVA in the pinned queries. All three structures contain both `isFinal=true` and `NonProductionDataflow=true`. The [.Stat Suite](https://siscc.org/stat-suite/) maintainers describe this annotation as having no meaning in the suite in [issue 555, item 7, SDMXRI-2702](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-core-sdmxri-nsi-ws/-/issues/555). [Issue 547](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-core-sdmxri-nsi-ws/-/issues/547) documents service-added annotations.

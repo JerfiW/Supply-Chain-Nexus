@@ -1,3 +1,9 @@
+# 0.1.0 · 21 December 2026
+
+- Added keyboard and touch guides for the map, profiles, products, value added and scenarios.
+- Added a separate 2024 OECD TiVA view of six manufacturing industries across 83 economies. Direct intermediate purchases remain outside coverage.
+- Updated the README, map screenshot, credits and reproduction instructions. Existing observations are unchanged.
+
 # Phases 7 and 8 · 20 December 2026
 
 - Open the unselected global map at the project root. Use the Nexus home link from any section. Added the creator credit, full navigation labels, responsive header and public release tests.

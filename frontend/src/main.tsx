@@ -17,6 +17,7 @@ import {
   type Direction,
   type Metric,
 } from './economics'
+import Guide from './Guide'
 import Panel from './Panel'
 import { rank } from './profile'
 import Profile from './Country'
@@ -83,7 +84,7 @@ function Methods({ back }: { back: () => void }) {
           </li>
           <li>
             <strong>OECD TiVA 2026</strong> · 1995–2024 · retrieved {snapshot.tiva.retrieved}.
-            Modelled industry estimates. Named origins cover 2024 only.
+            Modelled industry estimates. Named origins cover 2024 only. The industry links view uses a separate 2024 extract retrieved 2026-12-21.
           </li>
         </ul>
         <p>
@@ -151,7 +152,9 @@ function Methods({ back }: { back: () => void }) {
           OECD TiVA 2026
         </a>{' '}
         input-output estimates for 1995–2024. Its industries cover goods and services. They do not
-        identify HS products. Neither view predicts GDP or welfare losses. Keep OECD credits with
+        identify HS products. The industry links view uses a separate 2024 selection of OECD’s EXGRVA estimates
+        by origin and exporting industry. These measure value embodied in exports across production stages.
+        They cannot tell you how much one factory buys directly from another. Neither view predicts GDP or welfare losses. Keep OECD credits with
         derivatives and require downstream acknowledgement. See the{' '}
         <a href="https://www.oecd.org/en/about/terms-conditions.html">OECD data terms</a>.
       </p>
@@ -718,6 +721,7 @@ function App() {
                 {bac && provisional && ' · 2024 provisional'}
                 {!entry && !geo && !loading && ' · Select an economy to explore'}
               </div>
+              <Guide topic="map" />
             </div>
             <World
               selected={entry}

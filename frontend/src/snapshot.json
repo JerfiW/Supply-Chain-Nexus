@@ -4,6 +4,7 @@
     "updated": "2026-01-30"
   },
   "files": {
+    "industry/index.json": "50de4d5e3d70780c747d5a907afa635b6e70b395e1aa808ed1909b9c6116a028",
     "manifest.json": "3dc59307a8e3386df752f79b59ae1df98816ccd476499cbae6d220282b9a7c94",
     "products/index.json": "5a6e2fc054bbc79dbe912081005f6304cfdce484a6e91032bf8051de42ef212d",
     "tiva/index.json": "e0b3ad3948559a54ac67d8df894c79b1b604b36a57cfc79ec217330fe54cf7bd"

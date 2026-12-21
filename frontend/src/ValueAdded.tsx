@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useFile, release } from './data'
+import Guide from './Guide'
+import Industry from './Industry'
 import { Chart } from './History'
 import { download } from './profile'
 import type { Entry } from './geography'
@@ -42,6 +44,7 @@ export default function ValueAdded({
   entries: Entry[]
   choose: (name: string) => void
 }) {
+  const [links, showLinks] = useState(false)
   const [year, setYear] = useState(2024)
   const [act, setAct] = useState('_T')
   const [field, select] = useState(4)
@@ -51,7 +54,7 @@ export default function ValueAdded({
   const meta = index.data
   const path = 'tiva/' + code + '.json'
   const hashes = useMemo(() => ({ files: { [path]: meta?.files[code] ?? '' } }), [path, meta, code])
-  const data = useFile(meta?.files[code] ? path : '', report, attempt, hashes)
+  const data = useFile(!links && meta?.files[code] ? path : '', report, attempt, hashes)
   const rows = data.data?.series[act]
   const origins = data.data?.origins[act]
   const current = rows?.[year - 1995]
@@ -70,12 +73,17 @@ export default function ValueAdded({
         including services. BACI records direct gross merchandise trade. HS products and ISIC industries
         are different classifications. These figures cannot be added together.
       </p>
+      <Guide topic="tiva" />
+      <div className="profileTabs">
+        <button aria-pressed={!links} onClick={()=>showLinks(false)}>Value added over time</button>
+        <button aria-pressed={links} onClick={()=>showLinks(true)}>Industry links · 2024</button>
+      </div>
       {meta && (
         <div className="tradeTitle">
           <label>
-            Economy
+            {links ? "Exporting economy" : "Economy"}
             <select
-              aria-label="TiVA economy"
+              aria-label={links ? 'Exporting economy' : 'TiVA economy'}
               value={meta.areas[code] ? code : ''}
               onChange={(e) => choose(entries.find((a) => tivaKey(a) === e.target.value)!.name)}
             >
@@ -91,7 +99,7 @@ export default function ValueAdded({
                 ))}
             </select>
           </label>
-          <label>
+          {!links && <><label>
             Industry · ISIC Rev. 4
             <select aria-label="TiVA industry" value={act} onChange={(e) => setAct(e.target.value)}>
               {['_T', ...Object.keys(meta.activities).filter((k) => k !== '_T')].map((k) => (
@@ -108,10 +116,10 @@ export default function ValueAdded({
                 <option key={y}>{y}</option>
               ))}
             </select>
-          </label>
+          </label></>}
         </div>
       )}
-      {index.error || data.error ? (
+      {links && meta?.areas[code] ? <Industry key={code} code={code} areas={meta.areas}/> : index.error || data.error ? (
         <div role="alert">
           OECD snapshot unavailable. <button onClick={() => retry(attempt + 1)}>Retry</button>
         </div>
@@ -309,13 +317,13 @@ export default function ValueAdded({
           </section>
         </>
       )}
-      <p className="profileFoot">
+      {!links && <p className="profileFoot">
         OECD (2026), <a href={url}>Trade in Value Added, 2026 edition</a> · OECD Data Explorer ·
         retrieved {meta?.retrieved}. Nexus selection of 10 overlapping activities. Retain acknowledgement
         downstream. <a href="https://www.oecd.org/en/about/terms-conditions.html">OECD terms</a> ·{' '}
         <a href="data/tiva/index.json">Query details</a>. Estimates cannot identify individual firms,
         factories or exact product chains, or predict disruption or GDP losses.
-      </p>
+      </p>}
     </main>
   )
 }

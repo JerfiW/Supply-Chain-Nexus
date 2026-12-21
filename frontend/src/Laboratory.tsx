@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import Guide from './Guide'
 import { release, useFile } from './data'
 import { catalog, ProductPicker, readIndex } from './Strategy'
 import { baskets, classification, members, scopeLabel } from './commodities'
@@ -277,6 +278,7 @@ function Workspace(
           </button>
         </div>
       </div>
+      <Guide topic="lab" />
       <span role="status">
         {copied === key
           ? 'Scenario link copied.'

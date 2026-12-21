@@ -2,6 +2,15 @@
 
 The founder authorised publication of Phases 1–6. The original Phase 6 checkpoint ac45932 is retained locally. See [deployment](DEPLOYMENT.md), [rights review](../DATA_LICENSES.md), [roadmap](ROADMAP.md) and [historical audit](AUDIT.md).
 
+## Phase 9 · steps 9.1 and 9.2 only
+
+Base fdc3d21 on main. Founder authorised the guides, public presentation and first industry view. This release adds a distinct OECD selection. Existing economic files and approval requirements are unchanged.
+
+- The [OECD investigation](DATA_SOURCES.md#industry-links-and-icio--2026-edition) confirmed regular ICIO layout and coverage from the workbook. Archive access returned 403. Trade in Value Added → Industry links uses 2024 EXGRVA industry origins from OECD SDMX. Direct input purchases remain unavailable. No propagation model is included.
+- All 245,016 foreign cells matched the provider rows independently. For example China C26 contributed USD 356.852 million to Germany C29 exports. Germany C29 contributed to China C26 exports in the amount of USD 168.956 million. Three CSVs of 91,105,097 bytes stay local. The 84 new browser files total 3,102,971 bytes.
+- Local checks passed with 68 regular Python tests plus the independent industry audit, 24 frontend tests, a production build and all 43 Edge journeys on the repository subpath. New checks include guides, keyboard return, touch emulation, industry direction, integrity retry and automated accessibility scans. No physical phone or accessibility certification claim. Optional globe chunk advisory remains.
+- The [update procedure](DEPLOYMENT.md#industry-links) is manual for these records. First unattended execution and production revision receipt remain unverified. 9.3 is deferred. Direct intermediate use would require an approved table download and separate validation.
+
 ## Phase 7 rollout and Phase 8 review
 
 The founder authorised rollout from ff62740 on codex/phase-7. The reviewed branch codex/phase-8 builds on that checkpoint. Public main and the prior Pages deployment were aeac41d before rollout. No new data has been approved. The clean home, keyboard-accessible logo, founder credit and longer navigation labels are covered in [release checks](../frontend/release.spec.ts). See [presentation](PORTFOLIO.md) and [review workflow](UPDATES.md).

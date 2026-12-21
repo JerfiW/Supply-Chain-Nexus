@@ -203,8 +203,8 @@ Objective: Make Nexus professionally presentable and publicly accessible.
 Expected result: A public, functional and professionally documented open-source geopolitical intelligence website.
 ### Phase 9 — Advanced geopolitical intelligence
 Objective: Expand Nexus into a sophisticated quantitative international political economy research platform.
-- [ ] 9.1 Investigate OECD input-output data.
-- [ ] 9.2 Integrate international industry relationships.
+- [x] 9.1 Investigate OECD input-output data. [Regular and extended ICIO 2026, access and rights](DATA_SOURCES.md#industry-links-and-icio--2026-edition).
+- [x] 9.2 Integrate international industry relationships. The verified first scope is 2024 OECD TiVA industry-to-industry origins for 83 economies and six manufacturing industries. The regular ICIO archive returned HTTP 403. Direct intermediate purchases remain a separate open extension, without any claim to have integrated the Z matrix.
 - [ ] 9.3 Model indirect economic exposure.
 - [ ] 9.4 Develop cascading economic disruption models.
 - [ ] 9.5 Introduce uncertainty analysis.

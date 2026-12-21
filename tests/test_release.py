@@ -19,6 +19,8 @@ def test_public_source_boundary():
     files = {"manifest.json", *meta["files"], "products/index.json", "tiva/index.json"}
     files.update("products/" + h + ".bin" for h in products["files"])
     files.update("tiva/" + k + ".json" for k in tiva["files"])
+    files.add("industry/index.json")
+    files.update(json.loads((DATA/"industry/index.json").read_bytes())["files"])
     assert files == {p.relative_to(DATA).as_posix() for p in DATA.rglob("*") if p.is_file()}
     assert all(f.endswith((".json", ".bin")) for f in files)
 

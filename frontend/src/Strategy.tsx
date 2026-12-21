@@ -1,4 +1,5 @@
 ﻿import { useEffect, useMemo, useState } from 'react'
+import Guide from './Guide'
 import { checkedBytes, release, useFile, usePeriod } from './data'
 import { type Direction, type Manifest } from './economics'
 import type { Entry } from './geography'
@@ -131,6 +132,7 @@ function Explorer({
           </button>
         )}
       </div>
+      <Guide topic="products" />
       <ProductPicker {...{ index, dict, product, extra, set }} />
       <h2>{scope}</h2>
       <p>

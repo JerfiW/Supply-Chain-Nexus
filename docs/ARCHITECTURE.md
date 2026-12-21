@@ -2,7 +2,7 @@
 
 ## Release boundary
 
-Pages builds only the reviewed Git snapshot. The scheduled job validates isolated API and BACI candidates. Public WDI observations, economy names and credits come from DataBank bulk CSV via pipeline/public_wdi.py. Exact replay checks equality. Phase 7 also accepts revised observations against the same reviewed schema and stages an isolated replacement. A bundled frontend/src/snapshot.json pins the manifest and both secondary indexes. The client verifies SHA-256 with Web Crypto when available. The three dates in the freshness panel describe collection of the included release. No live requests to GitHub or data providers are required. The browser uses static relative URLs, with no provider credentials or runtime data calls to providers. See [deployment and refresh](DEPLOYMENT.md).
+Pages builds only the reviewed Git snapshot. The scheduled job validates isolated API and BACI candidates. Public WDI observations, economy names and credits come from DataBank bulk CSV via pipeline/public_wdi.py. Exact replay checks equality. Phase 7 also accepts revised observations against the same reviewed schema and stages an isolated replacement. A bundled frontend/src/snapshot.json pins the manifest and the product, TiVA and industry indexes. The client verifies SHA-256 with Web Crypto when available. The source dates in the freshness panel describe collection of the included release. No live requests to GitHub or data providers are required. The browser uses static relative URLs, with no provider credentials or runtime data calls to providers. See [deployment and refresh](DEPLOYMENT.md).
 
 ## Offline pipeline
 
@@ -102,3 +102,9 @@ The lab adds no dataset, network service or dependency. The top-level applicatio
 ### Phase 6 local measurements
 
 The final TypeScript and Vite build is 109,347,409 bytes, up 32,391 bytes from Phase 5. The 1,391 data files (107,269,268 bytes) matched the Phase 5 Git objects byte for byte. In a local Edge preview under /Supply-Chain-Nexus/ the first 850760 result appeared 419 ms after opening Scenarios from the explorer. The dictionary, product index and 8507.bin had 477,557 encoded body bytes combined. Changing assumptions and year did not request another heading. A follow-up switch to batteries and then a union with clean energy took 338 ms across both changes on this machine. Changing the code set can request the same heading again. The union involved four distinct headings. These timings do not measure remote performance.
+
+## Reading guides and industry links
+
+Five contextual guides use native modal dialogs with a visible close control and keyboard focus return. They introduce the existing measures and leave the analytical state untouched.
+
+The Industry links tab in Trade in Value Added mounts a separate view. It fetches the hash-pinned industry/index.json and one exporter JSON via useFile. Keys run from exporting activity to foreign origin economy to origin activity. Changing the source or either activity reads the same file. Changing exporter loads a new partition. Shared TiVA names are verified during generation. Industry data is excluded from scenario calculations, BACI partitions and the automatic TiVA candidate process. No browser requests go to OECD. The total is 3,102,971 bytes for 84 files. The largest exporter file is 39,326 bytes.

@@ -153,3 +153,11 @@ The [archive check](../tests/scenario_audit.py) reads the original CEPII records
 | Assumed recovery, USD | 1,878,548,920.50 | 263,927,945.20 |
 | Remaining shortfall, USD | 4,383,280,814.50 | 791,783,835.60 |
 | Share of period reference | 19.15% | 3.81% |
+
+## Industry links · 2024
+
+Choose **Trade in Value Added → Industry links**. The destination of the arrow is an exporting industry, not the final customer. For example, in 2024 OECD attributed USD 356.852 million of the value in German motor vehicle exports to the Chinese computer, electronic and optical industry. Reversing both industries and economies gives USD 168.956 million. These are separate OECD EXGRVA estimates. They can include indirect contributions through other industries and countries.
+
+For a fixed exporting economy, exporting industry and origin industry, order the 82 foreign origin economies by the published amount. Display the five largest and show the selected origin separately even outside the five. Positive bars divide by the largest positive estimate. Preserve signed entries and reported zeroes at published precision. A negative estimate does not reverse the direction. Unavailable observations cannot be treated as zero. Incomplete source grids fail validation.
+
+The original TiVA origin series spans **all** activities at origin. The six manufacturing sectors here are a subset. Their sum cannot reproduce the whole. Value can recur in different economies’ exports. Never add these estimates to BACI merchandise trade, use them as direct input purchases or propagate a simulated shock through them. See [coverage and sources](DATA_SOURCES.md#industry-links-and-icio--2026-edition).

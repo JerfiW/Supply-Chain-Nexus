@@ -22,3 +22,7 @@ The [operating guide](UPDATES.md) includes the source audit, cold checks, manual
 - **TiVA**. Refresh separately using the documented six OECD requests and source audit. Review the edition, licences, industry labels, units, countries and observation flags before replacing the layer and its pin.
 
 Use fresh staging directories. Exact replay of historical inputs requires the corresponding archives, since sources can revise the content at the same URL. A clean checkout can build the complete site without fetching them.
+
+## Industry links
+
+Publish the 2024 industry selection only with explicit review. The quarterly workflow covers the previous TiVA selection. It does not refresh these files. [Rebuild offline or fetch a candidate](DATA_SOURCES.md#reproduce-industry-links), inspect label and vintage compatibility with TiVA, attribution, exact coverage and signed values against source rows. Review related changes together when the edition changes. Stage the full industry directory and its index digest in frontend/src/snapshot.json. Run the release checks including guidance.spec.ts, build and compare public/data with dist/data. Use the manual Pages path. Roll back data and pin together through a reviewed commit. Never deploy a partial archive.

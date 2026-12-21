@@ -1,0 +1,47 @@
+.guideLink {
+  color: var(--accent);
+  font-size: 14px;
+  text-align: left;
+  min-height: 40px;
+  padding: 5px 0;
+  text-decoration: underline;
+  text-decoration-color: #397570;
+  text-underline-offset: 4px;
+  pointer-events: auto;
+}
+.guideLink:hover { text-decoration-color: currentColor; }
+.guideDialog {
+  pointer-events: auto;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid #385064;
+  border-radius: 14px;
+  width: min(550px, 93vw);
+  max-height: 82dvh;
+  padding: 0 22px 22px;
+  overscroll-behavior: contain;
+}
+.guideDialog::backdrop { background: #030a13ba; }
+.guideDialog .between {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  border-bottom: 1px solid var(--edge);
+  padding: 14px 0;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.guideDialog .between h2 { font-size: 19px; max-width: none; }
+.guideDialog button { color: var(--accent); min-height: 42px; padding: 6px 9px; }
+.guideDialog h3 { font-size: 15px; margin: 16px 0 4px; }
+.guideDialog p { font-size: 15px; color: #cedce8; line-height: 1.5; margin: 0; }
+.industryPick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,230px),1fr)); gap: 12px; margin-block: 16px; }
+.industryPick select { width: 100%; min-width: 0; }
+.industryPick label { min-width: 0; display: grid; gap: 5px; }
+.industryCard strong { color: var(--accent); }
+.industryCard .barLine { display: block; height: 4px; margin-top: 4px; background: var(--accent); }
+.industryCard table { table-layout: fixed; }
+.industryCard th { overflow-wrap: anywhere; }
+.industryCard td { text-align: right; }
+.industryCard th:last-child { width: 42%; text-align: right; }
+.industryCard .industryResult { font-size: 18px; margin-block: 14px; color: var(--text); }

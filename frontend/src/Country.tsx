@@ -1,4 +1,5 @@
 ﻿import { useEffect, useRef, useState } from 'react'
+import Guide from './Guide'
 import { usePeriod } from './data'
 import { compact, exact, format, type Direction, type Manifest, type Period } from './economics'
 import type { Entry } from './geography'
@@ -181,6 +182,7 @@ export default function Profile({
           </label>
         )}
       </div>
+      <Guide topic="profile" />
       {!code ? (
         <p>No matching economy in this snapshot. Search for another economy above.</p>
       ) : (
