@@ -2,14 +2,22 @@
 
 The founder authorised publication of Phases 1–6. The original Phase 6 checkpoint ac45932 is retained locally. See [deployment](DEPLOYMENT.md), [rights review](../DATA_LICENSES.md), [roadmap](ROADMAP.md) and [historical audit](AUDIT.md).
 
-## Phase 9 · steps 9.1 and 9.2 only
+## Phase 9.3 · foreign exposure in exports
+
+[Open the worked example](https://jerfiw.github.io/Supply-Chain-Nexus/?view=tiva&area=Germany&lens=exposure&exportIndustry=C29&origin=CHN&originIndustry=C26) · [measure definitions](METHODOLOGY.md#foreign-exposure-in-exports--2024). This authorised scope adds a 2024 accounting view to Trade in Value Added and Industry links. Compare 82 foreign origins for each of 83 exporters and inspect six manufacturing industries. Both the all-activity figure and the industry breakdown can include indirect contributions. They cannot be added or interpreted as a forecast. The amount originating indirectly alone is unavailable.
+
+- Local production build passed with the existing optional globe size advisory. 68 Python and 27 frontend tests passed. The three explicit OECD checks matched the original files, including the 245,016 detailed cells, and independently reproduced the German example, a negative estimate for France and a zero denominator for Brunei.
+- All 46 local Edge journeys passed, including the Pages subpath, keyboard and touch-emulated controls, automated accessibility scans, shareable links, CSV checks and recovery from a corrupt file. Inspected widths down to 320 CSS pixels. No physical-device or accessibility certification claim.
+- No public data, workflows or provider access rules changed. The [two TiVA extracts](DEPLOYMENT.md#exposure-release-check) require joint verification before another pairing. ICIO Z remains unavailable. The [official access review](DATA_SOURCES.md#phase-93-source-verification--21-december-2026) identified a request route, with no email sent. 9.4 remains future research.
+
+## Earlier Phase 9 · steps 9.1 and 9.2
 
 Base fdc3d21 on main. Founder authorised the guides, public presentation and first industry view. This release adds a distinct OECD selection. Existing economic files and approval requirements are unchanged.
 
 - The [OECD investigation](DATA_SOURCES.md#industry-links-and-icio--2026-edition) confirmed regular ICIO layout and coverage from the workbook. Archive access returned 403. Trade in Value Added → Industry links uses 2024 EXGRVA industry origins from OECD SDMX. Direct input purchases remain unavailable. No propagation model is included.
 - All 245,016 foreign cells matched the provider rows independently. For example China C26 contributed USD 356.852 million to Germany C29 exports. Germany C29 contributed USD 168.956 million to China C26 exports. Three CSVs of 91,105,097 bytes stay local. The 84 new browser files total 3,102,971 bytes.
 - Local checks passed with 68 regular Python tests plus the independent industry audit, 24 frontend tests, a production build and all 43 Edge journeys on the repository subpath. New checks include guides, keyboard return, touch emulation, industry direction, integrity retry and automated accessibility scans. No physical phone or accessibility certification claim. Optional globe chunk advisory remains.
-- The [update procedure](DEPLOYMENT.md#industry-links) is manual for these records. First unattended execution and production revision receipt remain unverified. 9.3 is deferred. Direct intermediate use would require an approved table download and separate validation.
+- The [update procedure](DEPLOYMENT.md#industry-links) is manual for these records. First unattended execution and production revision receipt remain unverified. At that release, 9.3 was deferred. Direct intermediate use would require an approved table download and separate validation.
 
 ### Hosted release verification · 21 December 2026
 

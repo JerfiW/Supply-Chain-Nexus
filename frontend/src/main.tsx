@@ -28,6 +28,7 @@ import './profile.css'
 import './strategy.css'
 import Strategy, { type Filters } from './Strategy'
 import ValueAdded from './ValueAdded'
+import { readLens } from './exposure'
 import { baskets } from './commodities'
 import { decode, encode, example, type Scenario } from './scenarios'
 import Laboratory from './Laboratory'
@@ -154,7 +155,8 @@ function Methods({ back }: { back: () => void }) {
         input-output estimates for 1995–2024. Its industries cover goods and services. They do not
         identify HS products. The industry links view uses a separate 2024 selection of OECD’s EXGRVA estimates
         by origin and exporting industry. These measure value embodied in exports across production stages.
-        They cannot tell you how much one factory buys directly from another. Neither view predicts GDP or welfare losses. Keep OECD credits with
+        Foreign exposure compares each origin with the exporting industry's gross exports to the world.
+        These estimates include indirect contributions. They cannot tell you how much one factory buys directly from another. Neither view predicts GDP or welfare losses. Keep OECD credits with
         derivatives and require downstream acknowledgement. See the{' '}
         <a href="https://www.oecd.org/en/about/terms-conditions.html">OECD data terms</a>.
       </p>
@@ -194,6 +196,7 @@ function App() {
   const [section, setSection] = useState(
     ['supply', 'tiva', 'lab'].includes(get('view')) ? get('view') : '',
   )
+  const [lens, setLens] = useState(() => readLens(initial))
   const [lab, setLab] = useState(initial.get('case') ?? (section === 'lab' ? encode(example) : ''))
   const [saved, setSaved] = useState(get('pin'))
   const [notice, setNotice] = useState('')
@@ -424,6 +427,14 @@ function App() {
       if (benchmark) params.set('vs', benchmark)
     }
     if (section) params.set('view', section)
+    if (section === 'tiva' && lens.tab !== 'history') {
+      params.set('lens', lens.tab)
+      params.set('exportIndustry', lens.exporter)
+      params.set('originIndustry', lens.source)
+      if (lens.origin) params.set('origin', lens.origin)
+      if (lens.industryOnly) params.set('rankBy', 'industry')
+      if (lens.limit !== 5) params.set('origins', String(lens.limit))
+    }
     if (section === 'lab') {
       params.set('case', lab)
       if (saved) params.set('pin', saved)
@@ -457,6 +468,7 @@ function App() {
     observation,
     benchmark,
     section,
+    lens,
     filters,
     lab,
     saved,
@@ -564,7 +576,7 @@ function App() {
               profile={openProfile}
             />
           ) : (
-            <ValueAdded entry={entry} entries={entries} choose={choose} />
+            <ValueAdded entry={entry} entries={entries} choose={choose} lens={lens} update={setLens} />
           )
         ) : (
           <main>

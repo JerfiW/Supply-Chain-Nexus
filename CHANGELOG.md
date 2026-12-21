@@ -1,3 +1,8 @@
+# Phase 9.3 · 21 December 2026
+
+- Added a 2024 foreign exposure view inside Trade in Value Added with comparable gross-export shares, foreign origin rankings, industry detail, shareable selections and an attributed CSV.
+- Reused both reviewed OECD TiVA extracts without changing the underlying data. Full ICIO access and shock modelling remain open.
+
 # 0.1.0 · 21 December 2026
 
 - Added keyboard and touch guides for the map, profiles, products, value added and scenarios.

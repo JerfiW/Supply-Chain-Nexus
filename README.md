@@ -32,6 +32,8 @@ Choose **Trade in Value Added** for [OECD TiVA 2026](https://www.oecd.org/en/top
 
 Within [Trade in Value Added](https://jerfiw.github.io/Supply-Chain-Nexus/?view=tiva&area=Germany), choose **Industry links · 2024**. Compare six manufacturing industries across 83 economies. This separate OECD TiVA selection (accessed 21 December 2026) traces the origin of value embodied in exports. It includes indirect contributions. Direct industry purchases and cascading disruption effects cannot be inferred.
 
+Try [Foreign exposure · 2024](https://jerfiw.github.io/Supply-Chain-Nexus/?view=tiva&area=Germany&lens=exposure&exportIndustry=C29&origin=CHN&originIndustry=C26) under **Trade in Value Added**. Choose an exporting economy and industry to see how much export value came from abroad. Compare up to 82 foreign economies, select one to inspect six industries, and download a CSV with definitions. Percentages use the exporting industry's total gross exports. Each economy's all-industry value already includes its six detailed contributions. These estimates include indirect contributions and cannot tell you how much trade would be lost. [Worked example](docs/METHODOLOGY.md#foreign-exposure-in-exports--2024).
+
 Open **Scenario Laboratory** or select **Simulate this trade** in Supply chains. Try a supplier restriction, reduced foreign demand or a bilateral disruption. Set severity, recovery and duration, inspect the map, pin a comparison or download the results. These [hypothetical calculations](docs/METHODOLOGY.md#scenario-laboratory--direct-accounting-model-1) use historical BACI merchandise values and hold other trade relationships fixed.
 
 ![Direct exposure illustration using China’s 2024 sales of lithium-ion accumulators to Germany](docs/scenario-lab.png)

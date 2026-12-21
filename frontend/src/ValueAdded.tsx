@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useFile, release } from './data'
 import Guide from './Guide'
 import Industry from './Industry'
+import { sectors, type Lens, type Report } from './exposure'
 import { Chart } from './History'
 import { download } from './profile'
 import type { Entry } from './geography'
@@ -14,7 +15,6 @@ type Index = {
   retrieved: string
   measures: string[]
 }
-type Report = { series: Record<string, number[][]>; origins: Record<string, Record<string, number>> }
 const metadata = (x: unknown) => x as Index
 const report = (x: unknown) => x as Report
 const years = Array.from({ length: 30 }, (_, i) => 1995 + i)
@@ -39,14 +39,23 @@ export default function ValueAdded({
   entry,
   entries,
   choose,
+  lens,
+  update,
 }: {
+  lens: Lens
+  update: (lens: Lens) => void
   entry?: Entry
   entries: Entry[]
   choose: (name: string) => void
 }) {
-  const [links, showLinks] = useState(false)
+  const links = lens.tab !== 'history'
+  const exposure = lens.tab === 'exposure'
   const [year, setYear] = useState(2024)
   const [act, setAct] = useState('_T')
+  function switchTab(tab: Lens['tab']) {
+    const exporter = !links && Object.hasOwn(sectors, act) ? act : lens.exporter
+    update({ ...lens, tab, exporter })
+  }
   const [field, select] = useState(4)
   const [attempt, retry] = useState(0)
   const code = tivaKey(entry)
@@ -54,7 +63,7 @@ export default function ValueAdded({
   const meta = index.data
   const path = 'tiva/' + code + '.json'
   const hashes = useMemo(() => ({ files: { [path]: meta?.files[code] ?? '' } }), [path, meta, code])
-  const data = useFile(!links && meta?.files[code] ? path : '', report, attempt, hashes)
+  const data = useFile((!links || exposure) && meta?.files[code] ? path : '', report, attempt, hashes)
   const rows = data.data?.series[act]
   const origins = data.data?.origins[act]
   const current = rows?.[year - 1995]
@@ -75,8 +84,9 @@ export default function ValueAdded({
       </p>
       <Guide topic="tiva" />
       <div className="profileTabs">
-        <button aria-pressed={!links} onClick={()=>showLinks(false)}>Value added over time</button>
-        <button aria-pressed={links} onClick={()=>showLinks(true)}>Industry links · 2024</button>
+        <button aria-pressed={!links} onClick={()=>switchTab('history')}>Value added over time</button>
+        <button aria-pressed={lens.tab === 'links'} onClick={()=>switchTab('links')}>Industry links · 2024</button>
+        <button aria-pressed={exposure} onClick={()=>switchTab('exposure')}>Foreign exposure · 2024</button>
       </div>
       {meta && (
         <div className="tradeTitle">
@@ -119,7 +129,9 @@ export default function ValueAdded({
           </label></>}
         </div>
       )}
-      {links && meta?.areas[code] ? <Industry key={code} code={code} areas={meta.areas}/> : index.error || data.error ? (
+      {links && meta?.areas[code] && !data.error ? (
+        <Industry key={code} code={code} areas={meta.areas} lens={lens} update={update} totals={data.data} />
+      ) : index.error || data.error ? (
         <div role="alert">
           OECD snapshot unavailable. <button onClick={() => retry(attempt + 1)}>Retry</button>
         </div>

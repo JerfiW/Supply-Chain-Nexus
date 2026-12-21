@@ -161,3 +161,19 @@ Choose **Trade in Value Added → Industry links**. The destination of the arrow
 For a fixed exporting economy, exporting industry and origin industry, order the 82 foreign origin economies by the published amount. Display the five largest and show the selected origin separately even outside the five. Positive bars divide by the largest positive estimate. Preserve signed entries and reported zeroes at published precision. A negative estimate does not reverse the direction. Unavailable observations cannot be treated as zero. Incomplete source grids fail validation.
 
 The original TiVA origin series spans **all** activities at origin. The six manufacturing sectors here are a subset. Their sum cannot reproduce the whole. Value can recur in different economies’ exports. Never add these estimates to BACI merchandise trade, use them as direct input purchases or propagate a simulated shock through them. See [coverage and sources](DATA_SOURCES.md#industry-links-and-icio--2026-edition).
+
+## Foreign exposure in exports · 2024
+
+How much of the value of an industry's exports to the world was created abroad, and where? The unit is one exporting economy, one ISIC Rev. 4 industry and one calendar year. The [OECD TiVA 2026 guide](https://webfs-sti.oecd.org/files/STI-PIE/TIVA/2026/TiVA_2026_Indicators_Guide.pdf) describes foreign content in §§5.8–5.9 and the origin breakdown in §7.1 (EXGR_BSCI in the guide, EXGRVA in SDMX). Use the [pinned original and industry selections](DATA_SOURCES.md#industry-links-and-icio--2026-edition) from the same edition and year. Estimates include indirect contributions through intermediate producers. They cannot isolate only the indirect portion, identify direct intermediate purchases (the ICIO Z matrix) or predict what would disappear in a disruption.
+
+| Question | 2024 numerator, million current USD | Percentage of gross exports |
+|---|---|---|
+| How much value came from all foreign sources? | MAINLV EXGR_FVA, world counterpart | OECD MAINSH EXGR_FVA in PT_EXGR, using the same industry's world gross exports (MAINLV EXGR). Use the published share to avoid rounding the inputs again. |
+| How much came from one foreign economy across all its industries? | EXGRVA with source activity _T | Nexus calculates 100 × EXGRVA / EXGR. |
+| How much came from one industry in that economy? | EXGRVA with that specific source activity | Same calculation, same EXGR. |
+
+Every share uses the selected **exporting** industry's gross exports, including domestic content. Neither total foreign content nor the sum of visible origins is the denominator. The all-industry origin already contains its industry contributions. Never add the rows across views, add the same value across exporters, or combine them with BACI. The six industry choices cover only part of production. The 82 foreign origins exclude the exporter and regional residuals. Use OECD's published foreign total, which has broader coverage. Domestic content returning via another economy is still domestic by origin.
+
+Display signed values without clipping. Zero can reflect rounding. Missing amounts remain unavailable. Suppress ratios with missing, zero or negative gross exports. Flag negative or above-total estimates for inspection. Rank available amounts from largest to smallest, breaking ties by code. Bars scale positive values to the largest in their own table. CSV blanks denote unavailable values. This accounting view models neither shock propagation nor substitution, inventories, geopolitical leverage or losses of output.
+
+For German motor vehicle exports (C29), EXGR was 192,002.779 million USD. China across all source industries contributed 4,811.433 million (2.506%). Chinese electronics, computer and optical products (C26) contributed 356.852 million (0.186%), already included in that 2.506%.

@@ -69,7 +69,7 @@ try {
 }
 ```
 
-For a release check in a fresh PowerShell window inside frontend, set `$env:NEXUS_LIVE = '1'` and run `npm.cmd run e2e`. This runs only release.spec.ts against the public site. Set `$env:NEXUS_CHROME = '1'` for Chrome. Close that shell before local tests. The release journeys exercise the unselected root, saved links, keyboard home navigation, layout, attribution and downloads without writing to the site.
+For a release check in a fresh PowerShell window inside frontend, set `$env:NEXUS_LIVE = '1'` and run `npm.cmd run e2e`. This runs the release, guidance and exposure journeys against the public site. Deliberate file corruption is local only. Set `$env:NEXUS_CHROME = '1'` for Chrome. Close that shell before local tests. The release journeys exercise the unselected root, saved links, keyboard home navigation, layout, attribution and downloads without writing to the site.
 
 The test server uses 127.0.0.1 port 5174. Leave that port free. The globe test needs WebGL in Edge. The app can fall back to the flat map on unsupported machines. Vite reports a size advisory for the optional MapLibre bundle, which is lazy-loaded. The accessibility checks exercise selected WCAG A/AA rules with axe at two widths. This is not a full conformance assessment.
 
@@ -130,3 +130,15 @@ Use the complete test and production preview commands above. The extra raw-data 
 ```
 
 For the review1 download set NEXUS_RAW to data/processed/review1/raw for that test and clear it afterward. A fresh checkout can run the app and the regular suites without the raw archive. In case of a failed product request, retry. For a persistent digest mismatch check the release pins and directory, then rebuild. Do not disable verification or replace missing flows with zeros.
+
+### Verify exposure against retained OECD records
+
+Set TIVA_RAW to the original MAINLV, MAINSH and EXGRVA capture directory and NEXUS_INDUSTRY_RAW to the separate three industry CSVs. The explicit industry audit now requires both captures. From the root run
+
+```powershell
+$env:TIVA_RAW = 'data/raw/phase5'
+$env:NEXUS_INDUSTRY_RAW = 'data/raw/icio9'
+.venv\Scripts\python -m pytest -q tests/tiva_audit.py tests/industry_audit.py
+```
+
+These independent checks include decimal calculations on the provider CSVs. Regular tests run offline without the captures. See frontend/src/exposure.test.js for derived shares and invalid inputs and frontend/exposure.spec.ts for browser checks.

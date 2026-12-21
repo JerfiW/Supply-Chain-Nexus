@@ -44,6 +44,7 @@ const guides = {
       ['What does an export contain?', 'Imagine an exported machine worth $100. If $30 of its value was created abroad, its foreign share is 30%. Gross trade counts the whole $100. Value added measures the contribution at each stage, such as wages and profits.'],
       ['Follow the value', 'Choose an economy and industry to see how much value came from home and abroad. Foreign final demand includes purchases for use or investment abroad, even when the value passed through another economy first.'],
       ['Industry links', 'Choose two industries to trace where value in exports originated. The origin can be several stages upstream. These estimates cannot identify individual suppliers.'],
+      ['Foreign exposure', 'For 2024, compare the value created in other economies with the full value of one industry’s exports. Choose an origin to look inside it. The industry rows are already included in the total. Exposure cannot tell you how much trade would be lost.'],
     ],
   },
   lab: {

@@ -26,3 +26,7 @@ Use fresh staging directories. Exact replay of historical inputs requires the co
 ## Industry links
 
 Publish the 2024 industry selection only with explicit review. The quarterly workflow covers the previous TiVA selection. It does not refresh these files. [Rebuild offline or fetch a candidate](DATA_SOURCES.md#reproduce-industry-links), inspect label and vintage compatibility with TiVA, attribution, exact coverage and signed values against source rows. Review related changes together when the edition changes. Stage the full industry directory and its index digest in frontend/src/snapshot.json. Run the release checks including guidance.spec.ts, build and compare public/data with dist/data. Use the manual Pages path. Roll back data and pin together through a reviewed commit. Never deploy a partial archive.
+
+## Exposure release check
+
+Before approving any TiVA change, check the year, measure order, multiplier, economy crosswalk, origin activities and mutual compatibility of both extracts. The existing quarterly check excludes the detailed origin files. Follow the [source audit](DEVELOPMENT.md#verify-exposure-against-retained-oecd-records), stage the paired index digests in frontend/src/exposure.ts only after the reconciliation, and run unit and production browser tests. A changed digest blocks the calculation. Treat this as a coordinated manual release when pairing changes, outside the single-source receipt route. Keep the prior verified pair available for rollback. No automatic economic data publication.
