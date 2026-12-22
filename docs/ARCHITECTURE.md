@@ -120,3 +120,9 @@ The TiVA page shares the economy, industry pair and origin with Industry links. 
 The lazy BlocView uses the existing directory, World map and globe, annual graph, checked product loader and CSV encoder. The annual seller and buyer keys establish eligibility independent of product observations. All merchandise uses flows-YYYY.json directly. Product mode loads the checked dictionary, index and chosen four-digit partitions, pools a set of codes and selects the same year for both groups. Results are keyed to the selection and retry number. Invalid or missing files block calculations. No new economic files, storage service or workflow permissions are needed.
 
 [blocs.ts](../frontend/src/blocs.ts) pools both directions separately and collects internal sales only from exporters. [Methods](METHODOLOGY.md#economic-blocs) describe the denominators. The query uses view=blocs, bloc and optional against (fixed keys or custom: followed by comma-separated economy codes), sy, side, optional hs and union and focus=b for the second map. The area field selects a map feature independently of membership. Returning within the app preserves both rosters. The URL carries public selections only. Preserve the CSV to retain a result across future data releases.
+
+## Country reports and usage
+
+Briefing.tsx is lazy loaded from the profile. briefModel.ts produces a single ordered set of rows for the preview, browser print and CSV. The brief query encodes section flags, peer, HS selection, optional second group, activity and scenario opt-in. The case parameter is included only for an opted-in scenario. Index hashes and selected year guard the product, TiVA and scenario inputs. Failed inputs block exports until resolved. Native browser printing adds no dependency.
+
+usage.tsx counts changes to allowlisted React view labels and recovery table openings after opt-in. No history interception or third-party script. See [privacy](PRIVACY.md).

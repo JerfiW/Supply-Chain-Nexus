@@ -1,4 +1,14 @@
-﻿# Handover · 21 December 2026
+﻿# Handover · 22 December 2026
+
+## Maintenance release · 9.12 and limited 9.5
+
+Country profiles generate [briefings](METHODOLOGY.md#country-briefings). Scenario Laboratory includes [recovery sensitivity](METHODOLOGY.md#recovery-sensitivity). Full ICIO, propagation and other advanced modelling remain open. No reviewed data changes. Human approval remains required.
+
+Local production build passed with the existing bundle size advisories. 71 Python tests, three additional OECD/BACI source checks, 39 frontend tests and 55 local Edge application journeys passed. The isolated blocked-transport analytics test passed separately after fixing its entry point. A4 and Letter PDF proofs, desktop and mobile emulation, accessibility checks and CSV were reviewed. No physical device or printer tested. WDI bulk matched Germany's 2024 GDP of USD 4,748,338,173,578.124 and zero growth. For 850760 the original BACI China-to-Germany amount of USD 12,523,659,470 gives a hypothetical USD 4,383,280,814.50 shortfall at 50% severity and 30% recovery over 12 months.
+
+GitHub alerts were empty at review. npm audit and PyPI checks on nine pins found no active matches. Workflow syntax passed. The build uses static CSP and no-referrer metadata and skips npm installation scripts in quality and Pages jobs.
+
+**Analytics inactive.** No account created or credentials supplied. Owner must review [privacy](PRIVACY.md), configure an individual free Hobby website, set the public UMAMI_WEBSITE_ID repository variable and redeploy per [instructions](DEPLOYMENT.md#optional-analytics). Verify privacy and incoming events separately. Without setup no tracking runs. Existing source schedules and review rules are unchanged.
 
 The founder authorised publication of Phases 1–6. The original Phase 6 checkpoint ac45932 is retained locally. See [deployment](DEPLOYMENT.md), [rights review](../DATA_LICENSES.md), [roadmap](ROADMAP.md) and [historical audit](AUDIT.md).
 

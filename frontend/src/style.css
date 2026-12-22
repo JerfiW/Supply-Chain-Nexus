@@ -819,3 +819,7 @@ article .kicker {
     max-height: 550px;
   }
 }
+#root:has(.privacy[open]) {height:auto;min-height:100dvh}
+.founder .privacy summary {display:inline-block}
+.founder .privacy {display:inline-block;margin-right:20px}
+.founder .privacy[open] {display:block}

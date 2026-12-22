@@ -42,7 +42,7 @@ jobs:
       - name: Test, build and compare the browser data
         working-directory: frontend
         run: |
-          npm ci --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
           npm test
           npm run build
           diff -qr public/data dist/data

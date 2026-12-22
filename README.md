@@ -62,3 +62,9 @@ Open the local URL Vite prints. See [development](docs/DEVELOPMENT.md) for Pytho
 [Data update process](docs/UPDATES.md) · [Deployment](docs/DEPLOYMENT.md) · [Audit and coverage](docs/AUDIT.md) · [Roadmap](docs/ROADMAP.md) · [Sources and coverage](docs/DATA_SOURCES.md) · [Methods](docs/METHODOLOGY.md) · [Contributing](CONTRIBUTING.md)
 
 Code is [MIT licensed](LICENSE). See [data terms](DATA_LICENSES.md).
+
+## Briefings, sensitivity and privacy
+
+Open a **Full country profile → Create briefing** or [try Germany in 2024](https://jerfiw.github.io/Supply-Chain-Nexus/?area=Germany&profile=1&observation=2024&brief=1). Choose sections and **Print / Save PDF**, CSV or a link. For a hypothetical case open the affected profile from Scenario Laboratory and tick Lab scenario.
+
+In [Scenario Laboratory](https://jerfiw.github.io/Supply-Chain-Nexus/?view=lab), expand **Recovery sensitivity** to compare hypothetical rates and download the table. All other settings stay fixed. These are accounting examples. [Methods](docs/METHODOLOGY.md) · [Privacy and optional analytics](docs/PRIVACY.md).

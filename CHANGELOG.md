@@ -1,3 +1,9 @@
+# 22 December 2026
+
+- Added selectable country briefings, print styles, CSV and replay links.
+- Added recovery sensitivity and a dedicated CSV in Scenario Laboratory.
+- Restricted script sources, outbound requests and referrers, hardened npm installs and prepared disabled-by-default opt-in Umami measurement.
+
 # Phase 9.9 · 21 December 2026
 
 - Added Economic blocs with five fixed rosters, custom membership, two-group comparisons, internal sales, external partner rankings, maps, links and CSV downloads.

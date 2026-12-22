@@ -20,6 +20,7 @@ import History from './History'
 import Trade from './Trade'
 
 type Props = {
+  createReport: () => void
   entry: Entry
   entries: Entry[]
   meta: Manifest
@@ -91,6 +92,7 @@ function Concentration({ data, year, codes, names, side }: Comparison & { side: 
 const tabs = ['Overview', 'Trading partners', 'Product mix']
 const headlines: Field[] = ['gdpUsd', 'population', 'gdpPerCapitaUsd', 'growthPct']
 export default function Profile({
+  createReport,
   entry,
   entries,
   meta,
@@ -148,6 +150,7 @@ export default function Profile({
             </button>
           )}
           <button onClick={() => research('tiva')}>Trade in Value Added ↗</button>
+          {code && <button className="action" onClick={createReport}>Create briefing</button>}
         </div>
         <div className="identity">
           <div className="kicker">Country intelligence{code ? ' / ' + code : ''}</div>

@@ -4,7 +4,18 @@ import { World } from './World'
 import { baciLabel } from './Panel'
 import { compact, exact, type Value } from './economics'
 import { baskets } from './commodities'
-import { modes, sideOf, type Amounts, type Report, type Row, type Scenario } from './scenarios'
+import { download } from './profile'
+import { feature } from './usage'
+import {
+  sensitivity,
+  encode,
+  modes,
+  sideOf,
+  type Amounts,
+  type Report,
+  type Row,
+  type Scenario,
+} from './scenarios'
 
 type Names = Context['names']
 type Props = { s: Scenario; result: Report; names: Names }
@@ -41,6 +52,7 @@ const metrics = [
 ] as const
 export function Results({ s, result: r, names }: Props) {
   const side = sideOf(s)
+  const rates = sensitivity(s, r.annual, r.total)
   const n = r.rows.filter((row) => row.total === null).length
   const absent = r.rows.reduce(
     (x, row) => x + row.partners.filter((k) => k !== row.code).length - row.links,
@@ -90,6 +102,76 @@ export function Results({ s, result: r, names }: Props) {
         Reference includes all recorded partners, including residuals.{' '}
         {s.months < 12 && 'Both annual values are scaled by ' + s.months + '/12.'}
       </p>
+      <details
+        className="sensitivity"
+        onToggle={(e) => {
+          if (e.currentTarget.open) feature('recovery-table')
+        }}
+      >
+        <summary>Recovery sensitivity</summary>
+        <p>
+          {route(s, names)} · {baciLabel(s.year)} ·{' '}
+          {[s.product, s.extra]
+            .filter(Boolean)
+            .map((k) => baskets[k]?.title ?? 'HS22 ' + k)
+            .join(' + ')}{' '}
+          · {s.severity}% severity · {s.months} months
+        </p>
+        <p>
+          Keep the shock fixed. Direct shortfall equals disrupted trade × (1 − recovery fraction).
+          The last column uses all relevant period {side}. These are hypothetical assumptions, not
+          probabilities or forecasts of economic losses.
+        </p>
+        <table aria-label="Recovery sensitivity">
+          <thead>
+            <tr>
+              <th>Recovery</th>
+              <th>Shortfall USD</th>
+              <th>% of total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rates.map((x) => (
+              <tr key={x.recovery}>
+                <th scope="row">
+                  {x.recovery}%{x.recovery === s.recovery ? ' · selected' : ''}
+                </th>
+                <td>{money(x.net)}</td>
+                <td>{pct(x.percent)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <button
+          className="action"
+          onClick={() =>
+            download('recovery-' + s.year, [
+              [
+                'Source',
+                'Selected scenario',
+                'Flow',
+                'Hypothetical recovery %',
+                'Period reference USD',
+                'Gross disruption USD',
+                'Direct shortfall USD',
+                '% of reference',
+              ],
+              ...rates.map((x) => [
+                baciLabel(s.year) + ' HS22 V202601 updated 2026-01-30',
+                encode(s),
+                route(s, names),
+                x.recovery,
+                x.reference,
+                x.gross,
+                x.net,
+                x.percent,
+              ]),
+            ])
+          }
+        >
+          Download sensitivity CSV ↓
+        </button>
+      </details>
       {(n > 0 || absent > 0) && (
         <p className="caution">
           {n} without a reference total · {absent} selected links without records. Sums use

@@ -11,3 +11,9 @@ We focus on the current public site and the latest code on `main`, including the
 Maintainers should review the report privately, confirm the scope, test a fix and coordinate disclosure with the reporter. A suspected data integrity incident should pause publication of the affected snapshot until reviewed. Follow the [deployment and rollback guide](docs/DEPLOYMENT.md).
 
 For ordinary data corrections, documentation suggestions and bugs without security implications, follow [Contributing](CONTRIBUTING.md).
+
+## Operational safeguards
+
+Pages supplies static HTML. Its early meta Content Security Policy limits scripts and workers to this origin, denies objects, base URL changes and forms, and limits connections to this origin and the Umami collection endpoint. Inline styles remain necessary for charts and map layout. The no-referrer policy limits link leakage. Same-origin content still needs trust, including other projects on this user domain. Meta CSP cannot set [frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors). No custom HTTP headers or clickjacking protection are assumed.
+
+Application checks and Pages disable npm install scripts. Review changes to lockfiles and explicit test/build commands, which still execute code. Keep PR jobs read-only without secrets, pinned action revisions and separate main-only deployment privileges. Analytics uses a public ID only. See [privacy](docs/PRIVACY.md).

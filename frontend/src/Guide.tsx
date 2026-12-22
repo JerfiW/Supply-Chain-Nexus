@@ -25,6 +25,7 @@ const guides = {
     title: 'How to compare economies',
     items: [
       ['Compare like with like', 'Choose the observation year and a second economy. Use the trend chart to check other years. A gap means the figure is missing. Trading partners shows who supplies imports and who buys exports.'],
+      ['Save a briefing', 'Select Create briefing to preview the current economy and year. Choose sections, then print, save as PDF or download CSV. To include a hypothetical scenario, open the affected country profile from the lab and opt in.'],
       ...ratios, shares, ...concentration, years,
     ],
   },

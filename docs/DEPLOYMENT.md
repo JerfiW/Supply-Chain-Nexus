@@ -40,3 +40,11 @@ GitHub manages CodeQL default setup separately for Actions, Python and JavaScrip
 Keep GitHub Actions tokens read-only by default and keep PR approval by Actions disabled. Only the Pages deployment job in the repository workflows needs Pages and identity-token write access. Keep its environment scoped to main. Review the [security policy](../SECURITY.md) for private reports. Run actionlint after workflow edits.
 
 The [public wiki](https://github.com/JerfiW/Supply-Chain-Nexus/wiki) has a separate Git history at `https://github.com/JerfiW/Supply-Chain-Nexus.wiki.git`. Keep its guides aligned with released features and link back to versioned methods here. Wiki edits cannot deploy the application.
+
+## Optional analytics
+
+Leave the repository variable unset for disabled analytics. Complete the [privacy review](PRIVACY.md) first. The owner alone can create a free [Umami Cloud](https://cloud.umami.is/) Hobby account, add jerfiw.github.io under Websites, and copy the **Website ID** (public UUID). Use a personal website, no team, no share URL, no public boards. Verify the dashboard is inaccessible when signed out. Do not use a token, password, billing details or a trial.
+
+In GitHub Settings → Secrets and variables → Actions → Variables add repository variable UMAMI_WEBSITE_ID. Dispatch Publish reviewed Nexus snapshot on verified main. This exposes only that public ID to the Vite build. To disable, remove the variable and dispatch again. Never deploy an unreviewed economic revision.
+
+Visit the clean site in a normal browser. Inspect Network for zero gateway requests before consent. Opt in from the footer, visit each main tool, open Recovery sensitivity and stop. Confirm one synthetic path per view transition and one recovery-table event with no actual URL or referrer. Check dashboard date, visitor estimates, country and event receipt. No new events after withdrawal. Check quota periodically. A blocked gateway should leave the application functional.

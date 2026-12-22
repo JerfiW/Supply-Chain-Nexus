@@ -291,3 +291,7 @@ export function reportRows(s: Scenario, result: Report, label: string) {
       .map((r) => line('Outside selection, hypothetical only', r, r.code, r.partners)),
   ]
 }
+export function sensitivity(s: Scenario, annual: Value, total: Value) {
+  return [...new Set([0, 25, 50, 75, 100, s.recovery])].sort((a,b)=>a-b)
+    .map(recovery => ({recovery, ...account(annual, total, {...s, recovery})}))
+}

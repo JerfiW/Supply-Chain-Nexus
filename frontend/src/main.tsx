@@ -1,4 +1,5 @@
 ﻿import { lazy, Suspense, useEffect, useState } from 'react'
+import { Privacy } from './usage'
 import { createRoot } from 'react-dom/client'
 import snapshot from './snapshot.json'
 import { usePeriod, useSnapshot } from './data'
@@ -37,6 +38,10 @@ import './laboratory.css'
 import { defaults, readChoice, writeChoice } from './blocs'
 const Blocs = lazy(() => import('./BlocView').catch(() => ({
   default: () => <main><div role="alert">Could not load economic blocs.{' '}
+    <button onClick={() => location.reload()}>Reload</button></div></main>,
+})))
+const Briefing = lazy(() => import('./Briefing').catch(() => ({
+  default: () => <main><div role="alert">Briefing unavailable.{' '}
     <button onClick={() => location.reload()}>Reload</button></div></main>,
 })))
 const initial = new URLSearchParams(location.search)
@@ -234,6 +239,10 @@ function App() {
   const [observation, setObservation] = useState(
     Number.isInteger(py) && py >= 1960 && py <= 2025 ? py : year,
   )
+  const [brief, setBrief] = useState(() => {
+    if (!profile || section || !get('brief')) return ''
+    return get('area') && py >= 1960 && py <= 2025 && Number.isInteger(py) ? get('brief') : 'invalid'
+  })
   const [benchmark, setBenchmark] = useState(get('vs'))
   const [base, setBase] = useState(
     initialYear(+get('base')) && get('base') !== get('year') ? +get('base') : 0,
@@ -367,6 +376,7 @@ function App() {
     setLines(true)
   }
   function openSection(view: string) {
+    setBrief('')
     setSection(view)
     showMethods(false)
     showProfile(false)
@@ -401,6 +411,7 @@ function App() {
     setBenchmark('')
   }
   function backToMap() {
+    setBrief('')
     setSection('')
     showMethods(false)
     showProfile(false)
@@ -419,6 +430,7 @@ function App() {
       } else updateCase({ ...s, targets: [selected], all: false })
       return
     }
+    if (profile && name !== area) setBrief('')
     if (profile && entries.find((e) => e.name === area)?.code === benchmark) setBenchmark('')
     select(area)
     showMethods(false)
@@ -438,6 +450,10 @@ function App() {
       params.set('profile', '1')
       params.set('observation', String(observation))
       if (benchmark) params.set('vs', benchmark)
+      if (brief) {
+        params.set('brief', brief)
+        if (brief.endsWith('~1') && lab) params.set('case', lab)
+      }
     }
     if (section) params.set('view', section)
     if (section === 'blocs') writeChoice(params, bloc)
@@ -481,6 +497,7 @@ function App() {
     profile,
     observation,
     benchmark,
+    brief,
     section,
     bloc,
     lens,
@@ -615,7 +632,21 @@ function App() {
         profile &&
         !methods &&
         (meta && entry && refs.data ? (
-          <Profile
+          brief && entry.code ? (
+            <Suspense fallback={<main role="status">Preparing briefing…</main>}>
+              <Briefing
+                code={entry.code}
+                meta={meta}
+                names={names}
+                year={observation}
+                setYear={setObservation}
+                config={brief}
+                update={setBrief}
+                lab={lab}
+              />
+            </Suspense>
+          ) : <Profile
+            createReport={() => setBrief('1')}
             meta={meta}
             entry={entry}
             entries={entries}
@@ -848,7 +879,7 @@ function App() {
           )}
         </div>
       </main>
-      <footer className="founder">Created by Jerfi Wigley</footer>
+      <footer className="founder"><Privacy view={methods ? "methods" : section || (profile ? (brief ? "briefing" : "profile") : "explorer")} /><span>Created by Jerfi Wigley</span></footer>
     </>
   )
 }

@@ -208,14 +208,14 @@ Objective: Expand Nexus into a sophisticated quantitative international politica
 - [x] 9.3 Model indirect economic exposure. [2024 TiVA accounting view](METHODOLOGY.md#foreign-exposure-in-exports--2024) compares foreign value embodied in exports across 83 economies and six industries, including indirect contributions. Separating only indirect paths, measuring direct purchases and modelling losses remain outside this verified scope.
   - [Published on Pages](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/50739208976) and verified on the public site in Chrome and Edge. See [current checks](STATUS.md) for release and repository maintenance evidence.
 - [ ] 9.4 Develop cascading economic disruption models.
-- [ ] 9.5 Introduce uncertainty analysis.
+- [x] 9.5 First scope · [Recovery sensitivity](METHODOLOGY.md#recovery-sensitivity) under fixed historical assumptions. Wider uncertainty analysis, calibrated ranges and probabilities remain open.
 - [ ] 9.6 Investigate Monte Carlo simulation.
 - [ ] 9.7 Develop trade diversion models.
 - [ ] 9.8 Introduce tariff elasticity modelling.
 - [x] 9.9 Develop custom economic blocs. [Verified first scope](METHODOLOGY.md#economic-blocs) uses recorded 2022–2024 BACI merchandise trade, five fixed rosters and custom groups, internal flows, external partner shares and HHI, two-group comparisons, maps, links and CSV. Year-varying rosters and bloc simulations remain outside scope. Selected before 9.4 by the founder.
 - [ ] 9.10 Develop historical geopolitical replay.
 - [ ] 9.11 Introduce statistical anomaly detection.
-- [ ] 9.12 Develop automated country reports.
+- [x] 9.12 [Country briefings](METHODOLOGY.md#country-briefings) · single economy with optional sections, print / browser PDF, CSV and replay link. Multi-country reports remain outside scope.
 - [ ] 9.13 Investigate a validated Strategic Dependency Index.
 - [ ] 9.14 Develop reproducible academic case studies.
 - [ ] 9.15 Publish policy research supported by Nexus.

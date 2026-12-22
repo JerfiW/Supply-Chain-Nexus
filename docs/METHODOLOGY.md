@@ -201,3 +201,13 @@ Verify annual coverage first. An unsupported member blocks results until removed
 For the EU 27, the original provisional BACI file gives USD 3,774,172,205,849 among members, USD 2,772,488,831,078 of external imports and USD 2,651,291,149,215 of external exports. China supplied USD 611,725,505,996, or 22.064% of external imports. Supplier HHI was 0.0829. For lithium-ion accumulators (850760), China's USD 24,915,345,180 divided by USD 28,812,978,598 gives 86.473%. This measures trade concentration. It cannot establish substitutability, cascading effects or economic losses.
 
 With the original archive in data/raw, run `.venv\Scripts\python -m pytest tests/bloc_audit.py`. It checks the archive hash, excludes obsolete codebook rows (including historical Germany and Belgium-Luxembourg), reads the original export and import identifiers and converts thousands of USD with decimal arithmetic. Browser tests compare these reference figures to the displayed amounts and download.
+
+## Recovery sensitivity
+
+For the current scenario use the same affected annual amount, period reference, direction, product union, severity and duration as the main calculation. Repeat the direct model at 0%, 25%, 50%, 75%, 100% and the selected recovery, removing duplicates. Net = affected annual USD × months/12 × severity fraction × (1 − recovery fraction). The percentage divides by the same period reference. Unavailable flows remain unavailable even at full recovery. No probabilities, confidence intervals, forecasts or indirect effects. The separate CSV includes the encoded selected scenario and each tested rate.
+
+## Country briefings
+
+The selected profile year controls all sections. WDI covers 1960–2025 with gaps. History shows up to five years of goods-and-services openness. BACI 2022–2024 (2024 provisional) ranks the top three partners plus an optional named partner and computes HHI across all recorded partners including S19. The optional product or union shows the leading partner per direction with its own denominator. OECD TiVA 2026 covers 1995–2024 for 83 economies and ten activity choices. Use MAINLV exports and domestic and foreign content in current USD millions and MAINSH foreign content share only with positive gross exports. Keep model estimates separate from gross merchandise.
+
+Opt into a current lab case only for a matching year and affected reporter. Show that country's row only, including the corresponding buyer row in bilateral cases. Include the original case in the shared link. UTC generation day is separate from observation dates. Missing amounts stay unavailable or blank. Links replay the selections against the then-current approved snapshot. Archive the PDF and CSV to retain figures. Browser settings affect pagination.

@@ -8,15 +8,15 @@ import { download } from './profile'
 import type { Entry } from './geography'
 import type { Value } from './economics'
 
-type Index = {
+export type TivaIndex = {
   areas: Record<string, string>
   activities: Record<string, string>
   files: Record<string, string>
   retrieved: string
   measures: string[]
 }
-const metadata = (x: unknown) => x as Index
-const report = (x: unknown) => x as Report
+export const metadata = (x: unknown) => x as TivaIndex
+export const report = (x: unknown) => x as Report
 const years = Array.from({ length: 30 }, (_, i) => 1995 + i)
 const fields = [
   'Gross exports',

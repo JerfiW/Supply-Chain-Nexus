@@ -329,3 +329,9 @@ nav {
     margin-top: 10px;
   }
 }
+.sensitivity {margin-top:14px}
+.sensitivity summary,.privacy summary {color:var(--accent);cursor:pointer;padding:6px 0}
+.sensitivity table {table-layout:fixed;overflow-wrap:anywhere}
+.privacy {text-align:left;max-width:800px;margin:auto}
+.privacy button {border:1px solid var(--accent);margin:6px;color:var(--text)}
+.privacy p {font-size:14px;line-height:1.5}

@@ -39,8 +39,10 @@ jobs:
           package-manager-cache: false
       - name: Test and build the pinned public files
         working-directory: frontend
+        env:
+          VITE_UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
         run: |
-          npm ci --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
           npm test
           npm run build
           diff -qr public/data dist/data

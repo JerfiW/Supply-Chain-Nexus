@@ -34,3 +34,13 @@ def test_quality_checks_cover_pull_requests_without_deployment():
     assert "secrets" not in source and "deploy-pages" not in source
     for check in ("python -m pytest", "npm test", "npm run build", "diff -qr public/data dist/data"):
         assert check in source
+
+def test_public_build_restricts_scripts_and_credentials():
+    for name in ("quality", "pages"):
+        source = (WORKFLOWS / f"{name}.yml").read_text(encoding="utf-8")
+        assert "npm ci --ignore-scripts" in source
+        assert "secrets." not in source
+    page = Path("frontend/index.html").read_text(encoding="utf-8")
+    for policy in ("script-src 'self';", "base-uri 'none'", "object-src 'none'", "no-referrer"):
+        assert policy in page
+    assert '<script src="http' not in page
