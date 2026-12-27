@@ -175,3 +175,20 @@ test('globe remains selected while inspecting a profile', async ({ page }) => {
   await button(page, '← Back to map').click()
   await expect(page.locator('.maplibregl-canvas')).toBeVisible()
 })
+
+test('profile placeholders track the real directory request', async ({ page }) => {
+  let release!: () => void
+  const ready = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/economies.json', async route => {
+    await ready
+    await route.continue()
+  })
+  await page.goto(root + '?area=Germany&profile=1')
+  try {
+    await expect(page.locator('.dataSkeleton')).toContainText('Loading profile')
+  } finally {
+    release()
+  }
+  await expect(page.locator('.highlights')).toBeVisible()
+  await expect(page.locator('.dataSkeleton')).toHaveCount(0)
+})

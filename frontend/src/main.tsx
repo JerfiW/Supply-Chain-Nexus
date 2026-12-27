@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useLayoutEffect, useRef, useEffect, useState } from 'react'
 import { Privacy } from './usage'
 import { createRoot } from 'react-dom/client'
 import snapshot from './snapshot.json'
@@ -209,9 +209,30 @@ function Methods({ back }: { back: () => void }) {
   )
 }
 
+function Agent() {
+  return (
+    <main className="agentPage">
+      <article>
+        <strong>Separate paid AI agent skill</strong>
+        <h1>Nexus Trade Analyst</h1>
+        <p>Compare suppliers across countries or economic blocs and explore how much trade
+          would remain uncovered after a hypothetical disruption.</p>
+        <h2>What you can ask</h2>
+        <p>Which economies relied most on one supplier for battery imports?
+          How would their shortfalls compare if half of those imports were disrupted?</p>
+        <p>The skill runs Python scripts with historical CEPII BACI data for 2022–2024
+          (2024 provisional). It covers all merchandise totals and 17 selected product codes
+          across batteries, chips and minerals. Scenarios are hypothetical, not forecasts.</p>
+        <a href="https://www.agensi.io/skills/nexus-global-trade-supply-chain-risk-analyst" rel="noreferrer">View the agent on Agensi ↗</a>
+        <p>Supply Chain Nexus remains free. You can use every tool here without buying the skill.</p>
+      </article>
+    </main>
+  )
+}
+
 function App() {
   const [section, setSection] = useState(
-    ['supply', 'tiva', 'lab', 'blocs'].includes(get('view')) ? get('view') : '',
+    ['supply', 'tiva', 'lab', 'blocs', 'agent'].includes(get('view')) ? get('view') : '',
   )
   const [bloc, setBloc] = useState(() => readChoice(initial))
   const [lens, setLens] = useState(() => readLens(initial))
@@ -231,10 +252,29 @@ function App() {
     side: get('side') === 'exports' && get('tab') !== '2' ? 'exports' : 'imports',
   })
   const [methods, showMethods] = useState(false)
+  const [profile, showProfile] = useState(get('profile') === '1')
+  const tools = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const nav = tools.current!
+    const active = nav.querySelector<HTMLElement>('button[aria-pressed="true"]')
+    const line = nav.querySelector<HTMLElement>('.toolLine')!
+    line.hidden = !active
+    if (!active) return
+    const align = () => {
+      line.style.width = active.offsetWidth + 'px'
+      line.style.transform = 'translate(' + active.offsetLeft + 'px,' +
+        (active.offsetTop + active.offsetHeight - 2) + 'px)'
+    }
+    align()
+    const observer = new ResizeObserver(align)
+    observer.observe(nav)
+    nav.querySelectorAll('button').forEach(button => observer.observe(button))
+    return () => observer.disconnect()
+  }, [methods, section, profile])
   const [attempt, retry] = useState(0)
   const [metric, setMetric] = useState<Metric>(start)
   const [year, setYear] = useState(initialYear(+get('year')) ? +get('year') : 2024)
-  const [profile, showProfile] = useState(get('profile') === '1')
+
   const py = +get('observation')
   const [observation, setObservation] = useState(
     Number.isInteger(py) && py >= 1960 && py <= 2025 ? py : year,
@@ -523,7 +563,7 @@ function App() {
           </svg>
           NEXUS
         </a>
-        <nav aria-label="Nexus tools">
+        <nav ref={tools} aria-label="Nexus tools">
           <button aria-pressed={!methods && !profile && !section} onClick={backToMap}>
             Global explorer
           </button>
@@ -545,6 +585,10 @@ function App() {
           <button aria-pressed={methods} onClick={() => showMethods(true)}>
             Methodology
           </button>
+          <button aria-pressed={!methods && section === 'agent'} onClick={() => openSection('agent')}>
+            Trade Analyst Agent
+          </button>
+          <span className="toolLine" aria-hidden="true" />
         </nav>
         <Search
           entries={entries}
@@ -554,9 +598,10 @@ function App() {
           }}
         />
       </header>
+      {!methods && section === 'agent' && <Agent />}
       {methods && <Methods back={profile || section ? () => showMethods(false) : backToMap} />}
       {!methods &&
-        section &&
+        section && section !== 'agent' &&
         (refs.error || manifest.error ? (
           <main>
             <div role="alert">
@@ -679,7 +724,7 @@ function App() {
         ) : (
           <main>
             {refs.loading || manifest.loading ? (
-              <p role="status">Loading profile…</p>
+              <p className="dataSkeleton" role="status">Loading profile…</p>
             ) : (
               <div role="alert">
                 Profile unavailable. <button onClick={() => retry(attempt + 1)}>Retry</button>

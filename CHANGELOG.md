@@ -1,3 +1,7 @@
+# 27 December 2026
+
+- Added a Trade Analyst Agent tab, responsive navigation underline, profile loading placeholders and reduced-motion-aware feedback for disruption and recovery.
+
 # 22 December 2026
 
 - Added selectable country briefings, print styles, CSV and replay links.

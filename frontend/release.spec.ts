@@ -149,3 +149,34 @@ for (const width of [1440, 375]) {
     expect(errors).toEqual([])
   })
 }
+
+for (const width of [375, 1536]) {
+  test('agent navigation and slider feedback ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    await page.goto(root)
+    const agent = page.getByRole('button', { name: 'Trade Analyst Agent' })
+    await agent.press('Enter')
+    await expect(page).toHaveURL(/view=agent/)
+    await page.reload()
+    await expect(page.getByRole('link', { name: /View the agent/ })).toHaveAttribute('href',
+      'https://www.agensi.io/skills/nexus-global-trade-supply-chain-risk-analyst')
+    await expect(page.locator('.agentPage')).toContainText('remains free')
+    await expect.poll(() => page.evaluate(() => {
+      const line = document.querySelector('.toolLine')!.getBoundingClientRect()
+      const tab = document.querySelector('nav [aria-pressed=true]')!.getBoundingClientRect()
+      return Math.abs(line.bottom-tab.bottom) + Math.abs(line.left-tab.left)
+    })).toBeLessThan(2)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    const audit = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa']).analyze()
+    expect(audit.violations.map(v => v.id)).toEqual([])
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.getByRole('button', {name:'Scenario Laboratory',exact:true}).click()
+    await expect(page.locator('.toolLine')).toHaveCSS('transition-duration','0s')
+    for (const name of ['Disruption severity','Assumed recovery']) {
+      const slider = page.getByRole('slider', { name })
+      await slider.press('End')
+      await expect(slider).toHaveAttribute('aria-valuetext','100%')
+      await expect(page.locator('.labSlider').filter({has:slider}).locator('b')).toHaveCSS('animation-name','none')
+    }
+  })
+}

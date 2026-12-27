@@ -5,7 +5,7 @@ nav {
   gap: clamp(10px, 1.2vw, 22px);
   white-space: nowrap;
 }
-@media (max-width: 1360px) {
+@media (max-width: 1510px) {
   header {
     flex-wrap: wrap;
     padding: 10px 4vw;
@@ -21,7 +21,7 @@ nav {
     padding: 6px 0;
   }
 }
-@media (max-width: 780px) {
+@media (max-width: 975px) {
   nav {
     display: flex;
     flex-wrap: wrap;
@@ -335,3 +335,59 @@ nav {
 .privacy {text-align:left;max-width:800px;margin:auto}
 .privacy button {border:1px solid var(--accent);margin:6px;color:var(--text)}
 .privacy p {font-size:14px;line-height:1.5}
+
+nav { position: relative }
+nav button[aria-pressed='true'] { border-bottom-color: transparent }
+.toolLine {
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+@media (max-width: 975px) {
+  nav button:nth-child(n + 4) { flex-basis: 22%; min-height: 42px }
+}
+.agentPage { overflow: auto; padding: clamp(16px, 5vw, 72px) 5vw }
+.agentPage article {
+  width: min(100%, 710px);
+  margin: auto;
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: linear-gradient(132deg, #142a3b, var(--panel) 68%);
+}
+.agentPage strong { color: var(--accent) }
+.agentPage h1 { margin: 8px 0; font-size: clamp(26px,4vw,38px) }
+.agentPage h2 { font-size: 18px; margin-top: 24px }
+.agentPage p { margin-top: 12px; line-height: 1.6 }
+.agentPage p:last-child { color: var(--mute) }
+.agentPage a {
+  display: inline-block;
+  margin-top: 24px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 650;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+}
+.agentPage a:hover { text-decoration: underline }
+.dataSkeleton { padding: 12px; color: var(--mute) }
+.dataSkeleton::after {
+  content: '';
+  display: block;
+  height: 90px;
+  margin-top: 12px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(90deg,var(--edge) 0 31%,transparent 31% 34%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toolLine { transition: transform 170ms ease-out, width 170ms ease-out }
+  .dataSkeleton::after { animation: breathe 1s ease-in-out infinite alternate }
+  .highlights { animation: revealCards 160ms ease-out }
+  .labValue { animation: valueTick 150ms ease-out }
+}
+@keyframes breathe { from { opacity: .45 } to { opacity: .85 } }
+@keyframes revealCards { from { opacity: .45; transform: translateY(3px) } }
+@keyframes valueTick { from { color: var(--text); transform: scale(1.08) } }

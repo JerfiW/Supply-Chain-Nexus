@@ -131,3 +131,8 @@ Two-economy profiles use source keys and names, without flag artwork. Bilateral 
 
 Publication requires review. The API comparison remains confined to candidate checks. No source check can commit revised data. See [operating instructions](DEPLOYMENT.md). No paid infrastructure is required.
 Analytics maintenance release prepared for Pages. First visits get a visible choice. Both choices expire after 90 days. Withdrawal replaces prior consent. Historical counts predate this change. No economic data changes.
+
+## Interface maintenance · 27 December 2026
+
+The Trade Analyst Agent tab links to the separate paid skill on Agensi. Scope checked against the v1.0.0 delivery ZIP. No marketplace embed, new analytics events, economic data or approval changes. Profile placeholders use existing loading flags. The active underline, profile cards and scenario percentages respect reduced motion.
+Local checks passed on the production build and repository subpath. 71 Python tests, 40 frontend tests and 59 Edge journeys, including emulated mobile widths, keyboard, accessibility and delayed profile loading. Existing bundle size warnings remain.

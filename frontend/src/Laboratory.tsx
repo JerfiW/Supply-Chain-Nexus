@@ -170,7 +170,7 @@ function Slider({
     <label className="labSlider">
       <span className="between">
         {label}
-        <b>{text}</b>
+        <b key={months ? "months" : value} className={months ? undefined : "labValue"}>{text}</b>
       </span>
       <input
         type="range"

@@ -220,3 +220,5 @@ Objective: Expand Nexus into a sophisticated quantitative international politica
 - [ ] 9.14 Develop reproducible academic case studies.
 - [ ] 9.15 Publish policy research supported by Nexus.
 These are long-term research objectives. Evaluate feasibility and methodological validity before committing to each implementation.
+
+Interface maintenance · The separate paid agent link and motion preferences do not change the scope of the research milestones above.

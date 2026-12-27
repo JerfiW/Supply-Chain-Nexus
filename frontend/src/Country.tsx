@@ -214,7 +214,7 @@ export default function Profile({
                 World Bank WDI · {year} · Current USD ($) and people · Updated {meta.wdi.updated}
               </div>
               {loading ? (
-                <p role="status">Loading {year}…</p>
+                <p className="dataSkeleton" role="status">Loading {year}…</p>
               ) : errors.length ? (
                 <div role="alert">
                   Could not load {errors.join(', ')}{' '}
