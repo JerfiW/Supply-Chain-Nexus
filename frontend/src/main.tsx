@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Privacy } from './usage'
 import { createRoot } from 'react-dom/client'
 import snapshot from './snapshot.json'
@@ -879,7 +879,7 @@ function App() {
           )}
         </div>
       </main>
-      <footer className="founder"><Privacy view={methods ? "methods" : section || (profile ? (brief ? "briefing" : "profile") : "explorer")} /><span>Created by Jerfi Wigley</span></footer>
+      <footer className="founder"><Privacy view={methods ? "methods" : section || (profile ? (brief ? "briefing" : "profile") : "explorer")} /><a className="huntBadge" href="https://www.producthunt.com/products/supply-chain-nexus" target="_blank" rel="noopener noreferrer" aria-label="Supply Chain Nexus on Product Hunt (opens in a new tab)">Product Hunt ↗</a><span>Created by Jerfi Wigley</span></footer>
     </>
   )
 }

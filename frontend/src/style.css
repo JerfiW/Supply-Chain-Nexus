@@ -838,3 +838,6 @@ article .kicker {
   #root:has(.invitation){min-height:950px}
 }
 @media print {.invitation {display:none!important}}
+.founder .huntBadge {display:inline-block;padding:3px 9px;margin:2px 14px 2px 0;border:1px solid #fa9276;border-radius:6px;color:#ffb59e;font-weight:600;text-decoration:none}
+.founder .huntBadge:hover,.founder .huntBadge:focus-visible {text-decoration:underline}
+@media print {.founder .huntBadge {display:none}}
