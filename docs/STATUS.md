@@ -8,7 +8,7 @@ Local production build passed with the existing bundle size advisories. 71 Pytho
 
 GitHub alerts were empty at review. npm audit and PyPI checks on nine pins found no active matches. Workflow syntax passed. The build uses static CSP and no-referrer metadata and skips npm installation scripts in quality and Pages jobs.
 
-**Analytics inactive.** No account created or credentials supplied. Owner must review [privacy](PRIVACY.md), configure an individual free Hobby website, set the public UMAMI_WEBSITE_ID repository variable and redeploy per [instructions](DEPLOYMENT.md#optional-analytics). Verify privacy and incoming events separately. Without setup no tracking runs. Existing source schedules and review rules are unchanged.
+**Analytics active by opt-in · 22 December 2026.** [Manual Pages deployment](https://github.com/JerfiW/Supply-Chain-Nexus/actions/runs/51082591360) rebuilt bb794a7 with the verified public website ID. Chrome fresh tab started off. Umami showed no initial activity, then one view per eight sections and one recovery-table event. Explorer and supply remained at one each after withdrawal and revisiting both. No referrers or detailed selections seen. Website Share list empty. Evidence from source, live bundle and dashboard, without a Chrome wire capture. Edge WebDriver excluded. Unrelated browser message-channel errors appeared during testing, cause unconfirmed. No economic data or approval changes.
 
 The founder authorised publication of Phases 1–6. The original Phase 6 checkpoint ac45932 is retained locally. See [deployment](DEPLOYMENT.md), [rights review](../DATA_LICENSES.md), [roadmap](ROADMAP.md) and [historical audit](AUDIT.md).
 
@@ -130,3 +130,4 @@ Open **Scenario Laboratory** or **Simulate this trade** from Supply chains. Mode
 Two-economy profiles use source keys and names, without flag artwork. Bilateral exports divided by GDP remain deferred until customs and national reporting coverage can be justified. No WDI and BACI totals are combined in ratios. Broader bloc analysis, historical boundaries, physical phone testing, non-Chromium browsers and full accessibility verification remain outside the tested scope.
 
 Publication requires review. The API comparison remains confined to candidate checks. No source check can commit revised data. See [operating instructions](DEPLOYMENT.md). No paid infrastructure is required.
+Analytics maintenance release prepared for Pages. First visits get a visible choice. Both choices expire after 90 days. Withdrawal replaces prior consent. Historical counts predate this change. No economic data changes.

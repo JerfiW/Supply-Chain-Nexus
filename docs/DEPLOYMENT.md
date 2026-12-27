@@ -43,8 +43,11 @@ The [public wiki](https://github.com/JerfiW/Supply-Chain-Nexus/wiki) has a separ
 
 ## Optional analytics
 
+Production enabled by manual dispatch on 22 December 2026. See [verification](STATUS.md). The overview counts eight distinct section views in the test. Realtime also attributes the separate recovery-table event to lab, so two lab activities can represent one page view. Use an ordinary browser because WebDriver is excluded. Check website Edit → Share for an empty list.
+
 Leave the repository variable unset for disabled analytics. Complete the [privacy review](PRIVACY.md) first. The owner alone can create a free [Umami Cloud](https://cloud.umami.is/) Hobby account, add jerfiw.github.io under Websites, and copy the **Website ID** (public UUID). Use a personal website, no team, no share URL, no public boards. Verify the dashboard is inaccessible when signed out. Do not use a token, password, billing details or a trial.
 
 In GitHub Settings → Secrets and variables → Actions → Variables add repository variable UMAMI_WEBSITE_ID. Dispatch Publish reviewed Nexus snapshot on verified main. This exposes only that public ID to the Vite build. To disable, remove the variable and dispatch again. Never deploy an unreviewed economic revision.
 
 Visit the clean site in a normal browser. Inspect Network for zero gateway requests before consent. Opt in from the footer, visit each main tool, open Recovery sensitivity and stop. Confirm one synthetic path per view transition and one recovery-table event with no actual URL or referrer. Check dashboard date, visitor estimates, country and event receipt. No new events after withdrawal. Check quota periodically. A blocked gateway should leave the application functional.
+Use a clean profile for first-run checks. Verify both choices survive reload. Stop in the footer and confirm a second tab and subsequent reloads stay off. A privacy signal or blocked storage must prevent sends. Change the preference key before any material change in scope.

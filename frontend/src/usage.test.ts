@@ -48,3 +48,16 @@ test('only approved labels, no duplicates or extra fields, stop and blocked tran
     name: 'recovery-table',
   })
 })
+
+import { decode, lifetime } from './usage'
+test('both choices expire without renewal and invalid records fail closed', () => {
+  expect(lifetime).toBe(7776000000)
+  for (const allow of [true,false]) {
+    const raw = JSON.stringify({allow, until:lifetime})
+    expect(decode(raw,0)?.allow).toBe(allow)
+    expect(decode(raw,lifetime-1)?.allow).toBe(allow)
+    expect(decode(raw,lifetime)).toBeNull()
+    expect(decode(raw,-1)).toBeNull()
+  }
+  for(const raw of [null,'bad','{}','{"allow":"true","until":42}']) expect(decode(raw,0)).toBeNull()
+})
