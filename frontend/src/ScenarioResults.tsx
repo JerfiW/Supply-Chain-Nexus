@@ -19,7 +19,7 @@ import {
 
 type Names = Context['names']
 type Props = { s: Scenario; result: Report; names: Names }
-const money = (v: Value) => (v === null ? 'Unavailable' : v > 0 && v < 0.01 ? '<0.01' : exact(v))
+export const money = (v: Value) => (v === null ? 'Unavailable' : v > 0 && v < 0.01 ? '<0.01' : exact(v))
 const pct = (v: Value) =>
   v === null ? 'Unavailable' : v > 0 && v < 0.01 ? '<0.01%' : v.toFixed(2) + '%'
 const list = (keys: string[], names: Names) => keys.map((k) => names[k]).join(', ')
@@ -78,15 +78,16 @@ export function Results({ s, result: r, names }: Props) {
       </div>
       {r.net !== null && !!r.reference && (
         <div className="labStory">
+          <div>Share of period {side} · rounded</div>
           <div className="labTrack" aria-hidden="true">
             <i style={{ width: (100 * (r.reference - r.gross!)) / r.reference + '%' }} />
             <i style={{ width: (100 * r.recovered!) / r.reference + '%' }} />
             <i style={{ width: r.percent + '%' }} />
           </div>
           <div className="between">
-            <span>Uninterrupted</span>
-            <span>Recovered</span>
-            <span>Shortfall</span>
+            <span>Uninterrupted <b>{pct(100 * (r.reference - r.gross!) / r.reference)}</b></span>
+            <span>Recovered <b>{pct(100 * r.recovered! / r.reference)}</b></span>
+            <span>Shortfall <b>{pct(r.percent)}</b></span>
           </div>
         </div>
       )}

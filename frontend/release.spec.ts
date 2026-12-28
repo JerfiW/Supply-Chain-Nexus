@@ -52,6 +52,8 @@ for (const width of [1440, 375]) {
       performance.getEntriesByType('resource').reduce((s,r) => s+(r as PerformanceResourceTiming).transferSize,0)))
     expect(headings).toEqual([])
     await page.keyboard.press('Tab')
+    await expect(button('Skip to content')).toBeFocused()
+    await page.keyboard.press('Tab')
     await expect(logo).toBeFocused()
     await layout()
     if (width === 1440) {

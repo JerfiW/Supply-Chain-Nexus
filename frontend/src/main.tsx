@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useEffect, useState } from 'react'
+import { lazy, Suspense, useMemo, useCallback, useLayoutEffect, useRef, useEffect, useState } from 'react'
 import { Privacy } from './usage'
 import { createRoot } from 'react-dom/client'
 import snapshot from './snapshot.json'
@@ -21,21 +21,30 @@ import {
 import Guide from './Guide'
 import Panel from './Panel'
 import { rank } from './profile'
-import Profile from './Country'
 import { World } from './World'
 import { Search } from './Search'
 import './style.css'
 import './profile.css'
 import './strategy.css'
-import Strategy, { type Filters } from './Strategy'
-import ValueAdded from './ValueAdded'
+import type { Filters } from './Strategy'
 import { readLens } from './exposure'
 import { baskets } from './commodities'
 import { decode, encode, example, type Scenario } from './scenarios'
-import Laboratory from './Laboratory'
 import './laboratory.css'
 
 import { defaults, readChoice, writeChoice } from './blocs'
+function toolUnavailable() {
+  return {
+    default: () => <main><div role="alert">
+      Could not load this tool. Check your connection and{' '}
+      <button onClick={() => location.reload()}>reload this view</button>.
+    </div></main>,
+  }
+}
+const Profile = lazy(() => import('./Country').catch(toolUnavailable))
+const Strategy = lazy(() => import('./Strategy').catch(toolUnavailable))
+const ValueAdded = lazy(() => import('./ValueAdded').catch(toolUnavailable))
+const Laboratory = lazy(() => import('./Laboratory').catch(toolUnavailable))
 const Blocs = lazy(() => import('./BlocView').catch(() => ({
   default: () => <main><div role="alert">Could not load economic blocs.{' '}
     <button onClick={() => location.reload()}>Reload</button></div></main>,
@@ -252,29 +261,25 @@ function App() {
     side: get('side') === 'exports' && get('tab') !== '2' ? 'exports' : 'imports',
   })
   const [methods, showMethods] = useState(false)
-  const [profile, showProfile] = useState(get('profile') === '1')
   const tools = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     const nav = tools.current!
-    const active = nav.querySelector<HTMLElement>('button[aria-pressed="true"]')
+    const active = nav.querySelector<HTMLElement>('button[aria-pressed="true"]')!
     const line = nav.querySelector<HTMLElement>('.toolLine')!
-    line.hidden = !active
-    if (!active) return
     const align = () => {
-      line.style.width = active.offsetWidth + 'px'
       line.style.transform = 'translate(' + active.offsetLeft + 'px,' +
-        (active.offsetTop + active.offsetHeight - 2) + 'px)'
+        (active.offsetTop + active.offsetHeight - 2) + 'px) scaleX(' + active.offsetWidth + ')'
     }
     align()
     const observer = new ResizeObserver(align)
     observer.observe(nav)
     nav.querySelectorAll('button').forEach(button => observer.observe(button))
     return () => observer.disconnect()
-  }, [methods, section, profile])
+  }, [methods, section])
   const [attempt, retry] = useState(0)
   const [metric, setMetric] = useState<Metric>(start)
   const [year, setYear] = useState(initialYear(+get('year')) ? +get('year') : 2024)
-
+  const [profile, showProfile] = useState(get('profile') === '1')
   const py = +get('observation')
   const [observation, setObservation] = useState(
     Number.isInteger(py) && py >= 1960 && py <= 2025 ? py : year,
@@ -307,12 +312,15 @@ function App() {
   const meta = manifest.data
   const entries = refs.data ?? fallback
   const entry = entries.find((e) => e.name === name)
-  const byCode = new Map(entries.filter((e) => e.code).map((e) => [e.code!, e]))
-  const names: Record<string, string> = { S19: 'Other Asia, nes' }
-  byCode.forEach((e, k) => {
-    names[k] = e.name
-  })
-  const partners = entries.filter((e) => e.ref?.baci && e.code !== 'MYT')
+  const { byCode, names, partners } = useMemo(() => {
+    const byCode = new Map(entries.filter((e) => e.code).map((e) => [e.code!, e]))
+    const names: Record<string, string> = { S19: 'Other Asia, nes' }
+    byCode.forEach((e, k) => {
+      names[k] = e.name
+    })
+    const partners = entries.filter((e) => e.ref?.baci && e.code !== 'MYT')
+    return { byCode, names, partners }
+  }, [entries])
   const partner = partners.some((e) => e.code === target) ? target : 'CHN'
   const pair = bilateral(metric)
   const geo = metric === 'geography'
@@ -324,15 +332,17 @@ function App() {
     : [year]
   const compare = geo || base === year ? 0 : base
   const details = !!entry && !geo
+  // A deep link into a research tool doesn't need the explorer's background layers.
+  const mapMeta = profile || methods || section ? undefined : meta
   const now = usePeriod(
-    meta,
+    mapMeta,
     year,
     attempt,
     details || (!geo && !bac),
     details || concentration(metric),
     details || pair,
   )
-  const previous = usePeriod(meta, compare, attempt, !bac, concentration(metric), pair)
+  const previous = usePeriod(mapMeta, compare, attempt, !bac, concentration(metric), pair)
   const loading = manifest.loading || refs.loading || now.loading || previous.loading
   const errors = [
     ...(manifest.error ? ['Snapshot manifest'] : []),
@@ -356,40 +366,46 @@ function App() {
   ]
     .filter(Boolean)
     .join(' · ')
-  const legend = scale(metric, !!compare)
-  const colors: Record<string, string> = {},
-    hints: Record<string, string> = {}
-  function read(code?: string) {
-    const current = value(now.data, code, metric, partner)
-    const prior = value(previous.data, code, metric, partner)
-    return { current, prior, result: compare ? change(current, prior) : current }
-  }
-  let covered = 0
-  for (const e of entries) {
-    const { current, prior, result } = read(e.code)
-    colors[e.name] = geo ? '#396179' : legend.fill(result)
-    if (result !== null) covered++
-    hints[e.name] = geo
-      ? (e.code ?? 'No matched economy')
-      : format(result, metric, !!compare) +
-        (compare ? ' (' + format(prior, metric) + ' → ' + format(current, metric) + ')' : '')
-  }
-  const book = now.data.graph?.[direction][entry?.code ?? '']
-  const arcs: Arc[] = []
-  const candidates = pair
-    ? rank(book).filter(([code]) => code === partner)
-    : rank(book).slice(0, Math.min(count, 20))
-  if (lines && entry?.region && book) {
-    for (const [code, amount] of candidates) {
-      const other = byCode.get(code)?.region
-      if (other)
-        arcs.push(
-          direction === 'imports'
-            ? connection(other, entry.region, (100 * amount) / book.total)
-            : connection(entry.region, other, (100 * amount) / book.total),
-        )
+  const { legend, colors, hints, covered, read } = useMemo(() => {
+    const legend = scale(metric, !!compare)
+    const colors: Record<string, string> = {},
+      hints: Record<string, string> = {}
+    function read(code?: string) {
+      const current = value(now.data, code, metric, partner)
+      const prior = value(previous.data, code, metric, partner)
+      return { current, prior, result: compare ? change(current, prior) : current }
     }
-  }
+    let covered = 0
+    for (const e of entries) {
+      const { current, prior, result } = read(e.code)
+      colors[e.name] = geo ? '#396179' : legend.fill(result)
+      if (result !== null) covered++
+      hints[e.name] = geo
+        ? (e.code ?? 'No matched economy')
+        : format(result, metric, !!compare) +
+          (compare ? ' (' + format(prior, metric) + ' → ' + format(current, metric) + ')' : '')
+    }
+    return { legend, colors, hints, covered, read }
+  }, [metric, compare, now.data, previous.data, partner, entries, geo])
+  const book = now.data.graph?.[direction][entry?.code ?? '']
+  const { arcs, candidates } = useMemo(() => {
+    const arcs: Arc[] = []
+    const candidates = pair
+      ? rank(book).filter(([code]) => code === partner)
+      : rank(book).slice(0, Math.min(count, 20))
+    if (lines && entry?.region && book) {
+      for (const [code, amount] of candidates) {
+        const other = byCode.get(code)?.region
+        if (other)
+          arcs.push(
+            direction === 'imports'
+              ? connection(other, entry.region, (100 * amount) / book.total)
+              : connection(entry.region, other, (100 * amount) / book.total),
+          )
+      }
+    }
+    return { arcs, candidates }
+  }, [book, pair, partner, count, lines, entry, byCode, direction])
 
   function switchMetric(m: Metric) {
     setMetric(m)
@@ -461,6 +477,7 @@ function App() {
     )
   }
   function choose(area: string) {
+    if (section === 'agent') backToMap()
     if (section === 'lab') {
       const selected = partners.find((p) => p.name === area)?.code
       const s = decode(lab)
@@ -475,11 +492,11 @@ function App() {
     select(area)
     showMethods(false)
   }
-  function resetView() {
+  const resetView = useCallback(() => {
     select('')
     setLines(false)
     reset((n) => n + 1)
-  }
+  }, [])
   useEffect(() => {
     const params = new URLSearchParams({ metric, area: name, year: String(year), direction })
     if (compare) params.set('base', String(compare))
@@ -549,6 +566,13 @@ function App() {
   return (
     <>
       <header>
+        <button className="skipTools" onClick={() => {
+          const content = document.querySelector<HTMLElement>('#root > main:not([hidden]), #root > article')
+          if (content) {
+            content.tabIndex = -1
+            content.focus()
+          }
+        }}>Skip to content</button>
         <a className="brand" href={import.meta.env.BASE_URL} aria-label="Nexus home · World map">
           <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <path d="M4 29V8L31 28V7M4 29L31 7" stroke="currentColor" strokeWidth="3.5" />
@@ -564,7 +588,7 @@ function App() {
           NEXUS
         </a>
         <nav ref={tools} aria-label="Nexus tools">
-          <button aria-pressed={!methods && !profile && !section} onClick={backToMap}>
+          <button aria-pressed={!methods && !section} onClick={backToMap}>
             Global explorer
           </button>
           <button
@@ -598,6 +622,7 @@ function App() {
           }}
         />
       </header>
+      <Suspense fallback={<main role="status">Loading tool…</main>}>
       {!methods && section === 'agent' && <Agent />}
       {methods && <Methods back={profile || section ? () => showMethods(false) : backToMap} />}
       {!methods &&
@@ -733,6 +758,7 @@ function App() {
             )}
           </main>
         ))}
+      </Suspense>
       <main hidden={!!section || methods || profile}>
         <section className="toolbar" aria-label="Map controls">
           <label>
@@ -845,7 +871,7 @@ function App() {
               arcs={arcs}
               hints={hints}
               caption={caption}
-              choose={choose}
+              choose={select}
               reset={resetView}
               resetId={resetId}
             />
@@ -924,7 +950,7 @@ function App() {
           )}
         </div>
       </main>
-      <footer className="founder"><Privacy view={methods ? "methods" : section || (profile ? (brief ? "briefing" : "profile") : "explorer")} /><a className="huntBadge" href="https://www.producthunt.com/products/supply-chain-nexus" target="_blank" rel="noopener noreferrer" aria-label="Supply Chain Nexus on Product Hunt (opens in a new tab)">Product Hunt ↗</a><span>Created by Jerfi Wigley</span></footer>
+      <footer className="founder"><Privacy view={methods ? "methods" : section || (profile ? (brief ? "briefing" : "profile") : "explorer")} /><a className="huntBadge" href="https://www.producthunt.com/products/supply-chain-nexus" target="_blank" rel="noopener noreferrer" aria-label="Supply Chain Nexus on Product Hunt (opens in a new tab)">Product Hunt ↗</a><span className="creator">Created by Jerfi Wigley</span></footer>
     </>
   )
 }

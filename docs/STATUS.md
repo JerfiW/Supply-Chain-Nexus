@@ -1,4 +1,9 @@
-﻿# Handover · 22 December 2026
+# Handover · 28 December 2026
+
+## Interface audit · 28 December 2026 · local only
+
+[Review and measurements](INTERFACE-AUDIT.md). Improved navigation, charts, profile controls and scenario feedback. Reduced entry JS and slider work. Production build passed with the optional globe size warning. 71 Python tests, 40 frontend tests and 62 Edge journeys passed. Mobile emulation only. No data or privacy changes. No push or deployment. Next step is release approval and a live check.
+
 
 ## Maintenance release · 9.12 and limited 9.5
 

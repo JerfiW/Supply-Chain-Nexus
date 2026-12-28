@@ -1,11 +1,18 @@
 header {
+  flex-shrink: 0;
   gap: clamp(12px, 2vw, 32px);
 }
 nav {
   gap: clamp(10px, 1.2vw, 22px);
   white-space: nowrap;
 }
-@media (max-width: 1510px) {
+@media (min-width: 1340px) and (max-width: 1550px) {
+  header { gap: 1.2vw; padding-inline: 1.5vw }
+  nav { flex: 1; justify-content: space-between; gap: 8px }
+  nav button { padding-inline: 2px; font-size: 14px }
+  header .search { width: 230px; flex-shrink: 0 }
+}
+@media (max-width: 1339px) {
   header {
     flex-wrap: wrap;
     padding: 10px 4vw;
@@ -18,6 +25,8 @@ nav {
     gap: 4px;
   }
   nav button {
+    height: auto;
+    min-height: 40px;
     padding: 6px 0;
   }
 }
@@ -32,13 +41,13 @@ nav {
     flex: 1 0 26%;
     font-size: 12px;
     white-space: normal;
-    min-height: 34px;
+    min-height: 42px;
   }
   nav button:nth-child(3) {
     flex-basis: 28%;
   }
   nav button:nth-child(n + 4) {
-    flex-basis: 28%;
+    flex-basis: 22%;
   }
 }
 @media (max-width: 365px) {
@@ -145,7 +154,7 @@ nav {
   accent-color: var(--accent);
   cursor: pointer;
   width: 100%;
-  height: 24px;
+  height: 32px;
   margin: 0;
 }
 .lab .labSlider b {
@@ -304,9 +313,7 @@ nav {
   }
 }
 @media (max-width: 510px) {
-  .lab .labFields:first-child {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .lab .labFields:first-child { grid-template-columns: minmax(0, 1fr) }
   .labActions button {
     padding: 7px 8px;
   }
@@ -341,13 +348,13 @@ nav button[aria-pressed='true'] { border-bottom-color: transparent }
 .toolLine {
   position: absolute;
   inset: 0 auto auto 0;
+  width: 1px;
+  transform-origin: left;
   height: 2px;
   background: var(--accent);
   pointer-events: none;
 }
-@media (max-width: 975px) {
-  nav button:nth-child(n + 4) { flex-basis: 22%; min-height: 42px }
-}
+
 .agentPage { overflow: auto; padding: clamp(16px, 5vw, 72px) 5vw }
 .agentPage article {
   width: min(100%, 710px);
@@ -383,11 +390,36 @@ nav button[aria-pressed='true'] { border-bottom-color: transparent }
   background: repeating-linear-gradient(90deg,var(--edge) 0 31%,transparent 31% 34%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .toolLine { transition: transform 170ms ease-out, width 170ms ease-out }
-  .dataSkeleton::after { animation: breathe 1s ease-in-out infinite alternate }
+  .toolLine { transition: transform 170ms ease-out }
+  .dataSkeleton::after { animation: breathe 1s ease-in-out 4 alternate }
   .highlights { animation: revealCards 160ms ease-out }
   .labValue { animation: valueTick 150ms ease-out }
 }
 @keyframes breathe { from { opacity: .45 } to { opacity: .85 } }
 @keyframes revealCards { from { opacity: .45; transform: translateY(3px) } }
-@keyframes valueTick { from { color: var(--text); transform: scale(1.08) } }
+@keyframes valueTick { from { opacity: .8; transform: scale(1.06) } }
+
+.labStory > div:first-child { margin-bottom: 6px }
+.labStory b { display: block; font-size: 14px }
+.labStory span:nth-child(2) { text-align: center }
+.labStory span:last-child { text-align: right }
+.labProduct summary b { display: inline-block }
+.quickResult { display: none }
+@media (max-width: 840px) {
+  .quickResult {
+    display: block;
+    color: var(--mute);
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--edge);
+  }
+  .quickResult strong { display: block; font-size: 1.25rem; color: #ffc47e }
+}
+@media (max-width: 510px) {
+  .lab .labFields select { padding-inline: 7px 22px; background-position: right 5px center }
+  .lab .labActions { display: grid; grid-template-columns: 1fr 1fr; width: 100% }
+  .labActions button, .labSlider input, .labAll, .labChip { min-height: 42px }
+  .lab .labProduct summary b { display: block; margin: 6px 0 0 }
+  .lab .labTitle h1 { margin: 4px 0 }
+  .lab .labSlider { gap: 0 }
+}

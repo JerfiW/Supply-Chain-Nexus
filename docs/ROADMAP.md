@@ -222,3 +222,5 @@ Objective: Expand Nexus into a sophisticated quantitative international politica
 These are long-term research objectives. Evaluate feasibility and methodological validity before committing to each implementation.
 
 Interface maintenance · The separate paid agent link and motion preferences do not change the scope of the research milestones above.
+
+[Local interface and performance review](INTERFACE-AUDIT.md) · Desktop and emulated mobile checked. Physical device and hosted verification remain open. No modelling milestone changed.

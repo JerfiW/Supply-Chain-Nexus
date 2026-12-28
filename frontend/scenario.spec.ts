@@ -206,3 +206,23 @@ test('invalid links and corrupt files fail closed and recover', async ({ page })
   await click(page, 'Retry')
   await expect(page.getByTestId('net')).toContainText('4,383,280,814.5')
 })
+
+test.describe('Touch scenario feedback', () => {
+  test.use({hasTouch:true, viewport:{width:375,height:810}, reducedMotion:'reduce'})
+  test('shortfall near sliders agrees with the summary and period shares', async ({page}) => {
+    const requests: string[] = []
+    page.on('request', req => requests.push(req.url()))
+    await page.goto(root + '?view=lab&area=Germany')
+    const preview = page.locator('.quickResult strong')
+    await expect(preview).toHaveText('4,383,280,814.5 USD')
+    expect(requests.some(url => /\/(flows|wdi|hhi)-2024.json/.test(url))).toBe(false)
+    await expect(page.locator('.labStory b')).toHaveText(['72.65%','8.21%','19.15%'])
+    const input = slider(page,'Assumed recovery')
+    await input.tap({ position:{x:50,y:20} })
+    await expect(input).not.toHaveValue('30')
+    await expect(preview).toHaveText(await page.getByTestId('net').innerText())
+    await input.press('End')
+    await expect(preview).toHaveText('0 USD')
+    await expect(page.locator('.labStory b').last()).toHaveText('0.00%')
+  })
+})

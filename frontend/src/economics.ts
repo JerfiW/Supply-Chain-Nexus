@@ -79,16 +79,16 @@ export function format(v: Value, m: Metric, delta = false) {
   if (v !== 0 && Math.abs(v) < 10 ** -digits) return v.toExponential(1) + suffix
   return (delta && v > 0 ? '+' : '') + v.toFixed(digits) + suffix
 }
+// Reuse formatters across every economy when a slider changes.
+const abbreviated = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 })
+const dollars = new Intl.NumberFormat('en-US', {
+  notation: 'compact', maximumFractionDigits: 2, style: 'currency', currency: 'USD',
+})
+const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
 export function compact(v: Value, currency = true) {
-  return v === null
-    ? 'Unavailable'
-    : new Intl.NumberFormat('en-US', {
-        notation: 'compact',
-        maximumFractionDigits: 2,
-        ...(currency ? { style: 'currency', currency: 'USD' } : {}),
-      }).format(v)
+  return v === null ? 'Unavailable' : (currency ? dollars : abbreviated).format(v)
 }
-export const exact = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2 })
+export const exact = (v: number) => decimal.format(v)
 
 export const missing = '#424e61'
 const levels = ['#273e69', '#215986', '#147b9a', '#129eaa', '#41c7b4', '#a1efbf']

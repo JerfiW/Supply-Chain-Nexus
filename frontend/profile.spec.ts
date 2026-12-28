@@ -90,9 +90,10 @@ for (const width of [1440, 375]) {
     await page.getByRole('combobox', { name: 'Observation year', exact: true }).selectOption('2022')
     await expect(detail).toContainText('171,468,052,592 / 1,523,243,521,211')
     await layout(page, width)
-    expect(
-      resources.filter((r) => r.includes('chapters-')).every((r) => r.startsWith(root + 'data/')),
-    ).toBeTruthy()
+    // The chapter names now ship as a separate JS chunk. Check actual data URLs.
+    const datasets = resources.filter(r => r.includes('chapters-') && !r.endsWith('.js'))
+    expect(datasets).toContain(root + 'data/chapters-2024.json')
+    expect(datasets.every(r => r.startsWith(root + 'data/'))).toBeTruthy()
   })
 }
 

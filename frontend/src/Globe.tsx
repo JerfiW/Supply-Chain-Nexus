@@ -106,6 +106,9 @@ export default function Globe(props: Layer & { fail: () => void }) {
         properties: { color: colors[r.name], name: r.name, selected: r === selected?.region },
       })),
     })
+  }, [map, colors, selected])
+  useEffect(() => {
+    if (!map) return
     const links = map.getSource('links') as GeoJSONSource
     void links.setData({
       type: 'FeatureCollection',
@@ -115,7 +118,7 @@ export default function Globe(props: Layer & { fail: () => void }) {
         properties: { width: a.width },
       })),
     })
-  }, [map, colors, selected, arcs])
+  }, [map, arcs])
   useEffect(() => {
     if (map && selected?.region) map.jumpTo({ center: selected.region.point })
   }, [map, selected])

@@ -1,3 +1,7 @@
+# 28 December 2026 · Unreleased
+
+- Added keyboard navigation bypass, clearer chart and scenario labels, larger mobile controls and mobile shortfall feedback. Load research tools on demand and reuse map layers and number formatters.
+
 # 27 December 2026
 
 - Added a Trade Analyst Agent tab, responsive navigation underline, profile loading placeholders and reduced-motion-aware feedback for disruption and recovery.

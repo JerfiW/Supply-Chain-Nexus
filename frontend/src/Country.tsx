@@ -146,7 +146,7 @@ export default function Profile({
           </button>
           {entry.ref?.baci && code !== 'MYT' && (
             <button onClick={() => research('supply')}>
-              Product dependencies {available ? year : 2024} ↗
+              Product dependencies {available ? year : 2024}&nbsp;↗
             </button>
           )}
           <button onClick={() => research('tiva')}>Trade in Value Added ↗</button>

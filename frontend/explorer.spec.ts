@@ -227,3 +227,44 @@ test('globe chunk failure preserves the flat explorer', async ({ page }) => {
   await expect(page.locator('.atlas')).toBeVisible()
   await expect(page.getByTestId('primary')).toHaveText('79.05%')
 })
+
+test('skip navigation, responsive header and on-demand tools', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', r => requests.push(r.url()))
+  await page.goto(root)
+  await expect(page.locator('.mapHead')).toContainText('economies with data')
+  expect(requests.some(url => /assets\/(Country|Globe|Strategy|Laboratory|ValueAdded)-|\.bin$/.test(url))).toBe(false)
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Skip to content' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('main')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('combobox', {name:'Indicator', exact:true})).toBeFocused()
+  for (const width of [320, 375, 768, 980, 1024, 1339, 1340, 1440, 1551, 1920]) {
+    await page.setViewportSize({ width, height: 820 })
+    const layout = await page.evaluate(() => {
+      const header = document.querySelector('header')!.getBoundingClientRect()
+      const buttons = [...document.querySelectorAll('nav button')]
+      return {
+        width: document.documentElement.scrollWidth,
+        fit: buttons.every(button => button.getBoundingClientRect().bottom <= header.bottom + 1 &&
+          button.scrollWidth <= button.clientWidth + 1),
+      }
+    })
+    expect.soft(layout, String(width)).toEqual({width, fit:true})
+  }
+  await page.getByRole('button', {name:'Trade Analyst Agent'}).click()
+  await page.getByRole('searchbox').fill('DEU')
+  await page.getByRole('searchbox').press('Enter')
+  await expect(page.getByTestId('primary')).toHaveText('79.05%')
+})
+
+test('failed tool download offers reload without breaking the map', async ({ page }) => {
+  await page.route('**/assets/Laboratory-*.js', route => route.abort())
+  await page.goto(root)
+  test.skip(!await page.locator('script[src*="/assets/index-"]').count(), 'Production asset check')
+  await page.getByRole('button', {name:'Scenario Laboratory'}).click()
+  await expect(page.getByRole('alert')).toContainText('reload this view')
+  await page.getByRole('button', {name:'Global explorer'}).click()
+  await expect(page.locator('.mapHead')).toContainText('economies with data')
+})

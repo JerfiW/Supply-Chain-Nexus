@@ -4,8 +4,9 @@
 .briefControls {
   margin-bottom: 24px;
 }
-.briefControls h2:focus {
-  outline: none;
+.briefControls h2:focus-visible {
+  outline: 2px solid #ffcf84;
+  outline-offset: 2px;
 }
 .briefChoices,
 .briefFilters {

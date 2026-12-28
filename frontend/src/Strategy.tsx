@@ -361,10 +361,13 @@ export function ProductPicker({
     [products, dict],
   )
   const term = normalize(query).trim()
-  const words = term.split(/ +/)
-  const matches = products.filter(
-    (k, i) => k.startsWith(chapter) && words.every((w) => searchText[i].includes(w)),
-  )
+  const matches = useMemo(() => {
+    if (!term && !chapter) return products
+    const words = term.split(/ +/)
+    return products.filter(
+      (k, i) => k.startsWith(chapter) && words.every((w) => searchText[i].includes(w)),
+    )
+  }, [term, chapter, products, searchText])
   const groups = Object.keys(baskets).filter(
     (k) => !chapter && (!term || baskets[k].title.toLowerCase().includes(term)),
   )
@@ -382,7 +385,10 @@ export function ProductPicker({
         <input
           type="search"
           aria-label="Find HS product"
-          placeholder="Name or six digits"
+          placeholder="Name or six digits…"
+          name="product"
+          autoComplete="off"
+          spellCheck={false}
           value={query}
           onChange={(e) => search(e.target.value)}
           onKeyDown={(e) => {

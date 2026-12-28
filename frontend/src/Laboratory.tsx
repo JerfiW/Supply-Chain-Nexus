@@ -16,7 +16,7 @@ import {
   type Scenario,
 } from './scenarios'
 import { useScenario } from './useScenario'
-import { Comparison, Exposure, Results, scopeName } from './ScenarioResults'
+import { Comparison, Exposure, Results, money, scopeName } from './ScenarioResults'
 import type { Entry } from './geography'
 import type { Manifest } from './economics'
 import type { Index } from './products'
@@ -43,6 +43,7 @@ export default function Laboratory(p: Props) {
     () => p.entries.filter((e) => e.ref?.baci && e.code !== 'MYT').map((e) => e.code!),
     [p.entries],
   )
+  const saved = useMemo(() => p.saved ? decode(p.saved) : null, [p.saved])
   if (dict.loading || data.loading)
     return <main role="status">Loading the BACI product directory…</main>
   if (
@@ -59,8 +60,7 @@ export default function Laboratory(p: Props) {
         </div>
       </main>
     )
-  const s = decode(p.raw),
-    saved = p.saved ? decode(p.saved) : null
+  const s = decode(p.raw)
   if (
     !s ||
     !valid(s, reporters, data.data) ||
@@ -111,17 +111,18 @@ function Economies({
   multiple: boolean
   change: (keys: string[]) => void
 }) {
-  const remaining = options.filter((k) => !ids.includes(k))
+  // Numeric assumptions don't change the country menus.
+  const available = options.filter(k => !ids.includes(k)).join(',')
+  const choices = useMemo(() => available ? available.split(',').map(k => (
+    <option key={k} value={k}>{names[k]} · {k}</option>
+  )) : [], [available, names])
   return (
     <div className="labPeople">
       <label>
         {label}
         <select value={ids[0]} onChange={(e) => change([e.target.value, ...ids.slice(1)])}>
-          {[ids[0], ...remaining].map((k) => (
-            <option key={k} value={k}>
-              {names[k]} · {k}
-            </option>
-          ))}
+          <option value={ids[0]}>{names[ids[0]]} · {ids[0]}</option>
+          {choices}
         </select>
       </label>
       {multiple && (
@@ -132,11 +133,7 @@ function Economies({
               <option value="" disabled>
                 + Add another
               </option>
-              {remaining.map((k) => (
-                <option value={k} key={k}>
-                  {names[k]} · {k}
-                </option>
-              ))}
+              {choices}
             </select>
           </label>
           {ids.slice(1).map((k) => (
@@ -197,6 +194,7 @@ function Workspace(
 ) {
   const { s, other, reporters, index, dict, names, update, pin } = p
   const [attempt, retry] = useState(0)
+  const [pickerOpened, openPicker] = useState(false)
   const [copied, copy] = useState('')
   const [message, explain] = useState('')
   const current = useScenario(s, index, reporters, attempt)
@@ -306,12 +304,14 @@ function Workspace(
           <button onClick={() => pin('')}>Clear comparison</button>
         </div>
       )}
-      <details className="card labProduct">
+      <details className="card labProduct" onToggle={e => {
+        if (e.currentTarget.open) openPicker(true)
+      }}>
         <summary>
           <span>HS22 · {scopeName(s, dict)}</span>
           <b>Change product</b>
         </summary>
-        <ProductPicker index={index} dict={dict} product={s.product} extra={s.extra} set={set} />
+        {pickerOpened && <ProductPicker index={index} dict={dict} product={s.product} extra={s.extra} set={set} />}
         <p>
           {codes.length} distinct codes · Shared products counted once · Nexus groups v
           {classification}
@@ -419,6 +419,12 @@ function Workspace(
           )}
           {!pair && (s.peers.length > 1 || s.targets.length > 1 || s.all) && (
             <p>Bilateral mode uses the first distinct named pair. Self-links are excluded.</p>
+          )}
+          {result && (
+            <div className="quickResult" aria-hidden="true">
+              Simulated shortfall · {s.months} mo
+              <strong>{money(result.net)}{result.net !== null && ' USD'}</strong>
+            </div>
           )}
           <Slider
             label="Disruption severity"

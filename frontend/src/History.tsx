@@ -44,6 +44,9 @@ export function Chart({
           </span>
         ))}
       </div>
+      {years.length > 1 && (
+        <div className="inspectHint">Tap the chart or use the arrow keys to inspect a year.</div>
+      )}
       <div className="plot">
         <div className="ticks">
           {hi === lo ? (

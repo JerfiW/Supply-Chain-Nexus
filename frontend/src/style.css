@@ -841,3 +841,39 @@ article .kicker {
 .founder .huntBadge {display:inline-block;padding:3px 9px;margin:2px 14px 2px 0;border:1px solid #fa9276;border-radius:6px;color:#ffb59e;font-weight:600;text-decoration:none}
 .founder .huntBadge:hover,.founder .huntBadge:focus-visible {text-decoration:underline}
 @media print {.founder .huntBadge {display:none}}
+
+.skipTools {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  transform: translateY(-150%);
+  background: var(--panel);
+  color: var(--accent);
+  z-index: 6;
+}
+.skipTools:focus { transform: translateY(8px) }
+:where(button, summary, a, select) { touch-action: manipulation }
+button:not(:disabled):active, summary:active { background-color: #244452 }
+nav button:focus-visible { outline-offset: -2px }
+.search:focus-within { border-color: var(--accent) }
+.matches { overscroll-behavior: contain }
+.creator { display: inline-block }
+h1, h2 { text-wrap: balance; line-height: 1.25 }
+@media (max-width: 600px) {
+  header .search { flex: 1; min-width: 0 }
+  .search input::placeholder { font-size: 13px }
+  .founder { text-align: center }
+  .founder .privacy { margin-right: 10px }
+  .founder .huntBadge { margin-right: 0 }
+  .creator { display: block; margin-top: 4px }
+  .toolbar label, .mapHead .kicker { font-size: 11px }
+  .matches button { min-height: 44px }
+}
+@media (max-width: 365px) {
+  header .search > svg { display: none }
+  .search input::placeholder { font-size: 12px }
+}
+@media (pointer: coarse) {
+  .labSlider input, .profile .action, .profile select, .barRow { min-height: 44px }
+  header .search input, .strategy .picker input[type=search] { font-size: 16px }
+}

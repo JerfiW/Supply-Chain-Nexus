@@ -1,10 +1,11 @@
-﻿import { useState } from 'react'
+﻿import { useMemo, useState } from 'react'
 import type { Entry } from './geography'
 
 const tidy = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 export function Search({ entries, choose }: { entries: Entry[]; choose: (name: string) => void }) {
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
+  const options = useMemo(() => entries.map(e => <option key={e.name}>{e.name}</option>), [entries])
   const q = tidy(query)
   const matches = q
     ? entries
@@ -21,7 +22,10 @@ export function Search({ entries, choose }: { entries: Entry[]; choose: (name: s
     <div
       className="search"
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setQuery('')
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setQuery('')
+          setIndex(0)
+        }
       }}
     >
       <svg
@@ -38,7 +42,9 @@ export function Search({ entries, choose }: { entries: Entry[]; choose: (name: s
       </svg>
       <input
         type="search"
-        placeholder="Search economies"
+        placeholder="Search economies…"
+        name="economy"
+        spellCheck={false}
         aria-label="Search economies"
         value={query}
         autoComplete="off"
@@ -69,9 +75,7 @@ export function Search({ entries, choose }: { entries: Entry[]; choose: (name: s
         }}
       >
         <option value="">All economies</option>
-        {entries.map((e) => (
-          <option key={e.name}>{e.name}</option>
-        ))}
+        {options}
       </select>
       {q && (
         <div className="matches">
