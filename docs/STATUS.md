@@ -1,8 +1,12 @@
 # Handover · 28 December 2026
 
-## Interface audit · 28 December 2026 · local only
+## Economic data safeguards · 28 December 2026
 
-[Review and measurements](INTERFACE-AUDIT.md). Improved navigation, charts, profile controls and scenario feedback. Reduced entry JS and slider work. Production build passed with the optional globe size warning. 71 Python tests, 40 frontend tests and 62 Edge journeys passed. Mobile emulation only. No data or privacy changes. No push or deployment. Next step is release approval and a live check.
+Shared annual readers validate WDI and BACI before use. The explorer separates download failures from missing values and explains mapped versus search-only coverage. [Methods](METHODOLOGY.md#map-coverage-and-file-checks) · [Architecture](ARCHITECTURE.md) · [Interface and performance evidence](INTERFACE-AUDIT.md#annual-validation-follow-up).
+
+Local release checks passed on the production preview under the repository subpath. 71 Python tests, 49 frontend tests, 64 Edge journeys, TypeScript and Vite passed. Tests reconcile all 66 annual WDI files and all three BACI years, including every published annual HHI and chapter total. Browser checks cover retry, keyboard, axe, touch emulation, exports and opt-in privacy. No physical device or screen reader assessment. The optional globe still has a size advisory.
+
+The release changes application code, tests and documentation only. No revised datasets, analytics, dependencies or permission changes. Keep human approval for economic releases. Verify the matching commit in [Pages history](https://github.com/JerfiW/Supply-Chain-Nexus/actions/workflows/pages.yml) and run the live suite with NEXUS_LIVE=1 after deployment. If recovery is needed, revert this code release in a new commit, rerun application checks and dispatch Pages for main. The preceding interface checkpoint was 0de2478.
 
 
 ## Maintenance release · 9.12 and limited 9.5

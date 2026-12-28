@@ -17,8 +17,13 @@ export type Value = number | null
 export type Manifest = {
   schema: number
   files: Record<string, string>
-  wdi: { columns: string[]; coverage: Record<string, number[]>; updated: string }
-  baci: { years: Record<string, unknown>; updated: string; provisionalYears: number[] }
+  wdi: { economies: number; columns: string[]; coverage: Record<string, number[]>; updated: string }
+  baci: {
+    economies: number
+    years: Record<string, { pairs: number; usd: number; absent: string[] }>
+    updated: string
+    provisionalYears: number[]
+  }
 }
 export type Wdi = Record<string, Value[]>
 export type Hhi = Record<string, { supplierHhi: number; marketHhi: number }>

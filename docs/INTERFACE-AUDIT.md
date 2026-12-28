@@ -33,3 +33,20 @@ Reproduce with `npm.cmd run build` then `node measure-ui.mjs` in frontend. The s
 ## Verification and follow-up
 
 71 Python and 40 frontend tests passed. 62 Edge journeys passed, including keyboard, emulated touch, axe checks, reduced motion, real map/globe switches, failed chunk recovery, comparison charts, deep links, privacy and exports. Checked header fit from 320 to 1920 CSS pixels. No accessibility certification, physical-device testing or live deployment. Next review should include a screen reader, real mobile touch and constrained-network globe startup. The first visit to an optional tool still needs a successful module download.
+
+## Annual validation follow-up
+
+- frontend/src/main.tsx:354 — Use the active layer for map failures. A damaged WDI file previously produced a misleading zero coverage count. A broken secondary layer can still leave valid map data.
+- frontend/src/main.tsx:850 — Announce failed files and keep the retry target clear of mobile controls. Preserve the year, economy and valid comparison side.
+- frontend/src/main.tsx:879 — Separate mapped and search-only coverage inside the existing keyboard and touch guide. Count in the memoized colour pass. For 2024 trade openness, 152 mapped plus 22 search-only economies give 174. No new animation.
+
+Local Edge production preview against 0de2478, three fresh contexts per width per build. Reproduce using the command above. Investigate a slowdown over 20% that exceeds repeat variation. Entries are ranges across the three trials.
+
+| Measurement | Desktop 1440 before → after | Emulated 375 before → after |
+|---|---|---|
+| Navigation to coverage text, ms | 599–703 → 630–956 | 637–661 → 622–626 |
+| Globe request to ready flag, ms | 967–3020 → 961–3480 | 958–1005 → 967–1015 |
+| Median of 30 synthetic slider updates, ms | 12.3–13.0 → 11.0–11.2 | 11.8–12.7 → 11.4–11.4 |
+| Home resource bytes excluding HTML | 190170 → 191711 | 190170 → 191711 |
+
+All trials reached the globe, Germany profile history and lab readout. Initial JS increased from 149.66 to 151.25 kB gzip. Validation runs on cache fill, outside the slider input path. First desktop globe activation dominated its range. These small samples include polling and local machine effects. No consistent regression above the investigation threshold and no speedup claim. See [current checks](STATUS.md).

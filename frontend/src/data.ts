@@ -1,8 +1,8 @@
 ﻿import snapshot from './snapshot.json'
-import type { Annual, Chapters } from './profile'
+import type { Annual } from './profile'
 import { useEffect, useMemo, useState } from 'react'
-import { graph, type Hhi, type Manifest, type Matrix, type Wdi } from './economics'
-import { directory, type References } from './geography'
+import type { Manifest } from './economics'
+import { entries, metadata, readers } from './validation'
 
 // Share pending downloads and keep a bounded set of recent, validated files.
 const cache = new Map<string, Promise<unknown>>()
@@ -29,7 +29,7 @@ function read<T>(file: string, hash: string | undefined, parse: (input: unknown)
   const request = checkedBytes(file, hash)
     .then((bytes) => parse(JSON.parse(new TextDecoder().decode(bytes))))
     .catch((error) => {
-      cache.delete(key)
+      if (cache.get(key) === request) cache.delete(key)
       throw error
     })
   if (cache.size >= 16) cache.delete(cache.keys().next().value!)
@@ -71,23 +71,6 @@ export function useFile<T>(
   }
 }
 
-function metadata(raw: unknown) {
-  const m = raw as Manifest
-  if (
-    m.schema !== 1 ||
-    !m.files['economies.json'] ||
-    !m.wdi.columns.includes('tradePct') ||
-    !m.wdi.coverage[2024] ||
-    !m.baci.years[2024] ||
-    !m.baci.provisionalYears
-  )
-    throw Error('Metadata')
-  return m
-}
-const entries = (v: unknown) => directory(v as References)
-const annual = (v: unknown) => v as Wdi
-const scores = (v: unknown) => v as Hhi
-const flows = (v: unknown) => graph(v as Matrix)
 export function useSnapshot(attempt: number) {
   const manifest = useFile('manifest.json', metadata, attempt, release)
   const refs = useFile(manifest.data ? 'economies.json' : '', entries, attempt, manifest.data)
@@ -101,6 +84,7 @@ export function usePeriod(
   loadHhi: boolean,
   loadFlows: boolean,
 ) {
+  const { annual, scores, flows } = useMemo(() => readers(m, year), [m, year])
   const w = useFile(loadWdi && m?.wdi.coverage[year] ? 'wdi-' + year + '.json' : '', annual, attempt, m)
   const h = useFile(loadHhi && m?.baci.years[year] ? 'hhi-' + year + '.json' : '', scores, attempt, m)
   const f = useFile(loadFlows && m?.baci.years[year] ? 'flows-' + year + '.json' : '', flows, attempt, m)
@@ -111,6 +95,7 @@ export function usePeriod(
   return {
     data,
     loading: w.loading || h.loading || f.loading,
+    failed: { wdi: w.error, hhi: h.error, graph: f.error },
     errors: [
       w.error ? 'World Bank ' + year : '',
       h.error ? 'Concentration ' + year : '',
@@ -119,7 +104,6 @@ export function usePeriod(
   }
 }
 
-const products = (raw: unknown) => raw as Chapters
 type Layer = 'wdi' | 'hhi' | 'partners' | 'products'
 // A change of window, layer or retry invalidates the entire displayed series.
 export function useSeries(m: Manifest, start: number, end: number, layer: Layer, attempt: number) {
@@ -137,6 +121,7 @@ export function useSeries(m: Manifest, start: number, end: number, layer: Layer,
           if (!m.files[file]) throw Error(file)
           return read(file, m.files[file], parse)
         }
+        const { annual, scores, flows, products } = readers(m, year)
         const row: Annual = { year, columns: m.wdi.columns }
         if (layer === 'wdi') row.wdi = await fetchYear('wdi', annual)
         else if (layer === 'hhi') row.hhi = await fetchYear('hhi', scores)

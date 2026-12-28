@@ -26,7 +26,17 @@ for (const width of [1440, 360]) {
         await expect(dialog).toContainText(expected)
         await expect(dialog.getByRole('button',{name:'Close'})).toBeFocused()
         expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
-        if(!query) await scan()
+        if (!query) {
+          const coverage = dialog.locator('.coverageSummary')
+          await expect(coverage).toContainText('Trade openness')
+          await expect(coverage).toContainText('2024')
+          await expect(coverage).toContainText('Search only')
+          const counts = (await coverage.locator('dd').allTextContents()).map(Number)
+          expect(counts.length).toBe(2)
+          expect(counts[0] + counts[1]).toBe(174)
+          expect(counts[1]).toBeGreaterThan(0)
+          await scan()
+        }
         if(width<400) await dialog.getByRole('button',{name:'Close'}).tap()
         else await page.keyboard.press('Escape')
         await expect(dialog).toBeHidden()

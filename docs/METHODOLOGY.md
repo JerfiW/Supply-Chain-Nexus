@@ -4,6 +4,14 @@ Use [annual observations and credits](DATA_SOURCES.md) for the same reporting ec
 
 For source dates open **Methodology** in the [explorer](https://jerfiw.github.io/Supply-Chain-Nexus/). Chart years refer to observations. A workflow run date does not indicate a new observation or a published revision.
 
+## Map coverage and file checks
+
+**How to read the map** counts selectable economies with a usable result for the chosen measure and period. Comparisons require both years. The two counts separate economies with a map shape from those available only through search or the economy selector. A zero counts as observed. Grey areas can lack a matching code or a usable observation. Residual trade stays in denominators and has no selectable map shape. A failed download or validation produces a retry alert, never evidence of zero coverage.
+
+For each World Bank file the browser checks the economy count, column identities, values and per-column non-null counts. It repeats the [pipeline arithmetic](../pipeline/wdi.py) for merchandise exports, imports and their sum as percentages of GDP, and for exports minus imports in current USD. Missing inputs propagate to the affected result. Zero GDP gives no ratio. These checks leave the separately reported goods-and-services indicators intact.
+
+For BACI HS22 the browser checks partner concentration bounds and row counts, bilateral pair counts and dollar totals, and the 97 distinct chapter codes and totals in each direction. Release tests also compare every economy's chapter sums and both concentration indices with its bilateral records, including residual areas. These consistency checks cannot establish that every source observation is accurate.
+
 ## Comparing releases
 
 Compare the same source, identifiers, units and observation periods. A null becoming zero is an addition. A zero becoming null is a withdrawal. A changed number is a revision, including revisions to earlier years. The review log records source cells once. Derived WDI ratios and balances are recalculated from the new inputs. WDI coverage losses exceeding 5% relative to a previously populated field-year halt preparation, including derived fields. TiVA requires the complete selected grid. Changes to the selected crosswalk or observation span require a separate review.

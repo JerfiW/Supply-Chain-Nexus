@@ -223,4 +223,4 @@ These are long-term research objectives. Evaluate feasibility and methodological
 
 Interface maintenance · The separate paid agent link and motion preferences do not change the scope of the research milestones above.
 
-[Local interface and performance review](INTERFACE-AUDIT.md) · Desktop and emulated mobile checked. Physical device and hosted verification remain open. No modelling milestone changed.
+[Interface and performance review](INTERFACE-AUDIT.md) · Annual data validation and map coverage are maintenance work on 7.9 and 8.9. See [current verification](STATUS.md). Physical device testing remains open. No modelling milestone changed.

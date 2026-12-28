@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react'
+import { useId, useRef, type ReactNode } from 'react'
 import './guide.css'
 
 const ratios = [
@@ -60,7 +60,7 @@ const guides = {
   },
 }
 
-export default function Guide({ topic }: { topic: keyof typeof guides }) {
+export default function Guide({ topic, children }: { topic: keyof typeof guides; children?: ReactNode }) {
   const id = useId()
   const ref = useRef<HTMLDialogElement>(null)
   const { title, items } = guides[topic]
@@ -71,6 +71,7 @@ export default function Guide({ topic }: { topic: keyof typeof guides }) {
         <h2 id={id}>{title}</h2>
         <button className="action" onClick={() => ref.current?.close()}>Close</button>
       </div>
+      {children}
       {items.map(([label, text]) => <div key={label}><h3>{label}</h3><p>{text}</p></div>)}
     </dialog>
   </>

@@ -295,6 +295,59 @@ select {
   pointer-events: none;
   z-index: 1;
 }
+.mapHead .byline {
+  line-height: 1.5;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+.mapHead .byline strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.mapFailed, .provisionalYear {
+  color: #ffc47e;
+}
+.dataAlert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.dataAlert button {
+  min-height: 44px;
+  color: var(--text);
+  border-color: #cf9664;
+}
+.coverageSummary {
+  padding: 14px 16px;
+  border: 1px solid #345267;
+  background: #0c1927;
+  border-radius: 10px;
+}
+.guideDialog .coverageSummary h3 { margin: 0; }
+.coverageSummary dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 12px 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+.coverageSummary dl div {
+  display: block;
+  padding: 0;
+}
+.coverageSummary dl div + div {
+  border-left: 1px solid #345267;
+  padding-left: 16px;
+}
+.coverageSummary dd {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 2px 0 0;
+}
 .mapHead h2 {
   font-size: clamp(23px, 2vw, 34px);
   letter-spacing: -0.035em;
@@ -737,6 +790,14 @@ article .kicker {
     font-size: 12px;
     min-height: 33px;
     padding: 5px 8px;
+  }
+  main:has(.dataAlert) .lineToggle {
+    position: static;
+    transform: none;
+    min-height: 44px;
+  }
+  .dataAlert {
+    padding-inline: 4vw;
   }
   .mapHead {
     padding-top: 14px;

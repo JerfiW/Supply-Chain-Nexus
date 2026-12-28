@@ -350,6 +350,8 @@ function App() {
     ...now.errors,
     ...previous.errors,
   ]
+  const layer = pair ? 'graph' : bac ? 'hhi' : 'wdi'
+  const mapFailed = manifest.error || refs.error || now.failed[layer] || previous.failed[layer]
   const availability = !!meta?.baci.years[year]
   const provisional = meta?.baci.provisionalYears.some((y) => y === year || y === compare)
   const source = geo ? 'Natural Earth' : bac ? 'CEPII BACI' : 'World Bank WDI'
@@ -366,7 +368,7 @@ function App() {
   ]
     .filter(Boolean)
     .join(' · ')
-  const { legend, colors, hints, covered, read } = useMemo(() => {
+  const { legend, colors, hints, covered, searchOnly, read } = useMemo(() => {
     const legend = scale(metric, !!compare)
     const colors: Record<string, string> = {},
       hints: Record<string, string> = {}
@@ -376,16 +378,20 @@ function App() {
       return { current, prior, result: compare ? change(current, prior) : current }
     }
     let covered = 0
+    let searchOnly = 0
     for (const e of entries) {
       const { current, prior, result } = read(e.code)
       colors[e.name] = geo ? '#396179' : legend.fill(result)
-      if (result !== null) covered++
+      if (result !== null) {
+        covered++
+        if (!e.region) searchOnly++
+      }
       hints[e.name] = geo
         ? (e.code ?? 'No matched economy')
         : format(result, metric, !!compare) +
           (compare ? ' (' + format(prior, metric) + ' → ' + format(current, metric) + ')' : '')
     }
-    return { legend, colors, hints, covered, read }
+    return { legend, colors, hints, covered, searchOnly, read }
   }, [metric, compare, now.data, previous.data, partner, entries, geo])
   const book = now.data.graph?.[direction][entry?.code ?? '']
   const { arcs, candidates } = useMemo(() => {
@@ -841,8 +847,11 @@ function App() {
           )}
         </section>
         {errors.length > 0 && (
-          <div role="alert">
-            Could not load · {errors.join(', ')}{' '}
+          <div role="alert" className="dataAlert">
+            <div>
+              <strong>Could not load or verify {errors.join(', ')}.</strong>
+              <span> Check your connection and try again. Your selections will stay in place.</span>
+            </div>
             <button onClick={() => retry(attempt + 1)}>Retry</button>
           </div>
         )}
@@ -854,16 +863,33 @@ function App() {
                 {scope(metric)} {period && ' / ' + period}
               </div>
               <h2>{compare ? 'Change in ' + title[0].toLowerCase() + title.slice(1) : title}</h2>
-              <div className="byline" role="status">
-                {loading
-                  ? 'Loading observations…'
-                  : geo
-                    ? 'Select an economy to explore'
-                    : covered + ' economies with data · ' + source}
-                {bac && provisional && ' · 2024 provisional'}
-                {!entry && !geo && !loading && ' · Select an economy to explore'}
+              <div className="byline" role="status" aria-atomic="true">
+                {geo ? 'Select an economy to explore' : mapFailed ? (
+                  <span className="mapFailed">Map data unavailable · {source}</span>
+                ) : loading ? 'Loading observations…' : (
+                  <>
+                    <strong>{covered} economies with data</strong> · {source}
+                    {bac && provisional && <span className="provisionalYear"> · 2024 provisional</span>}
+                    {!entry && ' · Select an economy to explore'}
+                  </>
+                )}
               </div>
-              <Guide topic="map" />
+              <Guide topic="map">
+                {!geo && !loading && !mapFailed && (
+                  <div className="coverageSummary">
+                    <h3>{title} · {period}</h3>
+                    <dl>
+                      <div><dt>On the map</dt><dd>{covered - searchOnly}</dd></div>
+                      <div><dt>Search only</dt><dd>{searchOnly}</dd></div>
+                    </dl>
+                    <p>
+                      {compare ? 'Only economies with data in both years count. ' : ''}
+                      {searchOnly > 0 && 'Some economies have no separate map shape. Find them by name or code. '}
+                      {pair ? 'A missing trade record does not prove zero trade.' : 'Grey means no usable figure. A reported zero counts as data.'}
+                    </p>
+                  </div>
+                )}
+              </Guide>
             </div>
             <World
               selected={entry}
@@ -944,7 +970,7 @@ function App() {
               count={count}
               setCount={setCount}
               loading={loading}
-              failed={!!errors.length}
+              failed={mapFailed}
               wdiUpdated={meta?.wdi.updated}
             />
           )}

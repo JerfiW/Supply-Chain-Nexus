@@ -1,4 +1,7 @@
-# 28 December 2026 · Unreleased
+# 28 December 2026
+
+- Validate annual World Bank and BACI observations before display. Reconcile all packaged annual partner concentrations and chapter totals during tests.
+- Distinguish failed map downloads from gaps in the data. The map guide counts economies with a map shape and those available only through search.
 
 - Added keyboard navigation bypass, clearer chart and scenario labels, larger mobile controls and mobile shortfall feedback. Load research tools on demand and reuse map layers and number formatters.
 
